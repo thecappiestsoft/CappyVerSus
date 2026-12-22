@@ -1,3 +1,4 @@
+<!-- cappysoft.pl: NIE PUBLIKOWAĆ na stronie cappysoft.pl (decyzja właściciela). Pomiń przy dodawaniu aplikacji. -->
 # KapiVerSus
 
 **Pusta gra quizowa z kapibarami, bez pytań.** Dodajesz własne w zakładce „Pytania” albo robisz z niej nową grę. Ma wszystkie tryby, pokoje z telefonami (KapiRoom), kapibary, kapiboty, turniej, sezon klasy, postępy i edytor pytań.
