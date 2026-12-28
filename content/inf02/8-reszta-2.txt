@@ -1,0 +1,382 @@
+# INF.02: sprzęt, druk, praca, ochrona, cyfry i serwis, część 2 (treść własna CappySoft)
+= sprzet
+? [1] Który podzespół przechowuje dane tylko do wyłączenia zasilania? ¦ Which component keeps data only until the power is turned off?
++ Pamięć RAM ¦ RAM § To pamięć ulotna. ¦ This is volatile memory.
+- Dysk SSD ¦ An SSD § Pamięć flash trzyma dane bez prądu. ¦ Flash memory keeps data without power.
+- Płyta DVD ¦ A DVD § Zapis na płycie jest trwały. ¦ The data on a disc is permanent.
+- Pamięć z programem UEFI ¦ The UEFI firmware chip § Zachowuje program płyty po wyłączeniu. ¦ It keeps the motherboard firmware after power-off.
+? [2] Komputer do gier wyłącza się po kilkunastu minutach, a temperatura procesora sięga 100 °C. Od czego zacząć? ¦ A gaming computer shuts down after a dozen minutes and the CPU temperature reaches 100 °C. Where should you start?
++ Od kontroli wentylatora, kurzu i pasty ¦ By checking the fan, dust and thermal paste § Komputer wyłącza się, żeby chronić procesor przed przegrzaniem. ¦ The computer shuts down to protect the CPU from overheating.
+- Od wymiany monitora ¦ By replacing the monitor § Monitor nie ogrzewa procesora. ¦ The monitor does not heat the CPU.
+- Od zmiany hasła ¦ By changing the password § Hasło nie wpływa na temperaturę. ¦ A password does not affect temperature.
+- Od defragmentacji dysku ¦ By defragmenting the disk § Nie poprawi chłodzenia. ¦ It will not improve cooling.
+? [2] Co oznacza zapis **8C/16T** przy procesorze? ¦ What does **8C/16T** mean for a processor?
++ 8 rdzeni i 16 wątków ¦ 8 cores and 16 threads § Każdy rdzeń obsługuje dwa wątki naraz. ¦ Each core handles two threads at once.
+- 8 GB pamięci i 16 GB dysku ¦ 8 GB of memory and a 16 GB disk § Procesor nie ma takich parametrów. ¦ A processor has no such parameters.
+- 8 °C w spoczynku i 16 °C pod obciążeniem ¦ 8 °C idle and 16 °C under load § Litery nie oznaczają temperatury. ¦ The letters do not stand for temperature.
+- 8 cykli na 16 taktów ¦ 8 cycles in 16 ticks § C to rdzenie (cores), a T to wątki (threads). ¦ C is cores and T is threads.
+? [2] Do czego służy parametr **TDP** procesora? ¦ What is a processor’s **TDP** used for?
++ Do doboru chłodzenia ¦ To choose the cooling § Mówi, ile ciepła trzeba odprowadzić, w watach. ¦ It says how much heat must be removed, in watts.
+- Do obliczenia pojemności dysku ¦ To work out the disk capacity § Dysk nie zależy od TDP. ¦ The disk does not depend on TDP.
+- Do wyboru rozdzielczości ekranu ¦ To choose the screen resolution § Obraz zależy od układu graficznego. ¦ The picture depends on the graphics chip.
+- Do ustawienia zegara systemowego ¦ To set the system clock § Czas podtrzymuje zegar RTC. ¦ The RTC keeps the time.
+? [2] Która obudowa pomieści płytę główną **ATX**? ¦ Which case can hold an **ATX** motherboard?
++ Midi Tower § Typowa średnia wieża obsługuje ATX i mniejsze płyty. ¦ A typical mid tower supports ATX and smaller boards.
+- Obudowa Mini-ITX ¦ A Mini-ITX case § Mieści tylko najmniejsze płyty. ¦ It holds only the smallest boards.
+- Obudowa Micro-ATX ¦ A Micro-ATX case § Płyta ATX jest od niej wyższa. ¦ An ATX board is taller than that.
+- Obudowa zewnętrzna dysku 2,5 cala ¦ A 2.5-inch external disk case § To pudełko na dysk. ¦ This is a box for a disk.
+? [2] Dysk M.2 z interfejsem SATA włożono do gniazda M.2, które obsługuje **tylko PCIe**. Co się stanie? ¦ An M.2 disk with a SATA interface was put into an M.2 slot that supports **PCIe only**. What happens?
++ Komputer go nie wykryje ¦ The computer will not detect it § M.2 to kształt złącza, a interfejs musi się zgadzać osobno. ¦ M.2 is the shape of the connector, and the interface must match separately.
+- Zadziała dwa razy szybciej ¦ It will run twice as fast § Dysk nie zmieni swojego interfejsu. ¦ A disk will not change its interface.
+- Zadziała po formatowaniu ¦ It will work after formatting § Niewykrytego dysku nie da się sformatować. ¦ An undetected disk cannot be formatted.
+- Zmieni się w pamięć RAM ¦ It will turn into RAM § To różne podzespoły. ¦ These are different components.
+? [2] Cztery dyski po 4 TB pracują w RAID 10. Ile miejsca na dane zostaje? ¦ Four 4 TB disks work in RAID 10. How much space is left for data?
++ 8 TB § Połowa dysków przechowuje lustrzane kopie. ¦ Half of the disks store mirror copies.
+- 16 TB § Tyle dałby RAID 0. ¦ RAID 0 would give that much.
+- 12 TB § Tyle dałby RAID 5. ¦ RAID 5 would give that much.
+- 4 TB § Tyle dałyby cztery kopie tego samego. ¦ Four copies of the same data would give that much.
+? [2] Komputer ma działać kilka minut po zaniku prądu, aby zapisać pracę. Co kupić? ¦ A computer should run for a few minutes after a power cut so that work can be saved. What should you buy?
++ Zasilacz UPS ¦ A UPS § Ma akumulator i chroni też przed skokami napięcia. ¦ It has a battery and also protects against voltage spikes.
+- Mocniejszy zasilacz ATX ¦ A more powerful ATX supply § Bez prądu w gniazdku też się wyłączy. ¦ It will also switch off without mains power.
+- Listwę z włącznikiem ¦ A power strip with a switch § Nie magazynuje energii. ¦ It stores no energy.
+- Dłuższy kabel ¦ A longer cable § Kabel tylko przewodzi prąd. ¦ A cable only carries current.
+? [3] Co opisuje oznaczenie **CL30** na module pamięci? ¦ What does the marking **CL30** on a memory module describe?
++ Opóźnienie odczytu w taktach ¦ Read latency in clock cycles § Przy tej samej szybkości mniejsza liczba jest lepsza. ¦ At the same speed a lower number is better.
+- Pojemność w gigabajtach ¦ Capacity in gigabytes § Pojemność podaje się w GB. ¦ Capacity is given in GB.
+- Napięcie zasilania ¦ Supply voltage § Napięcie podaje się w woltach. ¦ Voltage is given in volts.
+- Liczbę styków ¦ The number of contacts § Zależy ona od rodzaju modułu. ¦ It depends on the module type.
+?P [1] Dysk SSD nie ma ruchomych części. ¦ An SSD has no moving parts.
+> Dlatego jest cichy i odporniejszy na wstrząsy. ¦ That is why it is quiet and handles shocks better.
+?F [2] Dysk SSD warto regularnie defragmentować. ¦ It is worth defragmenting an SSD regularly.
+> Nie przyspiesza to pracy, a zużywa komórki. System używa polecenia TRIM. ¦ It does not speed it up and wears out the cells. The system uses the TRIM command.
+?F [1] Zasilacz komputerowy można bezpiecznie rozebrać zaraz po odłączeniu kabla. ¦ A computer power supply can be safely taken apart right after unplugging the cable.
+> Kondensatory mogą długo trzymać niebezpieczny ładunek. ¦ Capacitors can hold a dangerous charge for a long time.
+?P [2] Zintegrowany układ graficzny korzysta zwykle z części pamięci RAM. ¦ An integrated graphics chip usually uses part of the RAM.
+> Karta dedykowana ma własną pamięć. ¦ A dedicated card has its own memory.
+?F [2] Kabel USB-C zawsze przesyła obraz do monitora. ¦ A USB-C cable always carries a picture to a monitor.
+> USB-C to kształt złącza. Obsługa obrazu zależy od portu i kabla. ¦ USB-C is the shape of the connector. Video depends on the port and the cable.
+?P [2] Macierz RAID 1 z dwóch dysków działa dalej po awarii jednego z nich. ¦ A two-disk RAID 1 array keeps working after one of the disks fails.
+> Oba dyski mają te same dane. To nadal nie zastępuje kopii zapasowej. ¦ Both disks hold the same data. It still does not replace a backup.
+? [2] Które podzespoły **zwykle** wkłada się w gniazda płyty głównej? (kilka) ¦ Which components are **usually** put into motherboard sockets or slots? (several)
++ pamięć RAM ¦ RAM
++ procesor ¦ processor
++ karta graficzna ¦ graphics card
+- monitor
+- zasilacz ¦ power supply
+> Zasilacz mocuje się do obudowy i łączy przewodami. ¦ The power supply is fixed to the case and connected with cables.
+? [2] Co warto zrobić, zanim dotkniesz podzespołów? (kilka) ¦ What is worth doing before you touch the components? (several)
++ odłączyć zasilanie ¦ disconnect the power
++ założyć opaskę antystatyczną ¦ put on an antistatic strap
++ zdjąć biżuterię z dłoni ¦ take jewellery off your hands
+- włożyć wełniany sweter ¦ put on a woollen sweater
+- zwilżyć styki wodą ¦ wet the contacts with water
+> Wełna łatwo gromadzi ładunek, a woda grozi zwarciem. ¦ Wool easily builds up charge, and water may cause a short circuit.
+?L [2] RAID, który tworzy lustrzaną kopię dysku, to RAID ___. ¦ RAID that makes a mirror copy of a disk is RAID ___.
++ 1
+> Pojemność dwóch dysków równa się wtedy pojemności jednego. ¦ Two disks then have the capacity of one.
+?L [2] Karta graficzna w typowym komputerze trafia do gniazda PCI Express x___. ¦ In a typical computer the graphics card goes into a PCI Express x___ slot.
++ 16
+> To najdłuższe gniazdo na płycie. ¦ It is the longest slot on the board.
+?L [2] Test sprzętu wykonywany tuż po włączeniu komputera oznacza się skrótem ___. ¦ The hardware test run right after the computer is switched on is called ___ for short.
++ POST
+> Błędy zgłasza dźwiękiem, diodą albo kodem. ¦ It reports errors with a sound, a light or a code.
+?L [3] Zasilacz oddaje 400 W przy sprawności 80%. Z gniazdka pobiera wtedy ___ W. ¦ A power supply delivers 400 W at 80% efficiency. It then draws ___ W from the wall socket.
++ 500
+> 400 : 0,8 = 500. Różnica zmienia się w ciepło. ¦ 400 ÷ 0.8 = 500. The difference turns into heat.
+?D [1] Połącz podzespół z zadaniem. ¦ Match the component with its job.
+: procesor ¦ processor => wykonuje obliczenia ¦ does calculations
+: dysk ¦ disk => przechowuje pliki ¦ stores files
+: zasilacz ¦ power supply => dostarcza napięcia ¦ supplies voltages
+: karta sieciowa ¦ network card => łączy z siecią ¦ connects to the network
+> Wszystko spina płyta główna. ¦ The motherboard ties it all together.
+?D [2] Połącz jednostkę z parametrem. ¦ Match the unit with the parameter.
+: GHz => taktowanie procesora ¦ processor clock speed
+: W => moc zasilacza ¦ power supply rating
+: TB => pojemność dysku ¦ disk capacity
+: obr./min ¦ rpm => prędkość talerzy HDD ¦ HDD platter speed
+> Typowe dyski HDD mają 5400 lub 7200 obrotów. ¦ Typical HDDs run at 5400 or 7200 rpm.
+?D [2] Połącz wtyczkę zasilacza z odbiornikiem. ¦ Match the power supply plug with what it powers.
+: 24-pin => płyta główna ¦ motherboard
+: EPS 4+4 => procesor ¦ processor
+: PCIe 6+2 => karta graficzna ¦ graphics card
+: SATA => dysk ¦ disk
+> Kształty wtyczek utrudniają pomyłkę, więc niczego nie wciskaj na siłę. ¦ The plug shapes make mistakes harder, so never force anything.
+?D [3] Połącz poziom RAID z najmniejszą liczbą dysków. ¦ Match the RAID level with the minimum number of disks.
+: RAID 1 => 2
+: RAID 5 => 3
+: RAID 6 => 4
+> RAID 6 przetrwa awarię dwóch dysków. ¦ RAID 6 survives the failure of two disks.
+?K [2] Ułóż wymianę dysku na nowy z zachowaniem danych. ¦ Order the steps of replacing a disk while keeping the data.
+1. kopia zapasowa ¦ backup
+2. klonowanie na nowy dysk ¦ cloning to the new disk
+3. wyłączenie i odłączenie zasilania ¦ shutting down and disconnecting the power
+4. montaż nowego dysku ¦ fitting the new disk
+5. test uruchomienia ¦ a startup test
+> Nowy dysk podłącza się do klonowania na przykład przez USB. ¦ For cloning, the new disk can be connected over USB, for example.
+?K [2] Ułóż płyty główne od najmniejszej. ¦ Order the motherboards from the smallest.
+1. Mini-ITX
+2. Micro-ATX
+3. ATX
+4. E-ATX
+> Mniejsza płyta ma zwykle mniej gniazd. ¦ A smaller board usually has fewer slots.
+?W [2] Który wiersz pokazuje dysk z groźnym objawem? ¦ Which line shows a disk with a dangerous symptom?
+~
+SSD1  34 °C  realokacje: 0
+SSD2  36 °C  realokacje: 0
+HDD1  38 °C  realokacje: 1840
+HDD2  37 °C  realokacje: 0
+~
+~en
+SSD1  34 °C  reallocated: 0
+SSD2  36 °C  reallocated: 0
+HDD1  38 °C  reallocated: 1840
+HDD2  37 °C  reallocated: 0
+~
++ 3
+> Dużo przeniesionych sektorów zapowiada awarię. Od razu zrób kopię danych. ¦ Many reallocated sectors signal a coming failure. Back up the data at once.
+= druk
+? [1] Drukarka jest gotowa, ale dokumenty stoją w kolejce i nic się nie drukuje. Co zrobić w Windows? ¦ The printer is ready, but documents are stuck in the queue and nothing prints. What should you do in Windows?
++ Uruchomić ponownie usługę Bufor wydruku ¦ Restart the Print Spooler service § Można też usunąć z kolejki uszkodzone zadanie. ¦ You can also delete the faulty job from the queue.
+- Sformatować dysk ¦ Format the disk § Kasuje dane, a problem dotyczy kolejki. ¦ It erases data, and the problem is the queue.
+- Wymienić toner ¦ Replace the toner § Drukarka zgłasza gotowość. ¦ The printer reports it is ready.
+- Zwiększyć rozdzielczość ekranu ¦ Raise the screen resolution § Ekran nie wpływa na kolejkę. ¦ The screen does not affect the queue.
+? [2] Która technologia druku wymaga podgrzania tuszu, aby wyrzucić kroplę? ¦ Which printing technology heats the ink to eject a drop?
++ Atramentowa termiczna ¦ Thermal inkjet § Pęcherzyk pary wypycha kroplę z dyszy. ¦ A vapour bubble pushes a drop out of the nozzle.
+- Atramentowa piezoelektryczna ¦ Piezoelectric inkjet § Kroplę wypycha odkształcający się kryształ. ¦ A crystal that changes shape pushes the drop out.
+- Igłowa ¦ Dot matrix § Igły uderzają w taśmę barwiącą. ¦ Pins strike an ink ribbon.
+- Laserowa ¦ Laser § Używa proszku, a nie tuszu. ¦ It uses powder, not ink.
+? [2] Szkoła chce drukować tanio kilka tysięcy stron tekstu miesięcznie. Jaka drukarka pasuje najlepiej? ¦ A school wants to print several thousand pages of text a month cheaply. Which printer fits best?
++ Laserowa monochromatyczna ¦ A black-and-white laser § Drukuje szybko, a koszt strony jest niski. ¦ It prints fast and the cost per page is low.
+- Fotograficzna sublimacyjna ¦ A dye-sublimation photo printer § Służy do drogich odbitek. ¦ It is for expensive photo prints.
+- Drukarka paragonów ¦ A receipt printer § Drukuje na wąskiej rolce. ¦ It prints on a narrow roll.
+- Drukarka 3D ¦ A 3D printer § Buduje przedmioty. ¦ It builds objects.
+? [2] Na skanach z podajnika widać pionową linię, a skany z szyby są czyste. Co wyczyścić? ¦ Scans from the feeder show a vertical line, but scans from the glass are clean. What should you clean?
++ Wąski pasek szyby pod podajnikiem ¦ The narrow glass strip under the feeder § Kartka przesuwa się nad nim, więc jeden pyłek rysuje linię. ¦ The sheet slides over it, so one speck draws a line.
+- Zespół utrwalający ¦ The fuser unit § Bierze udział w druku, nie w skanowaniu. ¦ It takes part in printing, not scanning.
+- Ekran komputera ¦ The computer screen § Linia jest w zapisanym obrazie. ¦ The line is in the saved image.
+- Pojemnik na tusz ¦ The ink cartridge § Nie służy do skanowania. ¦ It is not used for scanning.
+?P [2] Technologia OCR zamienia obraz strony na tekst, który można edytować. ¦ OCR technology turns an image of a page into text that can be edited.
+> Wynik trzeba sprawdzić, bo litery bywają mylone. ¦ Check the result, because letters can be mixed up.
+?F [1] Po wydruku toner w drukarce laserowej schnie na papierze jak tusz. ¦ After printing, toner in a laser printer dries on paper like ink.
+> Toner to proszek wtapiany w papier gorącem. ¦ Toner is a powder melted into the paper by heat.
+?F [2] Matryca IPS daje gorsze kąty widzenia niż TN. ¦ An IPS panel has worse viewing angles than TN.
+> Jest odwrotnie, dlatego IPS wybiera się do pracy z grafiką. ¦ It is the other way round, which is why IPS is chosen for graphics work.
+? [2] Co wpływa na jakość skanu? (kilka) ¦ What affects the quality of a scan? (several)
++ rozdzielczość optyczna ¦ optical resolution
++ głębia barw ¦ colour depth
++ czystość szyby ¦ a clean glass
+- długość kabla zasilającego ¦ the length of the power cable
+- nazwa pliku ¦ the file name
+> Rozdzielczość interpolowana nie dodaje prawdziwych szczegółów. ¦ Interpolated resolution adds no real detail.
+?L [2] Drukowanie po obu stronach kartki to druk w trybie ___. ¦ Printing on both sides of a sheet is called ___ printing.
++ duplex | dupleks | dwustronnym | dwustronny | double-sided | two-sided
+> Oszczędza papier. ¦ It saves paper.
+?L [1] Arkusz A4 ma szerokość 210 mm i wysokość ___ mm. ¦ An A4 sheet is 210 mm wide and ___ mm high.
++ 297
+> Dwa arkusze A4 obok siebie tworzą A3. ¦ Two A4 sheets side by side make A3.
+?L [2] Monitor o rozdzielczości Full HD ma 1920 × ___ pikseli. ¦ A Full HD monitor has 1920 × ___ pixels.
++ 1080
+> To proporcje 16:9. ¦ Its aspect ratio is 16:9.
+?D [2] Połącz objaw wydruku z przyczyną. ¦ Match the print symptom with its cause.
+: blada strona ¦ a pale page => kończy się toner ¦ toner running low
+: rozmazany toner ¦ smudged toner => zużyty zespół utrwalający ¦ a worn fuser unit
+: kilka kartek naraz ¦ several sheets at once => zużyta rolka lub wilgotny papier ¦ a worn roller or damp paper
+> Wilgotny papier skleja się w podajniku. ¦ Damp paper sticks together in the tray.
+?D [2] Połącz urządzenie z kierunkiem danych. ¦ Match the device with its data direction.
+: skaner ¦ scanner => wejście ¦ input
+: projektor ¦ projector => wyjście ¦ output
+: ekran dotykowy ¦ touchscreen => wejście i wyjście ¦ input and output
+> Kierunek określa się z punktu widzenia komputera. ¦ The direction is seen from the computer’s side.
+?K [2] Ułóż dodawanie drukarki sieciowej. ¦ Order the steps of adding a network printer.
+1. podłączenie do sieci i zasilania ¦ connecting it to the network and power
+2. nadanie stałego adresu IP ¦ giving it a fixed IP address
+3. instalacja sterownika na komputerze ¦ installing the driver on the computer
+4. wydruk strony testowej ¦ printing a test page
+> Stały adres sprawia, że komputer zawsze ją znajdzie. ¦ With a fixed address the computer always finds it.
+?W [2] Która pozycja w spisie to urządzenie, które nie drukuje? ¦ Which item on the list is a device that does not print?
+~
+laser, toner czarny
+ploter, tusz, rolka A0
+skaner, szyba A4, 600 dpi
+termiczna, rolka 58 mm
+~
+~en
+laser, black toner
+plotter, ink, A0 roll
+scanner, A4 glass, 600 dpi
+thermal, 58 mm roll
+~
++ 3
+> Skaner tylko odczytuje obraz z kartki. ¦ A scanner only reads an image from a sheet.
+= praca
+? [1] Na podłodze serwerowni pali się urządzenie pod napięciem. Czym **nie** wolno gasić? ¦ A live electrical device is burning on the server room floor. What must you **not** use to put it out?
++ Wodą ¦ Water § Woda przewodzi prąd i grozi porażeniem. ¦ Water conducts electricity and may cause a shock.
+- Gaśnicą śniegową ¦ A carbon dioxide extinguisher § Nadaje się do urządzeń elektrycznych. ¦ It is suitable for electrical equipment.
+- Gaśnicą proszkową do 1000 V ¦ A powder extinguisher rated to 1000 V § Dopuszczona do urządzeń pod napięciem według etykiety. ¦ It is approved for live equipment, as its label says.
+- Gaśnicą na gaz obojętny ¦ An inert gas extinguisher § Gaz nie przewodzi prądu i nie niszczy sprzętu. ¦ The gas does not conduct electricity or damage equipment.
+? [1] Jak ustawić monitor, żeby nie męczyć szyi? ¦ How should you place a monitor to avoid tiring your neck?
++ Górna krawędź ekranu na wysokości oczu lub trochę niżej ¦ The top edge of the screen at eye level or slightly below § Wzrok kieruje się wtedy lekko w dół. ¦ Your eyes then look slightly down.
+- Jak najwyżej, nad głową ¦ As high as possible, above your head § Zmusza do odchylania głowy. ¦ It forces you to tilt your head back.
+- Na podłodze ¦ On the floor § Zmusza do pochylania się. ¦ It forces you to bend.
+- Dziesięć centymetrów od twarzy ¦ Ten centimetres from your face § To zdecydowanie za blisko. ¦ That is far too close.
+? [2] Faktura za naprawę wynosi 615 zł brutto, a VAT to 23%. Ile wynosi kwota netto? ¦ A repair invoice is 615 zł gross and VAT is 23%. What is the net amount?
++ 500 zł § 615 : 1,23 = 500. ¦ 615 ÷ 1.23 = 500.
+- 473,55 zł § Odjęto 23% od kwoty brutto, a VAT liczy się od netto. ¦ 23% was taken off the gross amount, but VAT is calculated on the net.
+- 592 zł § Odjęto 23 zł, a nie 23%. ¦ 23 zł was subtracted, not 23%.
+- 115 zł § To sama kwota podatku. ¦ This is the tax alone.
+? [2] Serwis zabiera komputer z danymi klientów do naprawy. Co powinien najpierw uzgodnić z firmą? ¦ A repair service is taking away a computer with customer data. What should it agree with the company first?
++ Zasady powierzenia i ochrony danych osobowych ¦ The rules for handling and protecting personal data § RODO wymaga umowy, gdy ktoś przetwarza dane w cudzym imieniu. ¦ GDPR requires a contract when someone processes data on another’s behalf.
+- Kolor obudowy ¦ The colour of the case § Nie wpływa na bezpieczeństwo danych. ¦ It does not affect data security.
+- Publikację listy klientów ¦ Publishing the customer list § To naruszenie ochrony danych. ¦ This would be a data breach.
+- Hasła prywatne pracowników ¦ Employees’ private passwords § Haseł nie wolno wyłudzać ani zbierać. ¦ Passwords must not be requested or collected.
+?P [1] Zużytych akumulatorów i baterii nie wyrzuca się do zwykłego kosza. ¦ Used batteries do not go into ordinary rubbish.
+> Trafiają do oznaczonych pojemników w sklepach i szkołach. ¦ They go into marked containers in shops and schools.
+?F [2] Po porażeniu prądem można od razu wrócić do pracy, jeśli nic nie boli. ¦ After an electric shock you can go straight back to work if nothing hurts.
+> Zaburzenia pracy serca mogą pojawić się później, więc potrzebna jest ocena lekarza. ¦ Heart problems can appear later, so a doctor should check you.
+?P [2] Dokumentacja powykonawcza sieci opisuje, jak ją naprawdę zbudowano. ¦ As-built network documentation describes how it was really built.
+> Projekt pokazuje plan, a w trakcie prac często coś się zmienia. ¦ A design shows the plan, and things often change during the work.
+? [2] Co powinna zawierać oferta na budowę sieci? (kilka) ¦ What should an offer to build a network include? (several)
++ zakres prac ¦ the scope of work
++ koszt materiałów i robocizny ¦ the cost of materials and labour
++ termin wykonania ¦ the completion date
+- prywatne hasła klienta ¦ the customer’s private passwords
+- zdjęcia z wakacji ekipy ¦ the team’s holiday photos
+> Dobrze jest dopisać także warunki gwarancji. ¦ It is a good idea to add the warranty terms as well.
+?L [2] Kabel kosztuje 2 zł za metr. Trzeba 150 m i 10% zapasu. Zapłacisz ___ zł. ¦ Cable costs 2 zł per metre. You need 150 m plus 10% spare. You will pay ___ zł.
++ 330
+> 150 + 15 = 165 m, a 165 · 2 = 330. ¦ 150 + 15 = 165 m, and 165 · 2 = 330.
+?L [2] Montaż jednego gniazda trwa 15 minut. Dwanaście gniazd zajmie ___ godz. ¦ Fitting one socket takes 15 minutes. Twelve sockets will take ___ h.
++ 3
+> 12 · 15 = 180 minut. ¦ 12 · 15 = 180 minutes.
+?D [2] Połącz sytuację z numerem alarmowym w Polsce. ¦ Match the situation with the emergency number in Poland.
+: pożar ¦ fire => 998
+: kradzież sprzętu ¦ stolen equipment => 997
+: nieprzytomna osoba ¦ unconscious person => 999
+> Pod numer 112 zadzwonisz w każdej z tych sytuacji. ¦ You can call 112 in any of these situations.
+?K [2] Ułóż rozmowę z niezadowolonym klientem. ¦ Order the steps of talking to an unhappy customer.
+1. wysłuchanie bez przerywania ¦ listening without interrupting
+2. pytania o szczegóły ¦ asking about the details
+3. propozycja rozwiązania ¦ offering a solution
+4. uzgodnienie terminu ¦ agreeing on a date
+5. sprawdzenie, czy problem zniknął ¦ checking that the problem is gone
+> Najpierw zrozum kłopot, potem go rozwiązuj. ¦ Understand the trouble first, then solve it.
+?W [2] W kosztorysie jedna wartość jest źle policzona. Który to wiersz? ¦ One value in the estimate is wrong. Which line is it?
+~
+gniazda     6 x 20 = 120
+kabel      50 x 3  = 150
+robocizna   4 x 60 = 280
+panel       1 x 90 = 90
+~
+~en
+sockets     6 x 20 = 120
+cable      50 x 3  = 150
+labour      4 x 60 = 280
+panel       1 x 90 = 90
+~
++ 3
+> 4 · 60 = 240, a nie 280. ¦ 4 · 60 = 240, not 280.
+= ochrona
+? [1] Program udaje przydatną aplikację, a w tle otwiera dostęp do komputera. Co to jest? ¦ A program pretends to be a useful app and opens access to the computer in the background. What is it?
++ Koń trojański ¦ A Trojan horse § Osoba instaluje go sama, bo wygląda niewinnie. ¦ People install it themselves because it looks harmless.
+- Zapora sieciowa ¦ A firewall § Chroni przed niechcianym ruchem. ¦ It protects against unwanted traffic.
+- Ciasteczko ¦ A cookie § To mały plik zapisywany przez stronę. ¦ This is a small file saved by a website.
+- Sterownik ¦ A driver § Pozwala systemowi obsługiwać sprzęt. ¦ It lets the system use hardware.
+? [2] Czym robak różni się od klasycznego wirusa? ¦ How does a worm differ from a classic virus?
++ Rozprzestrzenia się sam przez sieć ¦ It spreads by itself over a network § Wirus dołącza się do pliku, który ktoś musi uruchomić. ¦ A virus attaches to a file that someone must run.
+- Działa tylko w Linuksie ¦ It only works in Linux § Robaki atakowały różne systemy. ¦ Worms have attacked various systems.
+- Jest zawsze nieszkodliwy ¦ It is always harmless § Potrafi sparaliżować całą sieć. ¦ It can paralyse a whole network.
+- Wymaga drukarki ¦ It needs a printer § Do rozchodzenia się wystarcza mu sieć. ¦ A network is enough for it to spread.
+? [2] Co oznacza zasada kopii zapasowych **3-2-1**? ¦ What does the **3-2-1** backup rule mean?
++ 3 kopie danych, 2 rodzaje nośników, 1 kopia poza budynkiem ¦ 3 copies of data, 2 types of media, 1 copy off-site § Pożar albo kradzież nie zniszczy wtedy wszystkiego. ¦ A fire or theft will not destroy everything then.
+- 3 hasła, 2 konta, 1 komputer ¦ 3 passwords, 2 accounts, 1 computer § Zasada dotyczy kopii danych. ¦ The rule concerns copies of data.
+- Kopia co 3 lata, 2 miesiące i 1 dzień ¦ A backup every 3 years, 2 months and 1 day § Zasada nie mówi o terminach. ¦ The rule says nothing about dates.
+- 3 partycje na 2 dyskach w 1 komputerze ¦ 3 partitions on 2 disks in 1 computer § Awaria komputera zniszczyłaby wszystko. ¦ A computer failure would destroy everything.
+?F [1] Kłódka w przeglądarce gwarantuje, że sklep internetowy jest uczciwy. ¦ A padlock in the browser guarantees that an online shop is honest.
+> Oznacza szyfrowane połączenie. Oszust też może je mieć. ¦ It means the connection is encrypted. A scammer can have that too.
+?P [2] Program do przechowywania haseł pozwala mieć inne, długie hasło w każdym serwisie. ¦ A password manager lets you have a different, long password for every service.
+> Zapamiętujesz tylko jedno hasło główne. ¦ You only remember one master password.
+?F [2] Program typu freeware ma zawsze otwarty kod źródłowy. ¦ Freeware always has open source code.
+> Jest bezpłatny, ale kod może być zamknięty. ¦ It is free of charge, but its code may be closed.
+? [2] Co powinno wzbudzić podejrzenia w e-mailu? (kilka) ¦ What should make you suspicious of an email? (several)
++ adres nadawcy z literówką ¦ a sender address with a typo
++ ponaglanie i groźby ¦ pressure and threats
++ nieoczekiwany załącznik ¦ an unexpected attachment
+- własne imię w podpisie znanej osoby ¦ a known person’s own name in their signature
+- brak obrazków ¦ no pictures
+> W razie wątpliwości zadzwoń do nadawcy pod znany numer. ¦ If in doubt, call the sender on a number you know.
+?L [2] Program, który zapisuje naciskane klawisze, to ___. ¦ A program that records the keys you press is a ___.
++ keylogger
+> Może tak wykraść hasła. ¦ It can steal passwords this way.
+?D [2] Połącz atak z opisem. ¦ Match the attack with its description.
+: phishing => podszywa się pod znaną instytucję ¦ pretends to be a known institution
+: brute force => sprawdza kolejne hasła ¦ tries passwords one by one
+: man in the middle => podsłuchuje połączenie ¦ listens in on a connection
+: spoofing => fałszuje adres nadawcy ¦ fakes the sender’s address
+> Przed częścią z nich chroni szyfrowanie i drugi składnik logowania. ¦ Encryption and a second sign-in factor protect against some of them.
+?D [2] Połącz cel ochrony z przykładem. ¦ Match the security goal with an example.
+: poufność ¦ confidentiality => szyfrowanie pliku ¦ encrypting a file
+: integralność ¦ integrity => suma kontrolna ¦ a checksum
+: dostępność ¦ availability => zapasowy serwer ¦ a spare server
+> Te trzy cele tworzą razem podstawę bezpieczeństwa informacji. ¦ Together these three goals are the basis of information security.
+?K [2] Ułóż bezpieczne odtworzenie danych po ataku. ¦ Order the steps of safely restoring data after an attack.
+1. odłączenie od sieci ¦ disconnecting from the network
+2. czysta instalacja systemu ¦ a clean system installation
+3. aktualizacje i ochrona ¦ updates and protection
+4. sprawdzenie kopii pod kątem zagrożeń ¦ scanning the backup for threats
+5. przywrócenie danych ¦ restoring the data
+> Kopia mogła powstać już po zakażeniu. ¦ The backup may have been made after the infection.
+= cyfry
+? [2] Ile to w systemie dwójkowym `1011 + 1`? ¦ What is `1011 + 1` in binary?
++ `1100` § 11 + 1 = 12. ¦ 11 + 1 = 12.
+- `1012` § W systemie dwójkowym nie ma cyfry 2. ¦ There is no digit 2 in binary.
+- `1111` § To 15. ¦ This is 15.
+- `1010` § To 10, czyli o jeden mniej. ¦ This is 10, one less.
+? [2] Która bramka daje 0 tylko wtedy, gdy oba wejścia są równe 1? ¦ Which gate gives 0 only when both inputs are 1?
++ NAND § To zaprzeczenie bramki AND. ¦ This is the negation of the AND gate.
+- NOR § Daje 1 tylko przy dwóch zerach. ¦ It gives 1 only for two zeros.
+- OR § Daje 0 tylko przy dwóch zerach. ¦ It gives 0 only for two zeros.
+- XNOR § Daje 1, gdy wejścia są równe. ¦ It gives 1 when the inputs are equal.
+?F [2] Liczba szesnastkowa `10` to dziesiętnie dziesięć. ¦ The hexadecimal number `10` is ten in decimal.
+> To szesnaście. Dziesięć zapisuje się jako A. ¦ It is sixteen. Ten is written as A.
+?P [2] Bramka NOT ma jedno wejście. ¦ A NOT gate has one input.
+> Zamienia 0 na 1, a 1 na 0. ¦ It turns 0 into 1 and 1 into 0.
+?L [2] Na 4 bitach największą liczbą bez znaku jest ___. ¦ The largest unsigned number in 4 bits is ___.
++ 15
+> 2^4 = 16 wartości, licząc od zera. ¦ 2^4 = 16 values, counting from zero.
+?D [2] Połącz przedrostek z mnożnikiem. ¦ Match the prefix with its multiplier.
+: kilo => 10^3
+: mega => 10^6
+: giga => 10^9
+: kibi => 2^10
+> Przedrostki dwójkowe mają na końcu „bi”. ¦ Binary prefixes end in “bi”.
+?W [2] Który wiersz tabeli bramki AND jest błędny? ¦ Which line of the AND gate table is wrong?
+~
+0 AND 0 = 0
+0 AND 1 = 1
+1 AND 0 = 0
+1 AND 1 = 1
+~
++ 2
+> AND daje 1 tylko wtedy, gdy oba wejścia mają 1. ¦ AND gives 1 only when both inputs are 1.
+= serwis
+? [2] Miernik ma zmierzyć napięcie 12 V z zasilacza komputera. Jaki tryb wybrać? ¦ A meter should measure 12 V from a computer power supply. Which mode should you choose?
++ Napięcie stałe, zakres 20 V ¦ DC voltage, 20 V range § Zakres musi być większy od mierzonej wartości. ¦ The range must be higher than the measured value.
+- Napięcie zmienne, zakres 200 V ¦ AC voltage, 200 V range § Zasilacz daje na wyjściu napięcie stałe. ¦ The supply outputs DC voltage.
+- Rezystancja ¦ Resistance § Mierzy się ją bez napięcia. ¦ It is measured with no voltage present.
+- Prąd, zakres 10 A ¦ Current, 10 A range § Wpięcie równolegle spowoduje zwarcie. ¦ Connecting it in parallel causes a short circuit.
+?P [1] Po naprawie warto przetestować sprzęt, zanim odda się go klientowi. ¦ After a repair it is worth testing the equipment before returning it to the customer.
+> Wynik testu wpisuje się do karty naprawy. ¦ The test result goes into the repair record.
+?D [2] Połącz narzędzie z zastosowaniem. ¦ Match the tool with its use.
+: karta POST ¦ POST card => kody błędów startu ¦ startup error codes
+: multimetr ¦ multimeter => napięcia zasilacza ¦ power supply voltages
+: sprężone powietrze ¦ compressed air => usuwanie kurzu ¦ removing dust
+> Podczas przedmuchiwania przytrzymaj łopatki wentylatora. ¦ Hold the fan blades still while blowing out dust.
+?L [2] Test pamięci RAM wbudowany w Windows uruchomisz poleceniem `___`. ¦ You start the RAM test built into Windows with the command `___`.
++ mdsched | mdsched.exe
+> Test działa po ponownym uruchomieniu komputera. ¦ The test runs after the computer restarts.
+?K [2] Komputer się nie włącza. Ułóż sprawdzanie od najprostszego. ¦ A computer does not turn on. Order the checks from the simplest.
+1. gniazdko i kabel ¦ the socket and cable
+2. włącznik na zasilaczu ¦ the switch on the power supply
+3. wtyczki wewnątrz obudowy ¦ the plugs inside the case
+4. podmiana zasilacza na sprawny ¦ swapping in a working power supply
+> Zanim otworzysz obudowę, odłącz zasilanie. ¦ Disconnect the power before you open the case.

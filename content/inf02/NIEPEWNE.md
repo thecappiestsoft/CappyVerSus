@@ -14,3 +14,9 @@ Obliczenia sprawdza `node tools/test-inf02.js`. Polecenia i część faktów por
 | Kolejność pomocy porażonemu | Zgodna z ogólnym schematem, ale warto porównać z bieżącymi wytycznymi. |
 | Jednostka danych warstwy transportowej: segment | Dla UDP mówi się o datagramie. |
 | Szybkość dysku SSD SATA, około 550 MB/s | Wartość praktyczna, nie z normy. |
+| Żółta powłoka światłowodu jednomodowego | Zwyczaj według TIA-598. Niektórzy producenci stosują inne kolory, dlatego w pytaniu jest „zwykle”. |
+| Gaśnica proszkowa do 1000 V | Tak podają etykiety producentów, z odstępem co najmniej 1 m. Liczy się etykieta konkretnej gaśnicy. |
+| Górna krawędź monitora na wysokości oczu | Ogólne zalecenie. Przy okularach progresywnych ekran ustawia się niżej. |
+| Komputer się nie włącza: kolejność sprawdzania | Rozsądny schemat, a nie norma. W serwisie kolejność może być inna. |
+| Rozmowa z niezadowolonym klientem | Jeden z dobrych schematów, inne podręczniki mogą podawać dodatkowe kroki. |
+| Wymagania Windows 11 | Stan z grudnia 2026 r. według strony Microsoftu. |
