@@ -1,0 +1,82 @@
+{
+ "bhp": [
+  46,
+  "3be7c72fccc25525a6493d1bc905722d687dad61"
+ ],
+ "js": [
+  102,
+  "5262cc0561b86253cce839ddd6b6691ce9d0e14b"
+ ],
+ "php": [
+  99,
+  "2abb07ffca755aaa8cb3f8da27b508fb5ab573ed"
+ ],
+ "srod": [
+  26,
+  "c4c8949460a3ecfaaf3028e22d087ea70f69d6e6"
+ ],
+ "inf": [
+  91,
+  "217a4722ce530a459f65cce17bda7f89c639d7a7"
+ ],
+ "algo": [
+  56,
+  "7361816297a0e8b3081061a932340bba9fe783fb"
+ ],
+ "proj": [
+  53,
+  "b79d080ec4f920d1879bfa2fa4362e1963aba794"
+ ],
+ "lang": [
+  73,
+  "54abf1bd5144c770fb5c98fa622ebebd4d9680c2"
+ ],
+ "obj": [
+  78,
+  "174ef62c4df02ac359b5300d1ff7c7ef3c0a72f5"
+ ],
+ "desk": [
+  74,
+  "83c9a5d171a3ea7d369619215be58212c8797b14"
+ ],
+ "mob": [
+  82,
+  "421e438e6ae37777b858b98a6988b9ef090585d3"
+ ],
+ "web": [
+  87,
+  "ec48097728ed0dc77c869af44c76d2abfdc7ec90"
+ ],
+ "test": [
+  46,
+  "c49e0a06ec7438264195e3be0b8a508b5819134b"
+ ],
+ "jez": [
+  53,
+  "5bf13861c069eab418e00cf6cf76ebd26e42312b"
+ ],
+ "html": [
+  63,
+  "3b3022581d1612387ba740ca83ca083f36d5192f"
+ ],
+ "css": [
+  85,
+  "0a3e0b3327da4aee4d1b8bb97edd2668c92372b9"
+ ],
+ "www": [
+  58,
+  "480a46e37502399a3563ffb519ed7e07f8636712"
+ ],
+ "dbp": [
+  52,
+  "b24f3bee489c5a0cfe40347fe5820500ede79f12"
+ ],
+ "sql": [
+  93,
+  "c2cccdc7b71a5604388c48df2699b768abcb21e1"
+ ],
+ "dba": [
+  34,
+  "9dfce57eda8ca052d75567b807a9381b0f4395d1"
+ ]
+}

@@ -140,6 +140,15 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
 /* cappy-a11y v1: przyklejony pasek nie zasłania miejsca z fokusem, a przy dużym powiększeniu nie zabiera ekranu */
 .lesson{padding:.15em 0}.pmid>*{min-width:0}@media(max-width:400px){.pops select{flex:1 1 100%;max-width:100%}.pmid{flex:1 1 60%}}html{scroll-padding-bottom:110px}@media(max-width:400px),(max-height:420px){.startbar{position:static}}
 
+/* strona zbiorcza: układ jak w CappyOffice, kolory gry */
+.zhero{display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:center;padding:1rem 0 1.4rem}.zhero h1{font-size:clamp(2.8rem,7.5vw,5rem);margin:0;letter-spacing:-.02em}.zhero h1 b{color:var(--go)}.zhero h1 b.sus{color:#ff5a61}[data-theme=day] .zhero h1 b:not(.sus){color:#8a4b00}[data-theme=day] .zhero h1 b.sus{color:#a80f26}.zlead{font:italic 900 clamp(1.15rem,2.6vw,1.7rem)/1.2 var(--head);margin:.1rem 0 .6rem}.zkapi .svg{display:block;width:clamp(150px,24vw,270px)}.zkapi .svg svg{height:auto}
+.zh{font-size:1.6rem;margin:1.2rem 0 .7rem;scroll-margin-top:1rem}.siatka{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem;align-items:stretch}.siatka>*{margin:0}.zown{list-style:none;margin:0;padding:0;display:grid}
+.kafel{display:flex;flex-direction:column;background:var(--panel);color:var(--tx);border:var(--b);border-bottom:8px solid var(--k);border-radius:22px;padding:1rem 1.1rem 1.1rem}.apka{display:flex;gap:1rem;align-items:center;text-decoration:none;border-radius:14px}.apka:hover strong{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.kik{flex:none;width:112px;height:112px;border:var(--b);border-radius:20px;background:radial-gradient(circle at 50% 110%,#ffffff8c,transparent 65%),var(--k);display:grid;place-items:center}.kik .svg{width:92px;height:96px}.apka:hover .kik .svg{animation:hop .5s ease-in-out infinite alternate}.ktxt{display:grid;gap:.2rem;min-width:0}.ktxt strong{font:italic 900 1.5rem/1.15 var(--head)}.ktxt small{color:var(--dim);font-weight:700}.got{margin:.9rem 0 .4rem;font-weight:750}.gotowce{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}.gotowce a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .95rem;border:2.5px solid var(--ink);border-radius:22px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700}.gotowce a:hover{background:#fff1c9}
+.packs{display:grid;gap:.5rem}.zmix .packs,.dlg .packs{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}.pack{display:flex;gap:.7rem;align-items:flex-start;text-align:left;border:2.5px solid var(--ink);border-left:10px solid var(--k);border-radius:14px;background:#fff;color:var(--ink);font:500 .92rem/1.35 var(--sans);padding:.5rem .7rem;cursor:pointer}.pack:hover{background:#fff1c9}.pack>i{flex:none;width:26px;height:26px;border:2.5px solid var(--ink);border-radius:8px;display:grid;place-items:center;font:900 1rem/1 var(--sans);margin-top:.1rem}.pack[aria-pressed=true]{background:#ffe9a3}.pack[aria-pressed=true]>i{background:var(--ink);color:#ffe9ad}.pack>span{display:grid;min-width:0}.pack b{font:italic 900 1.08rem var(--head)}.pack small{color:var(--dim);font-weight:700}
+.mixs{margin-top:.8rem}.mixs .ol{margin:0 0 .35rem}.mixbar{display:flex;height:18px;border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}.mixbar i{transition:width .2s}.mixbar i+i{border-left:2.5px solid var(--ink)}.mixr{display:grid;gap:.1rem;margin:.5rem 0 0;font-weight:700;font-size:.92rem}.mixr input{width:100%;min-height:44px;accent-color:var(--ink);cursor:pointer;margin:0}.mixout{display:block;font-weight:750;font-variant-numeric:tabular-nums}
+.poolline{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;background:var(--panel);color:var(--tx);border:var(--b);border-radius:16px;padding:.45rem .6rem .45rem 1rem;margin-bottom:1rem}.poolline p{flex:1 1 200px;margin:0}.pdots{display:flex;gap:3px}.pdots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}.packh{border-left:8px solid var(--k);padding-left:.6rem;margin:1rem 0 .5rem}.packh small{font:600 .85rem var(--sans);color:var(--dim)}
+@media(max-width:620px){.zhero{grid-template-columns:1fr;text-align:center;padding-top:.2rem}.zhero .row{justify-content:center}.zkapi{order:-1;justify-self:center}.zkapi .svg{width:150px}.kik{width:84px;height:84px}.kik .svg{width:70px;height:74px}.apka{align-items:flex-start}.ktxt strong{font-size:1.25rem}}
+
 </style>
 </head>
 <body>
@@ -152,36 +161,53 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="live" class="sr" role="status" aria-live="polite"></div>
   <script>
-/* TU ZACZYNA SIĘ NOWA GRA. Wszystko, co ją odróżnia: nazwa, adres, zakresy, działy. Silnik, tryby, pokoje i wygląd są wspólne.
-   Po zmianie: node tools/build.js && node tools/test.js && node tools/bundle.js. Teksty mają postać 'polski|english'. */
+/* Rejestr pakietów pytań i zawodów. Silnik gry nie zna żadnego zawodu: dostaje listę pakietów, a pytania dokładają pliki js/pakiety/*.js (KV.addPack).
+   Nowy pakiet: wpis tutaj + content/<id>/*.txt. Nowy zawód: jedna pozycja w KV.PROFS. Teksty mają postać 'polski|english'.
+   topics: [skrót, nazwa, waga]. Waga = udział działu w egzaminie. shared: działy z pakietu „wsp” z własną wagą. Skróty działów są różne w całej grze. */
 (() => {
   const KV = globalThis.KV = globalThis.KV || {}, KQ = globalThis.KQ = globalThis.KQ || {};
-  /* działy: krótki skrót bez spacji → nazwa. Skrótu używają pliki z pytaniami („= dzial1”) */
-  KQ.SECTIONS = {
-    dzial1: 'Dział pierwszy|Topic one',
-    dzial2: 'Dział drugi|Topic two',
-    dzial3: 'Dział trzeci|Topic three',
+  KV.PACKS = {
+    /* wspólna część kwalifikacji programistycznych; nie wybiera się jej osobno */
+    wsp: { id: 'wsp', version: '1.0.0', hidden: 1, title: 'Wspólne działy|Shared topics', topics: [['bhp', 'BHP i ergonomia|Health and safety'], ['inf', 'Podstawy informatyki|IT basics'], ['jez', 'Język zawodowy i zespół|Workplace language and teamwork']] },
+    inf02: { id: 'inf02', version: '1.0.0', exam: 'INF.02', col: '#22b3a8', plOnly: 1, title: 'Systemy komputerowe, urządzenia peryferyjne i sieci lokalne|Computer systems, peripherals and local networks', full: 'Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i lokalnych sieci komputerowych',
+      topics: [['sieci', 'Sieci komputerowe|Computer networks', 37], ['systemy', 'Systemy operacyjne|Operating systems', 24], ['sprzet', 'Podzespoły komputera|Computer components', 13], ['druk', 'Drukarki i peryferia|Printers and peripherals', 7], ['praca', 'BHP, prawo i organizacja pracy|Safety, law and work organisation', 6], ['ochrona', 'Bezpieczeństwo i licencje|Security and licences', 5], ['cyfry', 'Systemy liczbowe i logika|Number systems and logic', 5], ['serwis', 'Serwis i dokumentacja|Repairs and documentation', 2]] },
+    inf03: { id: 'inf03', version: '1.0.0', exam: 'INF.03', col: '#ff8a2b', title: 'Strony, aplikacje internetowe i bazy danych|Websites, web applications and databases', full: 'Tworzenie i administrowanie stronami i aplikacjami internetowymi oraz bazami danych',
+      topics: [['html', 'HTML|HTML', 2], ['css', 'CSS|CSS', 3], ['www', 'Grafika, CMS i publikacja|Graphics, CMS and publishing', 2], ['dbp', 'Projekt bazy danych|Database design', 3], ['sql', 'Zapytania SQL|SQL queries', 6], ['dba', 'Administracja bazą|Database administration', 2], ['js', 'JavaScript|JavaScript', 7], ['php', 'PHP|PHP', 7], ['srod', 'Środowisko i testy|Tools and testing', 1]], shared: { bhp: 2, inf: 2, jez: 3 } },
+    inf04: { id: 'inf04', version: '1.0.0', exam: 'INF.04', col: '#a983ee', title: 'Projektowanie, programowanie i testowanie aplikacji|Designing, programming and testing applications', full: 'Projektowanie, programowanie i testowanie aplikacji',
+      topics: [['algo', 'Algorytmy|Algorithms', 2], ['proj', 'Projektowanie i licencje|Design and licences', 2], ['lang', 'C#, C++, Python, Java: język|C#, C++, Python, Java: language', 3], ['obj', 'Programowanie obiektowe|Object-oriented programming', 4], ['desk', 'Aplikacje desktopowe|Desktop applications', 6], ['mob', 'Aplikacje mobilne|Mobile applications', 7], ['web', 'Zaawansowane aplikacje webowe|Advanced web applications', 8], ['test', 'Testowanie i dokumentacja|Testing and documentation', 3]], shared: { bhp: 1, inf: 1, jez: 3 } },
+    /* pytania z edytora i z plików; mogą należeć do dowolnego działu */
+    own: { id: 'own', version: '1.0.0', exam: 'Własne|My own', col: '#f2719a', title: 'Własny zestaw|My own set', topics: [['dzial1', 'Dział pierwszy|Topic one'], ['dzial2', 'Dział drugi|Topic two'], ['dzial3', 'Dział trzeci|Topic three']] },
   };
+  KV.PROFS = {
+    programista: { id: 'programista', col: '#ff8a2b', title: 'Technik programista|Programming technician', packs: ['inf03', 'inf04'], about: 'Strony, bazy danych, PHP i JavaScript, programowanie obiektowe, aplikacje mobilne i desktopowe.|Websites, databases, PHP and JavaScript, object-oriented programming, mobile and desktop apps.' },
+    informatyk: { id: 'informatyk', col: '#22b3a8', title: 'Technik informatyk|IT technician', packs: ['inf02', 'inf03'], about: 'Sieci, systemy operacyjne, podzespoły i peryferia, a do tego strony i bazy danych.|Networks, operating systems, hardware and peripherals, plus websites and databases.' },
+  };
+  /* dział → nazwa oraz dział → pakiet, do którego należy */
+  KQ.SECTIONS = {}; KV.OWNER = {}; for (const p of Object.values(KV.PACKS)) { p.license = p.license || 'MIT'; p.author = p.author || 'CappySoft'; p.mix = { ...(p.shared || {}) }; for (const [id, name, w] of p.topics) { KQ.SECTIONS[id] = name; KV.OWNER[id] = p.id; p.mix[id] = w || 1; } }
+  KV.addPack = (id, d) => { const p = KV.PACKS[id]; p.questions = d.questions || []; p.links = d.links || []; p.diff = d.diff || {}; p.glink = d.glink || {}; };
+})();
+
+</script>
+  <script>
+/* Nazwa, adres i identyfikator gry. Pakiety pytań i zawody są w js/pakiety.js. Po zmianie: node tools/build.js && node tools/bundle.js. Teksty mają postać 'polski|english'. */
+(() => {
+  const KV = globalThis.KV = globalThis.KV || {};
   KV.G = {
-    id: 'kapiversus',                       // ZMIEŃ w nowej grze: małe litery, cyfry i myślnik; inny w każdej grze, potem już stały
+    id: 'kapiversus',                       // identyfikator pokoju i danych w przeglądarce; już się nie zmienia
     name: 'CappyVerSus', logo: ['Cappy', 'Ver', 'Sus'], file: 'CappyVerSus',
-    sub: '',                                // podpis pod logo, np. 'Chemia|Chemistry'; '' = bez podpisu
-    title: 'gra quizowa z własnymi pytaniami',
-    about: 'Bezpłatna gra quizowa z kapibarami i własnymi pytaniami: pojedynki, król wzgórza, drużyny, turnieje i gra na żywo z telefonów. Bez kont, działa offline.',
-    lead: 'Kapibary w goglach, buzzer pod łapą i pytania na dowolny temat, które dodajesz w zakładce „Pytania”. Kto przejmie gorące źródło?|Capybaras in goggles, a buzzer under the paw and questions on any topic, added in the “Questions” tab. Who takes the hot spring?',
-    url: 'https://app.cappysoft.pl/CappyVerSus/',   // ZMIEŃ w nowej grze: adres opublikowanej gry, z ukośnikiem na końcu
-    join: 'https://app.cappysoft.pl/CappyRoom/dolacz/',   // wspólna strona dołączania na rzutniku; w nowej grze wpisz '', dopóki jej id nie ma na liście w CappyRoom
-    legal: '',                              // dopisek w stopce, np. 'Niezwiązana z CKE.|Not affiliated with CKE.'
-    plOnly: true,                           // true = pytania mogą być tylko po polsku
-    /* Zakresy, np. dwa egzaminy albo klasy. mix: waga działu w losowaniu. Jeden zakres: wybór znika z ekranu.
-       Dwa lub więcej: pojawia się wybór i „combo”, które bierze pytania na zmianę. */
-    examLabel: 'Zakres|Scope',
-    exams: [
-      { id: 'A', name: 'Zakres A|Scope A', desc: '', mix: { dzial1: 2, dzial2: 1 } },
-      { id: 'B', name: 'Zakres B|Scope B', desc: '', mix: { dzial2: 1, dzial3: 2 } },
-    ],
-    // bots: ['Pixel', 'Kropka', 'Bąbel', 'Trawka', 'Plusk', 'Mandaryn', 'Drzemka'],   // własne imiona kapibotów
-    words: {},                              // zamiana słów w całym interfejsie, np. { 'Wielki Bug': 'Wielki Smok', 'The Big Bug': 'The Big Dragon' }
+    sub: '',                                // podpis pod logo: ustawia go wybrany zawód
+    title: 'gra quizowa dla technika informatyka i programisty',
+    about: 'Bezpłatna gra quizowa INF.02, INF.03 i INF.04 dla technika informatyka i technika programisty: pojedynki, król wzgórza, drużyny, turnieje i gra na żywo z telefonów. Także z własnymi pytaniami. Bez kont, działa offline.',
+    lead: 'Kapibary w goglach, buzzer pod łapą i pytania z wybranych egzaminów. Kto przejmie gorące źródło?|Capybaras in goggles, a buzzer under the paw and questions from the exams you choose. Who takes the hot spring?',
+    url: 'https://app.cappysoft.pl/CappyVerSus/',
+    join: 'https://app.cappysoft.pl/CappyRoom/dolacz/',   // wspólna strona dołączania, jej adres widać na rzutniku
+    legal: 'Niezwiązana z CKE ani OKE.|Not affiliated with the Polish exam boards (CKE, OKE).',
+    packs: ['inf02', 'inf03', 'inf04'],     // pula, gdy nikt nic nie wybrał
+    proto: 2,                               // wersja rozmowy pokoju; starsza strona telefonu dostaje prośbę o odświeżenie
+    /* dawne gry, z których przejmujemy postęp: klucz zapisu w przeglądarce, zawód i identyfikator ich pokojów */
+    old: [{ key: 'kapiversus-technik.v1', prof: 'programista', room: 'kapiversus-technik' }, { key: 'kapiversus.v1', prof: 'own', room: 'kapiversus' }],
+    names: /^(Kapi|Cappy)VerSus( Technik Programista)?$/, // nazwy w kopiach i plikach sezonów, które umiemy wczytać
+    words: {},
   };
 })();
 
@@ -212,7 +238,7 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
     const err = (line, msg) => errors.push({ line, msg });
     const end = () => { if (!q) return; const x = q; q = null; const bad = !x.s ? 'brak działu (= dział)|no section (= section)' : known && !known[x.s] ? `nie ma działu „${x.s}”|no such section: ${x.s}` : check(x); if (bad) return err(at, bad); x.id = T.id(x); x.line = at; list.push(x); };
     for (let i = 0; i < lines.length; i++) {
-      const l = lines[i], n = i + 1, m = l.match(/^\?([A-Z]?)\s+(?:\[([123])\]\s*)?(.+)$/);
+      const l = lines[i], n = i + 1, m = l.match(/^\?([A-Z]?)\s*(?:\[([123])\]\s*|\s)(.+)$/);
       if (!l.trim() || l.startsWith('# ')) continue;
       if (l.startsWith('= ')) { end(); sec = l.slice(2).trim(); } else if (l.startsWith('@ ')) { end(); link = l.slice(2).trim(); }
       else if (m) { end(); at = n; if (!(m[1] in KIND)) { err(n, `nieznany rodzaj ?${m[1]}|unknown kind ?${m[1]}`); continue; } q = { s: sec, t: KIND[m[1]], q: pair(m[3]) }; if (m[2]) q.d = +m[2]; if (link) q.link = link; if (q.t === 'tf') q.k = m[1] === 'P' ? 1 : 0; }
@@ -235,7 +261,7 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
 
 </script>
   <script>
-/* QuestionService: jedna lista pytań z trzech źródeł (bank CappyQuizExam, pytania CappyVerSus, własne), dobór, przygotowanie, ocena odpowiedzi.
+/* QuestionService: jedna lista pytań z pakietów (js/pakiety), generatorów i edytora, dobór, przygotowanie, ocena odpowiedzi.
    Nie dotyka strony ani sieci. Losowość bierze z M.seed, więc ten sam mecz da się odtworzyć. */
 (() => {
   const KV = globalThis.KV = globalThis.KV || {}, KQ = globalThis.KQ = globalThis.KQ || {}, Q = KV.qs = { own: [] };
@@ -247,44 +273,51 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
   Q.int = (M, a, b) => a + Math.floor(Q.rnd(M) * (b - a + 1)); Q.shuffle = (M, l) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Q.int(M, 0, i); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const weighted = (M, l, w) => { let s = l.reduce((a, x) => a + w(x), 0), r = Q.rnd(M) * s; for (const x of l) { r -= w(x); if (r < 0) return x; } return l[l.length - 1]; };
 
-  const EX = (KV.G && KV.G.exams) || [], inEx = (s, x) => !x || x === 'MIXED' || Q.exams(s).includes(x);
-  Q.exams = s => EX.filter(e => e.mix[s]).map(e => e.id); Q.sections = exam => Object.keys(KQ.SECTIONS || {}).filter(s => inEx(s, exam)); Q.mix = id => (EX.find(e => e.id === id) || { mix: Object.fromEntries(Object.keys(KQ.SECTIONS || {}).map(s => [s, 1])) }).mix;
+  /* Pakiet to zbiór działów z wagami; pakiet „own” to pytania z edytora, niezależnie od działu */
+  const PK = KV.PACKS || {}, ownSecs = () => [...new Set(Q.own.map(q => q.s))];
+  Q.mix = id => id === 'own' ? Object.fromEntries(ownSecs().map(s => [s, 1])) : (PK[id] || {}).mix || {};
+  Q.has = (id, e) => id === 'own' ? e.src === 'own' : e.src !== 'own' && !!(PK[id] && PK[id].mix[e.s]);
+  Q.sections = packs => { const s = new Set((packs || []).flatMap(p => Object.keys(Q.mix(p)))); return Object.keys(KQ.SECTIONS || {}).filter(x => s.has(x)); };
+  Q.key = (s, own) => (own ? 'own' : (KV.OWNER || {})[s] || 'own') + '/' + s;
+  /* kolejność pakietów dla pytania nr i: najpierw ten, któremu do wybranych proporcji brakuje najwięcej */
+  Q.turn = (packs, w, i) => { const v = packs.map(p => Math.max(0, (w && w[p]) || 1)), all = v.reduce((a, x) => a + x, 0), n = packs.map(() => 0); let l = []; for (let k = 0; k <= i % 1000; k++) { l = packs.map((p, j) => [j, v[j] * (k + 1) / all - n[j]]).sort((a, b) => b[1] - a[1] || a[0] - b[0]); n[l[0][0]]++; } return l.map(([j]) => packs[j]); };
   /* szacowany czas w sekundach: czytanie treści, kodu i odpowiedzi plus namysł zależny od rodzaju i trudności */
   Q.est = (t, d, text, code, opts) => clamp(Math.round((({ single: 4, tf: 3, multi: 8, gap: 9, pairs: 12, order: 11, line: 7 })[t] + text / 17 + code / 13 + opts / 26) * (0.85 + 0.15 * d) / 5) * 5, 10, 75);
   const len = l => (l || []).reduce((a, x) => a + t0(x).length, 0);
   let cache = null, byId = null;
-  const entry = (r, src, t = r.t || 'single') => ({ id: r.id, base: r.id, s: r.s, d: r.d, t, src, raw: r, est: Q.est(t, r.d, t0(r.q).length, (r.c || '').length, t === 'pairs' ? len(r.p.flat()) : t === 'order' ? len(r.o) : len(r.a)) });
+  const entry = (r, src, t = r.t || 'single') => ({ id: r.id, base: r.id, pk: src === 'own' ? 'own' : KV.OWNER[r.s], s: r.s, d: r.d, t, src, raw: r, est: Q.est(t, r.d, t0(r.q).length, (r.c || '').length, t === 'pairs' ? len(r.p.flat()) : t === 'order' ? len(r.o) : len(r.a)) });
   Q.all = () => {
-    if (cache) return cache; const D = KV.DIFF || {}, l = [];
-    for (const q of KQ.BANK || []) { const e = entry({ ...q, d: D[q.id] || 2 }, 'bank'); l.push(e, { ...e, id: 'tf:' + q.id, t: 'tf', est: Q.est('tf', e.d, t0(q.q).length, (q.c || '').length, len(q.a) / 4) }); }
-    for (const g of KQ.GEN || []) l.push({ id: 'g:' + g.id, base: 'g:' + g.id, s: g.s, d: D['g:' + g.id] || 2, t: 'single', src: 'gen', raw: g, est: 30 });
-    for (const q of KV.EXTRA || []) l.push(entry(q, 'kv')); for (const q of Q.own) l.push(entry({ ...q, d: q.d || 2 }, 'own'));
+    if (cache) return cache; const l = [];
+    for (const p of Object.values(PK)) for (const q of p.questions || []) { const e = entry(q, q.bank ? 'bank' : 'kv'); l.push(e); /* pytanie z banku ma też odmianę prawda/fałsz */ if (q.bank) l.push({ ...e, id: 'tf:' + q.id, t: 'tf', est: Q.est('tf', e.d, t0(q.q).length, (q.c || '').length, len(q.a) / 4) }); }
+    for (const g of KQ.GEN || []) { const p = PK[KV.OWNER[g.s]]; l.push({ id: 'g:' + g.id, base: 'g:' + g.id, pk: p.id, s: g.s, d: (p.diff || {})['g:' + g.id] || g.d || 2, t: 'single', src: 'gen', raw: g, est: 30 }); }
+    for (const q of Q.own) l.push(entry({ ...q, d: q.d || 2 }, 'own'));
     byId = new Map(l.map(e => [e.id, e])); return cache = l;
   };
   Q.reset = () => { cache = null; }; Q.setOwn = l => { Q.own = l; cache = null; }; Q.get = id => (Q.all(), byId.get(id));
-  Q.fits = (e, f) => inEx(e.s, f.exam) && (!f.cats || !f.cats.length || f.cats.includes(e.s)) && (!f.diff || !f.diff.length || f.diff.includes(e.d)) && (!f.types || !f.types.length || f.types.includes(e.t)) && (!f.only || f.only.includes(e.base)) && (!f.src || f.src === 'all' || (f.src === 'own' ? e.src === 'own' : e.src !== 'own')) && (!f.max || e.est <= f.max);
+  Q.fits = (e, f) => (!f.packs || f.packs.some(p => Q.has(p, e))) && (!f.cats || !f.cats.length || f.cats.includes(e.s)) && (!f.diff || !f.diff.length || f.diff.includes(e.d)) && (!f.types || !f.types.length || f.types.includes(e.t)) && (!f.only || f.only.includes(e.base)) && (!f.max || e.est <= f.max);
   Q.pool = f => Q.all().filter(e => Q.fits(e, f));
   /* ile różnych pytań (odmiana prawda/fałsz tego samego pytania się nie liczy) */
   Q.count = f => new Set(Q.pool(f).map(e => e.base)).size;
 
-  /* Dobór: dział według wag egzaminu, potem rodzaj, potem trudność. Gdy brakuje pytań, najpierw odpuszcza trudność, potem rodzaj, na końcu powtórki. */
+  /* Dobór: pakiet według proporcji puli, dział według wag egzaminu, potem rodzaj, potem trudność. Gdy brakuje pytań, najpierw odpuszcza trudność, potem rodzaj, na końcu powtórki. */
   Q.pick = (M, sp = {}) => {
-    const c = M.cfg, used = new Set(M.used), f = { exam: c.exam, cats: sp.sec ? [].concat(sp.sec) : c.cats, diff: sp.d ? [sp.d] : c.diff, types: sp.types || c.types, only: c.only, src: c.src, max: sp.max };
+    const c = M.cfg, used = new Set(M.used), f = { packs: c.packs, cats: sp.sec ? [].concat(sp.sec) : c.cats, diff: sp.d ? [sp.d] : c.diff, types: sp.types || c.types, only: c.only, max: sp.max };
     const fresh = l => { const n = l.filter(e => !used.has(e.base)); return n.length || !c.repeat ? n : l; };
     let l = fresh(Q.pool(f)); for (const g of [{ ...f, diff: sp.d && c.diff && c.diff.length ? c.diff : [] }, { ...f, diff: [] }, { ...f, diff: [], types: sp.strict ? f.types : [], max: 0 }]) if (!l.length) l = fresh(Q.pool(g));
     if (!l.length) { l = Q.pool({ ...f, diff: [], types: sp.strict ? f.types : [], max: 0 }); if (!l.length) return null; const last = new Set(M.used.slice(-Math.min(10, Math.floor(l.length / 2)))); l = l.filter(e => !last.has(e.base)).length ? l.filter(e => !last.has(e.base)) : l; }
-    /* combo: egzaminy na zmianę */
-    const at = M.n + (M.id0 || 0), ex = c.exam && c.exam !== 'MIXED' ? c.exam : (EX.map((_, i) => EX[(at + i) % EX.length]).find(x => l.some(e => x.mix[e.s])) || {}).id; const le = l.filter(e => Q.exams(e.s).includes(ex)); if (le.length) l = le;
+    /* w sprincie cała kolejka powstaje przy jednym pytaniu, więc liczą się wylosowane, a nie rozegrane */
+    const at = (M.tr && M.tr.includes('sprint') ? M.used.length : M.n) + (M.id0 || 0), ex = Q.turn(c.packs, c.w, at).find(p => l.some(e => Q.has(p, e))); if (ex) l = l.filter(e => Q.has(ex, e));
     const mix = Q.mix(ex), sec = weighted(M, [...new Set(l.map(e => e.s))], s => mix[s] || 1); l = l.filter(e => e.s === sec); const ty = weighted(M, [...new Set(l.map(e => e.t))], t => Q.WEIGHT[t]); l = l.filter(e => e.t === ty);
     return l[Q.int(M, 0, l.length - 1)];
   };
 
   const LAB = [['Prawda', 'True'], ['Fałsz', 'False']];
-  Q.link = r => { const L = r && r.src === 'kv' ? KV.XLINKS : KQ.LINKS, i = r && r.raw.l; return typeof i === 'string' ? (KQ.LINKS || [])[(KQ.GLINK || {})[i]] || null : L && L[i] || null; };
+  Q.link = r => { const p = r && r.src !== 'own' && PK[r.pk]; return p && (p.links || [])[r.src === 'gen' ? (p.glink || {})[r.raw.id] : r.raw.l] || null; };
   /* Gotowe pytanie: kolejność wylosowana, klucz w osobnych polach (key, w, why, right, l), których pub() nie oddaje. */
   Q.prepare = (M, e) => {
-    let r = e.raw; const o = { id: e.id, base: e.base, src: e.src, t: e.t, s: e.s, d: e.d, est: e.est, l: Q.link(e) };
-    if (e.src === 'gen') { for (let k = 0; k < 300; k++) { const g = e.raw.f((a, b) => Q.int(M, a, b)), a = g.a.map(x => typeof x === 'number' ? String(x) : x); if (new Set(a.map(t0)).size === a.length) { r = { q: g.q, a, w: g.w, c: g.c, g: g.g }; break; } } o.est = Q.est('single', e.d, t0(r.q).length, (r.c || '').length, len(r.a)); }
+    let r = e.raw; const o = { id: e.id, base: e.base, pk: e.pk, src: e.src, t: e.t, s: e.s, d: e.d, est: e.est, l: Q.link(e) };
+    /* liczby w pytaniu z generatora zależą tylko od ziarna gs, więc przy powtórce błędów wracają te same */
+    if (e.src === 'gen') { const old = M.cfg && M.cfg.gs && M.cfg.gs[e.base], X = { seed: old || Q.int(M, 1, 2147483646) }; o.gs = X.seed; for (let k = 0; k < 300; k++) { const g = e.raw.f((a, b) => Q.int(X, a, b)), a = g.a.map(x => typeof x === 'number' ? String(x) : x); if (new Set(a.map(t0)).size === a.length) { r = { q: g.q, a, w: g.w, c: g.c, g: g.g }; if (g.f) o.f = g.f; break; } } o.est = Q.est('single', e.d, t0(r.q).length, (r.c || '').length, len(r.a)); }
     Object.assign(o, { q: r.q }); if (r.c) o.c = r.c; if (r.g) o.g = r.g; if (r.f && e.src !== 'gen') o.f = r.f;
     if (e.t === 'tf' && r.a) { const k = Q.rnd(M) < .5 ? 0 : Q.int(M, 1, r.a.length - 1); o.claim = r.a[k]; o.opts = LAB; o.key = k ? 1 : 0; o.why = r.w[k]; if (k) { o.right = r.a[0]; o.why2 = r.w[0]; } }
     else if (e.t === 'tf') { o.opts = LAB; o.key = r.k ? 0 : 1; o.why = r.why; }
@@ -295,7 +328,7 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
     else if (e.t === 'line') { o.key = r.k - 1; o.why = r.why; }
     return o;
   };
-  const PUB = ['t', 's', 'd', 'q', 'c', 'g', 'f', 'opts', 'left', 'claim', 'num'], REV = ['key', 'w', 'why', 'right', 'why2', 'l'];
+  const PUB = ['t', 's', 'd', 'q', 'c', 'g', 'f', 'opts', 'left', 'claim', 'num'], REV = ['key', 'w', 'why', 'right', 'why2', 'l', 'pk', 'gs'];
   const take = (q, k) => { const o = {}; for (const x of k) if (q[x] !== undefined && q[x] !== null) o[x] = q[x]; return o; };
   Q.pub = q => take(q, PUB); Q.rev = q => ({ ...take(q, REV), id: q.base });
 
@@ -345,16 +378,17 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
   E.each = each; E.note = (M, k, d) => M.q.notes.push({ k, ...d }); E.brk = M => { if (M.q) M.q.brk = 1; };
 
   /* ---- konfiguracja ---- */
-  E.DEF = { exam: 'MIXED', cats: [], diff: [], types: [], n: 10, time: 'auto', speed: 50, explain: 'q', repeat: false, tie: 'sudden', ranked: false, jokers: [], mods: [], lives: 3, bo: 3, setLen: 5, every: 2, sprint: 60, cupq: 4, goal: 70, auto: 0, board: 5, src: 'all', fb: 'close', teams: 2 };
+  E.DEF = { cats: [], diff: [], types: [], n: 10, time: 'auto', speed: 50, explain: 'q', repeat: false, tie: 'sudden', ranked: false, jokers: [], mods: [], lives: 3, bo: 3, setLen: 5, every: 2, sprint: 60, cupq: 4, goal: 70, auto: 0, board: 5, fb: 'close', teams: 2 };
   const LIST = { cats: Object.keys((globalThis.KQ || {}).SECTIONS || {}), diff: [1, 2, 3], types: Object.keys(Q ? Q.TYPES : {}), jokers: ['half', 'time', 'hint', 'swap', 'double'], mods: ['double', 'streak', 'comeback', 'mastery'] };
   /* sprawdza i przycina ustawienia; reguły rankingowe i ustawienia narzucone przez tryb wygrywają z wyborem */
   E.config = (mode, raw = {}) => {
     const m = KV.modes.get(mode), D = { ...E.DEF, ...(m.def || {}) }, c = {}, pick = (k, l) => l.includes(raw[k]) ? raw[k] : D[k], ints = (k, a, b) => Math.round(num(raw[k], D[k], a, b)), list = k => [...new Set((Array.isArray(raw[k]) ? raw[k] : D[k]).filter(x => LIST[k].includes(x)))];
-    c.exam = pick('exam', ['MIXED', ...((KV.G && KV.G.exams) || []).map(e => e.id)]); for (const k in LIST) c[k] = list(k); c.n = ints('n', 1, 100); c.time = raw.time === 'auto' ? 'auto' : raw.time === undefined ? D.time : Math.round(num(raw.time, 20, 0, 300)); c.speed = pick('speed', [0, 25, 50]);
-    c.explain = pick('explain', ['q', 'round', 'match']); c.repeat = raw.repeat === undefined ? D.repeat : !!raw.repeat; c.tie = pick('tie', ['draw', 'sudden', 'extra', 'stats']); c.ranked = !!(raw.ranked === undefined ? D.ranked : raw.ranked) && m.ranked !== false; c.src = pick('src', ['all', 'std', 'own']); c.fb = pick('fb', ['now', 'close']);
+    c.packs = [...new Set((Array.isArray(raw.packs) ? raw.packs : []).filter(p => typeof p === 'string' && Object.prototype.hasOwnProperty.call(KV.PACKS, p) && !KV.PACKS[p].hidden))]; if (!c.packs.length) c.packs = KV.G.packs.slice(); c.w = Object.fromEntries(c.packs.map(p => [p, Math.round(num(raw.w && raw.w[p], 5, 1, 9))])); c.one = c.packs.includes(raw.one) ? raw.one : c.packs[0];
+    for (const k in LIST) c[k] = list(k); c.n = ints('n', 1, 100); c.time = raw.time === 'auto' ? 'auto' : raw.time === undefined ? D.time : Math.round(num(raw.time, 20, 0, 300)); c.speed = pick('speed', [0, 25, 50]);
+    c.explain = pick('explain', ['q', 'round', 'match']); c.repeat = raw.repeat === undefined ? D.repeat : !!raw.repeat; c.tie = pick('tie', ['draw', 'sudden', 'extra', 'stats']); c.ranked = !!(raw.ranked === undefined ? D.ranked : raw.ranked) && m.ranked !== false; c.fb = pick('fb', ['now', 'close']);
     c.lives = ints('lives', 1, 9); c.bo = pick('bo', [3, 5]); c.setLen = ints('setLen', 3, 10); c.every = ints('every', 1, 5); c.sprint = ints('sprint', 20, 300); c.cupq = ints('cupq', 2, 10); c.goal = ints('goal', 30, 100); c.auto = Math.round(num(raw.auto, D.auto, 0, 60)); c.board = ints('board', 0, 20); c.teams = ints('teams', 2, 6);
-    if (Array.isArray(raw.only) && raw.only.length) c.only = raw.only.filter(x => typeof x === 'string').slice(0, 2000);
-    Object.assign(c, m.lock || {}); if (c.ranked) { c.mods = c.mods.filter(x => x !== 'comeback'); c.jokers = c.jokers.filter(x => x !== 'double'); c.speed = Math.min(c.speed, 25); c.src = 'std'; delete c.only; }
+    if (Array.isArray(raw.only) && raw.only.length) c.only = raw.only.filter(x => typeof x === 'string').slice(0, 2000); if (raw.gs && typeof raw.gs === 'object') c.gs = Object.fromEntries(Object.entries(raw.gs).filter(([k, v]) => k.startsWith('g:') && Number.isInteger(v)).slice(0, 200));
+    Object.assign(c, m.lock || {}); if (c.ranked) { c.mods = c.mods.filter(x => x !== 'comeback'); c.jokers = c.jokers.filter(x => x !== 'double'); c.speed = Math.min(c.speed, 25); /* własne pytania zna tylko część osób, więc nie mieszamy ich z pakietami */ if (c.packs.some(p => p !== 'own')) c.packs = c.packs.filter(p => p !== 'own'); if (!c.packs.includes(c.one)) c.one = c.packs[0]; delete c.only; }
     return c;
   };
   E.types = (m, c) => { const l = m.types || Object.keys(Q.TYPES), r = c.types.length ? l.filter(t => c.types.includes(t)) : l; return r.length ? r : l; };
@@ -534,7 +568,7 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
   };
   /* pytania do omówienia po meczu: dla jednej osoby (z jej odpowiedziami) albo dla ekranu */
   E.review = (M, id) => { const out = []; for (const h of M.hist) { if (h.ans[id] && h.ans[id].all) { for (const x of h.ans[id].all) out.push({ ...revOf(M, x.i, { list: h.list, of: {}, ans: {} }), mine: x.a, ok: x.ok }); continue; } const l = id ? (h.of[id] !== undefined ? [h.of[id]] : []) : [...new Set(Object.values(h.of))]; for (const i of l) { const a = id && h.ans[id], r = { ...revOf(M, i, h) }; if (a) { r.mine = a.a; r.ok = a.ok; r.ms = a.ms; } else if (id) r.skip = 1; out.push(r); } } return out; };
-  E.result = M => ({ id: M.id, mode: M.mode, exam: M.cfg.exam, ranked: M.cfg.ranked, at: M.at, end: M.end, bank: KV.BANKVER || '', win: M.win || [], teams: M.teams.length ? E.teamRank(M).map(t => ({ id: t.id, pts: t.pts, place: t.place })) : [], players: E.rank(M).map(r => { const p = P(M, r.id), s = M.S[r.id]; return { id: r.id, nick: p.nick, bot: p.bot ? 1 : 0, team: p.team, place: r.place, pts: s.pts, ok: s.ok, bad: s.bad, none: s.none, best: s.best, ms: s.ms, cats: s.cats, gone: p.gone ? 1 : 0 }; }) });
+  E.result = M => ({ id: M.id, mode: M.mode, packs: M.cfg.packs, ranked: M.cfg.ranked, at: M.at, end: M.end, bank: KV.BANKVER || '', win: M.win || [], teams: M.teams.length ? E.teamRank(M).map(t => ({ id: t.id, pts: t.pts, place: t.place })) : [], players: E.rank(M).map(r => { const p = P(M, r.id), s = M.S[r.id]; return { id: r.id, nick: p.nick, bot: p.bot ? 1 : 0, team: p.team, place: r.place, pts: s.pts, ok: s.ok, bad: s.bad, none: s.none, best: s.best, ms: s.ms, cats: s.cats, gone: p.gone ? 1 : 0 }; }) });
 })();
 
 </script>
@@ -542,9 +576,8 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
 /* Cechy reguł (KV.traits) i rejestr trybów (KV.modes). Nowy tryb to wpis w rejestrze: nazwa, liczba graczy, ustawienia i lista cech; silnik zostaje bez zmian. */
 (() => {
   const KV = globalThis.KV = globalThis.KV || {}, E = KV.engine, Q = KV.qs, T = KV.traits, S = (M, p) => M.S[p], P = (M, p) => M.players.find(x => x.id === p), sum = l => l.reduce((a, b) => a + b, 0), okOf = (M, p) => !!(M.q.ans[p] && M.q.ans[p].ok);
-  const EX0 = KV.G && KV.G.exams[0] ? KV.G.exams[0].id : 'MIXED';
   /* działy do wyboru w trybach z kategoriami: najlepiej z zapasem pytań, a w małym zbiorze choćby z jednym */
-  const secs = M => { const l = M.cfg.cats.length ? M.cfg.cats : Q.sections(M.cfg.exam), cnt = s => Q.count({ exam: M.cfg.exam, cats: [s], types: E.types(KV.modes.get(M.mode), M.cfg), src: M.cfg.src }), big = l.filter(s => cnt(s) >= 4); return big.length > 2 ? big : l.filter(s => cnt(s)); }, byMs = (M, l) => l.slice().sort((a, b) => M.q.ans[a].ms - M.q.ans[b].ms), note = E.note, teamOf = (M, p) => P(M, p).team;
+  const secs = M => { const l = M.cfg.cats.length ? M.cfg.cats : Q.sections(M.cfg.packs), cnt = s => Q.count({ packs: M.cfg.packs, cats: [s], types: E.types(KV.modes.get(M.mode), M.cfg) }), big = l.filter(s => cnt(s) >= 4); return big.length > 2 ? big : l.filter(s => cnt(s)); }, byMs = (M, l) => l.slice().sort((a, b) => M.q.ans[a].ms - M.q.ans[b].ms), note = E.note, teamOf = (M, p) => P(M, p).team;
   const spread = (M, q, sp, ds) => { ds.forEach(d => { const o = E.draw(M, { ...sp, d }); if (o) q.list.push(o); }); return q.list.length === ds.length; };
 
   /* ---- eliminacje i życia ---- */
@@ -654,7 +687,7 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
   /* ---- nauka ---- */
   T.nopts = { score(M, p, c) { c.base = c.bonus = 0; c.add = []; } };
   T.again = { init(M) { M.x.again = []; }, deal(M, q) { if (M.n < M.N || !M.x.again.length) return; const e = Q.get(M.x.again.shift()); if (!e) return; const o = Q.prepare(M, e); o.lim = 0; q.list.push(o); for (const p of M.players) q.of[p.id] = 0; q.tags.push('again'); return true; }, after(M) { if (M.players.length === 1 && M.n < M.N * 3 && !okOf(M, M.players[0].id)) M.x.again.push(M.q.list[M.q.of[M.players[0].id]].id); }, over: M => M.n >= M.N && !M.x.again.length };
-  T.exam = { init(M) { if (M.cfg.exam === 'MIXED') M.cfg.exam = EX0; const mix = Q.mix(M.cfg.exam), all = sum(Object.values(mix)), l = Object.entries(mix).map(([s, n]) => ({ s, w: n * M.N / all })), out = []; l.forEach(x => { x.n = Math.floor(x.w); }); l.sort((a, b) => b.w - b.n - a.w + a.n); for (let i = 0; sum(l.map(x => x.n)) < M.N; i++) l[i % l.length].n++; l.forEach(x => { for (let i = 0; i < x.n; i++) out.push(x.s); }); M.x.plan = Q.shuffle(M, out); }, spec(M, sp) { sp.sec = M.x.plan[M.n]; }, show: () => ({ pass: 50 }) };
+  T.exam = { init(M) { M.cfg.packs = [M.cfg.one]; const has = s => Q.count({ packs: M.cfg.packs, cats: [s], types: ['single'] }), mix = Object.fromEntries(Object.entries(Q.mix(M.cfg.one)).filter(([s]) => has(s))), all = sum(Object.values(mix)), l = Object.entries(mix).map(([s, n]) => ({ s, w: n * M.N / all })), out = []; l.forEach(x => { x.n = Math.floor(x.w); }); l.sort((a, b) => b.w - b.n - a.w + a.n); for (let i = 0; l.length && sum(l.map(x => x.n)) < M.N; i++) l[i % l.length].n++; l.forEach(x => { for (let i = 0; i < x.n; i++) out.push(x.s); }); M.x.plan = Q.shuffle(M, out); }, spec(M, sp) { sp.sec = M.x.plan[M.n]; }, show: () => ({ pass: 50 }) };
   T.dark = {};
   /* ---- impreza ---- */
   T.double = { spec(M, sp) { if ((M.n + 1) % 4 === 0) { sp.mult *= 2; sp.tags.push('x2'); } } };
@@ -720,7 +753,7 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
   const TR = { comp: false, ranked: false };
   reg('train.calm', 'Bez presji|No pressure', 'Bez czasu, z wyjaśnieniem od razu. Błędne pytania wracają na końcu.|No timer, explanations right away. Missed questions come back at the end.', 1, 1, { ...TR, traits: ['nopts', 'again'], opts: ['n'], lock: { time: 0, speed: 0, auto: 0, explain: 'q' }, def: { jokers: ['hint'] } });
   reg('train.timed', 'Na czas|Timed', 'Pytania z limitem czasu i wynikiem do pobicia.|Timed questions and a score to beat.', 1, 1, { ...TR, opts: A });
-  reg('train.exam', 'Mini egzamin|Mini exam', 'Układ działów jak na egzaminie, 90 sekund na pytanie, wynik i wyjaśnienia na końcu. Próg 50%.|Topics in exam proportions, 90 seconds per question, results and explanations at the end. Pass mark 50%.', 1, 1, { ...TR, traits: ['exam', 'dark'], types: ['single'], opts: ['n'], def: { n: 20, exam: EX0 }, lock: { time: 90, speed: 0, explain: 'match', jokers: [], mods: [], cats: [], diff: [], auto: 0 } });
+  reg('train.exam', 'Mini egzamin|Mini exam', 'Układ działów jak na egzaminie, 90 sekund na pytanie, wynik i wyjaśnienia na końcu. Próg 50%.|Topics in exam proportions, 90 seconds per question, results and explanations at the end. Pass mark 50%.', 1, 1, { ...TR, traits: ['exam', 'dark'], types: ['single'], opts: ['one', 'n'], def: { n: 20 }, lock: { time: 90, speed: 0, explain: 'match', jokers: [], mods: [], cats: [], diff: [], auto: 0 } });
   reg('train.shared', 'Wspólna nauka|Learning together', 'Kilka osób odpowiada, wszyscy widzą wyjaśnienie. Bez punktów.|Several people answer and everyone sees the explanation. No points.', 2, 60, { ...TR, traits: ['nopts'], opts: ['n', 'time'], def: { speed: 0, time: 0 } });
   reg('train.weak', 'Moje słabe tematy|My weak topics', 'Pytania z działów, które idą ci najgorzej. Potrzebna historia odpowiedzi na tym urządzeniu.|Questions from your weakest topics. Needs answer history on this device.', 1, 1, { ...TR, traits: ['nopts', 'again'], need: 'weak', opts: ['n'], lock: { time: 0, speed: 0, auto: 0, explain: 'q' }, def: { jokers: ['hint'] } });
   reg('train.mist', 'Powtórka błędów|Mistake review', 'Tylko pytania, na które ostatnia odpowiedź była zła.|Only questions you got wrong last time.', 1, 1, { ...TR, traits: ['nopts', 'again'], need: 'mist', opts: ['n'], lock: { time: 0, speed: 0, auto: 0, explain: 'q' }, def: { jokers: ['hint'] } });
@@ -882,9 +915,24 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
 
 </script>
   <script>
-/* Rysunki do pytań. W pliku z pytaniami wiersz „& nazwa” wstawia rysunek. Przykład wpisu:
-   KV.FIG.kwadrat = { alt: 'Kwadrat|A square', svg: '<svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="none" stroke="currentColor"/></svg>' }; */
-(globalThis.KV = globalThis.KV || {}).FIG = {};
+/* Rysunki do pytań CappyVerSus (własne SVG, kolor z tekstu). Opis dla czytnika ekranu nie zdradza odpowiedzi. */
+(() => {
+  const KV = globalThis.KV = globalThis.KV || {}, f = (w, hh, alt, b) => ({ alt, svg: `<svg viewBox="0 0 ${w} ${hh}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" font-family="ui-monospace,Consolas,monospace" font-size="16">${b}</svg>` });
+  const t = (x, y, s, a = '') => `<text x="${x}" y="${y}" fill="currentColor" stroke="none" text-anchor="middle" ${a}>${s}</text>`, pc = (x, y) => `<rect x="${x - 22}" y="${y - 16}" width="44" height="28" rx="4"/><path d="M${x - 12} ${y + 19}h24M${x} ${y + 12}v7"/>`;
+  KV.FIG = {
+    gwiazda: f(340, 220, 'Schemat: pięć komputerów, każdy połączony osobnym kablem z jednym urządzeniem pośrodku.|Diagram: five computers, each joined by its own cable to one device in the middle.', `${[[50, 45], [290, 45], [45, 165], [295, 165], [170, 26]].map(([x, y]) => `<path d="M170 110 ${x} ${y}" opacity=".6"/>`).join('')}<rect x="130" y="94" width="80" height="32" rx="5" fill="var(--panel,#fff)"/><path d="M142 110h4m10 0h4m10 0h4m10 0h4"/>${[[50, 45], [290, 45], [45, 165], [295, 165], [170, 26]].map(([x, y]) => `<g><rect x="${x - 26}" y="${y - 20}" width="52" height="44" fill="var(--panel,#fff)" stroke="none"/>${pc(x, y)}</g>`).join('')}`),
+    lista: f(260, 120, 'Lista z trzema pozycjami oznaczonymi: 3. HTML, 4. CSS, 5. JavaScript.|A list with three items marked: 3. HTML, 4. CSS, 5. JavaScript.', ['3. HTML', '4. CSS', '5. JavaScript'].map((s, i) => `<text x="40" y="${36 + i * 32}" fill="currentColor" stroke="none" font-size="20">${s}</text>`).join('')),
+    pudelko: f(340, 220, 'Prostokąty jeden w drugim. W środku treść, wokół niej obszar X, potem gruba ramka, a na zewnątrz jeszcze jeden odstęp.|Nested rectangles. Content in the middle, area X around it, then a thick border and one more gap outside.', `<rect x="10" y="10" width="320" height="200" rx="4" stroke-dasharray="7 7" opacity=".7"/><rect x="44" y="40" width="252" height="140" stroke-width="8"/><rect x="104" y="82" width="132" height="56" stroke-dasharray="3 6"/>${t(170, 116, 'content')}${t(170, 68, 'X', 'font-size="26" font-weight="900"')}${t(170, 166, 'X', 'font-size="26" font-weight="900"')}${t(74, 118, 'X', 'font-size="26" font-weight="900"')}${t(266, 118, 'X', 'font-size="26" font-weight="900"')}`),
+    flex: f(360, 90, 'Trzy elementy w wierszu: pierwszy przy lewej krawędzi, drugi pośrodku, trzeci przy prawej krawędzi.|Three items in a row: the first at the left edge, the second in the middle, the third at the right edge.', '<rect x="4" y="8" width="352" height="74" rx="4" stroke-dasharray="7 7"/>' + [6, 147, 288].map((x, i) => `<rect x="${x}" y="22" width="66" height="46" rx="4" fill="currentColor" fill-opacity=".18"/>${t(x + 33, 51, i + 1)}`).join('')),
+    er: f(400, 100, 'Dwie tabele: klienci i zamowienia. Przy klientach linia kończy się jedną kreską, przy zamówieniach rozwidla się na trzy.|Two tables: klienci and zamowienia. The line ends with one bar at klienci and splits into three at zamowienia.', `<rect x="6" y="24" width="116" height="52" rx="4"/><rect x="274" y="24" width="120" height="52" rx="4"/>${t(64, 55, 'klienci')}${t(334, 55, 'zamowienia', 'font-size="15"')}<path d="M122 50h152M136 38v24M250 50l24-14M250 50l24 14"/>`),
+    schemat: f(320, 330, 'Schemat blokowy: start, n = 7, warunek n większe od 0; gdy tak, wykonaj n = n − 2 i wróć do warunku; gdy nie, stop.|Flowchart: start, n = 7, test n greater than 0; if yes, do n = n − 2 and go back to the test; if no, stop.', `<rect x="100" y="6" width="100" height="34" rx="17"/>${t(150, 29, 'START')}<path d="M150 40v18"/><rect x="100" y="58" width="100" height="36"/>${t(150, 82, 'n = 7')}<path d="M150 94v26M150 120l66 40-66 40-66-40z"/>${t(150, 166, 'n &gt; 0')}<path d="M150 200v28"/>${t(176, 219, 'T')}<rect x="92" y="228" width="116" height="36"/>${t(150, 252, 'n = n − 2')}<path d="M92 246H34V107h112m-9-7 11 7-11 7M216 160h54v116"/>${t(238, 151, 'N')}<rect x="222" y="276" width="94" height="34" rx="17"/>${t(269, 299, 'STOP')}`),
+    uml: f(360, 90, 'Klasa Pies, od niej linia zakończona pustym trójkątem przy klasie Zwierze.|Class Pies with a line ending in an empty triangle at class Zwierze.', `<rect x="6" y="22" width="110" height="46"/><rect x="244" y="22" width="110" height="46"/>${t(61, 51, 'Pies')}${t(299, 51, 'Zwierze')}<path d="M116 45h102M218 32l26 13-26 13z"/>`),
+  };
+})();
+
+</script>
+  <script>
+(() => {})();
 
 </script>
   <script>
@@ -1116,32 +1164,55 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
     if (!d || typeof d !== 'object' || !d.rows || typeof d.rows !== 'object') return null; const s = S.create(d.name); s.at = n0(d.at); for (const r of Object.values(d.rows).slice(0, 500)) { const nick = r && txt(r.nick, 24), k = nick && key(nick); if (!k || k === '__proto__') continue; s.rows[k] = { nick, pts: n0(r.pts), games: n0(r.games), wins: n0(r.wins), ok: n0(r.ok), all: Math.max(n0(r.all), n0(r.ok)), elo: n0(r.elo, 100, 4000), eg: n0(r.eg) }; if (!Number.isFinite(r.elo)) s.rows[k].elo = 1000; }
     s.log = (Array.isArray(d.log) ? d.log : []).slice(-200).filter(x => x && typeof x === 'object').map(x => ({ at: n0(x.at), mode: txt(x.mode, 40), who: (Array.isArray(x.who) ? x.who : []).slice(0, 8).map(w => txt(w, 24)), n: n0(x.n) })); s.done = (Array.isArray(d.done) ? d.done : []).filter(x => typeof x === 'string').slice(-500); return s;
   };
-  S.parse = t => { let d; try { d = JSON.parse(t); } catch (e) { return null; } return d && d.app === KV.G.name && d.kind === 'season' ? S.clean(d) : null; };
+  S.parse = t => { let d; try { d = JSON.parse(t); } catch (e) { return null; } return d && KV.G.names.test(d.app) && d.kind === 'season' ? S.clean(d) : null; };
 })();
 
 </script>
   <script>
 /* Pamięć na tym urządzeniu: ustawienia, profil, statystyki pytań, historia, osiągnięcia, własne pytania, sezony klasy. Wszystko z pliku lub pamięci przechodzi przez clean(). */
 (() => {
-  const KV = globalThis.KV = globalThis.KV || {}, KEY = KV.G.id + '.v1', T = KV.store = {}, isO = x => x && typeof x === 'object' && !Array.isArray(x), num = (x, d = 0, a = 0, b = 1e12) => Number.isFinite(x) ? Math.min(b, Math.max(a, x)) : d, str = (x, n, d = '') => typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, n) : d; T.str = str;
+  const KV = globalThis.KV = globalThis.KV || {}, KEY = KV.G.id + '.v2', OLD = KV.G.old, T = KV.store = {}, isO = x => x && typeof x === 'object' && !Array.isArray(x), num = (x, d = 0, a = 0, b = 1e12) => Number.isFinite(x) ? Math.min(b, Math.max(a, x)) : d, str = (x, n, d = '') => typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').trim().slice(0, n) : d; T.str = str;
   const look = l => KV.kapi ? KV.kapi.look(l) : { c: num(l && l.c, 0, 0, 11), h: 'none' }, dict = (o, f, max = 5000) => { const r = {}; let n = 0; if (isO(o)) for (const k of Object.keys(o)) { if (k === '__proto__' || k.length > 60 || n >= max) continue; const v = f(o[k]); if (v !== undefined) { r[k] = v; n++; } } return r; };
   const pair = v => Array.isArray(v) ? [num(v[0]), num(v[1])] : undefined;
+  /* statystyki działu mają klucz „pakiet/dział”, więc INF.03 liczy się tak samo w obu zawodach; zapis v1 miał sam dział */
+  const secKey = k => k.includes('/') ? k : KV.qs.key(k), secs = o => { const r = {}; for (const [k, v] of Object.entries(dict(o, pair, 200))) { const n = secKey(k), z = r[n] = r[n] || [0, 0]; z[0] += v[0]; z[1] += v[1]; } return r; };
+  const packs = l => (Array.isArray(l) ? l : []).filter((p, i, a) => typeof p === 'string' && Object.prototype.hasOwnProperty.call(KV.PACKS, p) && !KV.PACKS[p].hidden && a.indexOf(p) === i);
+  /* wybrana pula: zawód (albo ''), pakiety i ich proporcje; null = jeszcze nie wybrano */
+  T.pool = p => { p = isO(p) ? p : {}; const l = packs(p.packs); return l.length ? { prof: Object.prototype.hasOwnProperty.call(KV.PROFS, p.prof) ? p.prof : '', packs: l, w: Object.fromEntries(l.map(k => [k, Math.round(num(isO(p.w) ? p.w[k] : 5, 5, 1, 9))])) } : null; };
   T.clean = (d = {}) => {
     d = isO(d) ? d : {}; const s = isO(d.set) ? d.set : {}, p = isO(d.me) ? d.me : {}, t = isO(d.st) ? d.st : {};
     return {
-      v: 1, set: { lang: ['pl', 'en'].includes(s.lang) ? s.lang : '', theme: ['night', 'day', 'auto'].includes(s.theme) ? s.theme : 'night', sound: s.sound !== false, vol: num(s.vol, .5, 0, 1), scale: [90, 100, 115, 130, 150].includes(s.scale) ? s.scale : 100, contrast: !!s.contrast, motion: ['auto', 'off', 'on'].includes(s.motion) ? s.motion : 'auto', confirm: !!s.confirm, keys: s.keys !== false },
+      v: 2, pool: T.pool(d.pool), from: dict(d.from, v => num(v, undefined), 10), vers: dict(d.vers, v => typeof v === 'string' ? v.slice(0, 20) : undefined, 20), set: { lang: ['pl', 'en'].includes(s.lang) ? s.lang : '', theme: ['night', 'day', 'auto'].includes(s.theme) ? s.theme : 'night', sound: s.sound !== false, vol: num(s.vol, .5, 0, 1), scale: [90, 100, 115, 130, 150].includes(s.scale) ? s.scale : 100, contrast: !!s.contrast, motion: ['auto', 'off', 'on'].includes(s.motion) ? s.motion : 'auto', confirm: !!s.confirm, keys: s.keys !== false },
       me: { nick: str(p.nick, 24), look: look(p.look), xp: num(p.xp) },
-      st: { games: num(t.games), wins: num(t.wins), ok: num(t.ok), all: num(t.all), best: num(t.best), perfect: num(t.perfect), duel: num(t.duel), king: num(t.king), boss: num(t.boss), cup: num(t.cup), room: num(t.room), sprint: num(t.sprint), exam: num(t.exam, 0, 0, 100), fixed: num(t.fixed), modes: dict(t.modes, pair, 200), secs: dict(t.secs, pair, 60), days: Array.isArray(t.days) ? t.days.filter(x => /^\d{4}-\d\d-\d\d$/.test(x)).slice(-400) : [], daily: dict(t.daily, v => num(v, undefined), 400) },
-      q: dict(d.q, v => Array.isArray(v) ? [num(v[0]), num(v[1]), v[2] ? 1 : 0, num(v[3])] : undefined, 6000),
+      st: { games: num(t.games), wins: num(t.wins), ok: num(t.ok), all: num(t.all), best: num(t.best), perfect: num(t.perfect), duel: num(t.duel), king: num(t.king), boss: num(t.boss), cup: num(t.cup), room: num(t.room), sprint: num(t.sprint), exam: num(t.exam, 0, 0, 100), fixed: num(t.fixed), modes: dict(t.modes, pair, 200), secs: secs(t.secs), days: Array.isArray(t.days) ? t.days.filter(x => /^\d{4}-\d\d-\d\d$/.test(x)).slice(-400) : [], daily: dict(t.daily, v => num(v, undefined), 400) },
+      q: dict(d.q, v => Array.isArray(v) ? [num(v[0]), num(v[1]), v[2] ? 1 : 0, num(v[3]), ...(Number.isInteger(v[4]) && !v[2] ? [v[4]] : [])] : undefined, 6000),
       hist: (Array.isArray(d.hist) ? d.hist : []).filter(isO).slice(-200).map(x => ({ at: num(x.at), mode: str(x.mode, 40), place: num(x.place), of: num(x.of), pts: num(x.pts), ok: num(x.ok), all: num(x.all), win: x.win ? 1 : 0, room: x.room ? 1 : 0 })),
-      ach: dict(d.ach, v => num(v, undefined), 100), ownText: typeof d.ownText === 'string' ? d.ownText.slice(0, 4e5) : '', last: isO(d.last) ? { cfg: dict(d.last.cfg, v => isO(v) ? v : undefined, 60), local: (Array.isArray(d.last.local) ? d.last.local : []).filter(isO).slice(0, 8).map(T.player) } : { cfg: {}, local: [] },
-      seasons: (Array.isArray(d.seasons) ? d.seasons : []).slice(0, 30).map(x => KV.season ? KV.season.clean(x) : null).filter(Boolean), season: num(d.season),
+      ach: dict(d.ach, v => num(v, undefined), 100), ownText: typeof d.ownText === 'string' ? d.ownText.slice(0, T.MAX) : '', last: isO(d.last) ? { cfg: dict(d.last.cfg, v => isO(v) ? v : undefined, 60), local: (Array.isArray(d.last.local) ? d.last.local : []).filter(isO).slice(0, 8).map(T.player) } : { cfg: {}, local: [] },
+      seasons: (Array.isArray(d.seasons) ? d.seasons : []).slice(0, 60).map(x => KV.season ? KV.season.clean(x) : null).filter(Boolean), season: num(d.season),
     };
   };
   T.player = p => ({ nick: str(p.nick, 24) || '?', look: look(p.look), bot: num(p.bot, 0, 0, 3) | 0, hand: [1, 2].includes(p.hand) ? p.hand : 0, me: p.me ? 1 : 0 });
-  T.load = () => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { T.lost = true; } T.d = T.clean(d); return T.d; };
-  T.save = () => { try { localStorage.setItem(KEY, JSON.stringify(T.d)); T.full = false; } catch (e) { T.full = true; } };
-  T.export = () => JSON.stringify({ app: KV.G.name, kind: 'backup', ...T.d }); T.import = text => { let d; try { d = JSON.parse(text); } catch (e) { return false; } if (!isO(d) || d.app !== KV.G.name || d.kind !== 'backup') return false; T.d = T.clean(d); T.save(); return true; };
+  T.MAX = 9e5;
+  /* łączenie dwóch zapisów: liczniki się dodają, rekordy zostają najlepsze, a ustawienia i wygląd bierzemy z tego, w którym grano ostatnio */
+  T.merge = (a, b) => {
+    const at = d => d.hist.length ? d.hist[d.hist.length - 1].at : 0, played = d => d.st.games || d.me.xp || d.ownText.trim(), [n, o] = !played(a) || (played(b) && at(b) > at(a)) ? [b, a] : [a, b], sum2 = (x, y) => { const r = { ...x }; for (const k in y) r[k] = r[k] ? [r[k][0] + y[k][0], r[k][1] + y[k][1]] : y[k]; return r; }, st = {};
+    for (const k in a.st) { const x = a.st[k], y = b.st[k]; st[k] = ['best', 'sprint', 'exam'].includes(k) ? Math.max(x, y) : k === 'days' ? [...new Set([...x, ...y])].sort() : k === 'daily' ? Object.fromEntries([...new Set([...Object.keys(x), ...Object.keys(y)])].map(z => [z, Math.max(x[z] || 0, y[z] || 0)])) : isO(x) ? sum2(x, y) : x + y; }
+    const q = { ...a.q }; for (const k in b.q) { const x = q[k], y = b.q[k]; q[k] = !x ? y : [x[0] + y[0], x[1] + y[1], ...(x[3] > y[3] ? x : y).slice(2)]; } const ach = { ...a.ach }; for (const k in b.ach) ach[k] = Math.min(ach[k] || Infinity, b.ach[k]);
+    return T.clean({ ...n, pool: a.pool && b.pool ? null : a.pool || b.pool, from: { ...a.from, ...b.from }, vers: { ...a.vers, ...b.vers }, me: { ...n.me, nick: n.me.nick || o.me.nick, xp: a.me.xp + b.me.xp }, st, q, ach, hist: [...a.hist, ...b.hist].sort((x, y) => x.at - y.at), ownText: [a.ownText, b.ownText].map(x => x.trim()).filter(Boolean).join('\n\n'), seasons: [...a.seasons, ...b.seasons], season: n.season + (n === b ? a.seasons.length : 0), last: { cfg: { ...o.last.cfg, ...n.last.cfg }, local: n.last.local.length ? n.last.local : o.last.local } });
+  };
+  /* zapis v1 dawnej gry → v2. Puli pyta się tylko wtedy, gdy nie wynika z zapisu */
+  T.upgrade = (raw, prof) => { const d = T.clean(raw), own = KV.qtext.parse(d.ownText, { known: (globalThis.KQ || {}).SECTIONS }).list.length; if (!d.pool && (d.st.games || own)) d.pool = T.pool(prof === 'own' ? { packs: own ? ['own'] : [] } : { prof, packs: [...KV.PROFS[prof].packs, ...(own ? ['own'] : [])] }); return d; };
+  /* pierwsze uruchomienie: przejmujemy postęp z dawnych gier (js/gra.js: old). Stare klucze tylko czytamy, nigdy nie zmieniamy */
+  T.load = () => {
+    const get = k => { try { const x = JSON.parse(localStorage.getItem(k)); return isO(x) ? x : null; } catch (e) { return null; } }; let raw = null; try { raw = localStorage.getItem(KEY); } catch (e) { T.lost = true; }
+    T.d = T.clean(get(KEY) || {}); T.moved = []; if (raw && !get(KEY)) T.lost = true;
+    for (const o of OLD) { if (T.d.from[o.key]) continue; const x = get(o.key); if (!x) continue; const b = T.upgrade(x, o.prof), empty = !b.st.games && !b.ownText.trim() && !b.seasons.length, first = !raw && !T.moved.length; T.d = first ? b : empty ? T.d : T.merge(T.d, b); T.d.from[o.key] = Date.now(); if (!empty) T.moved.push(o.key); if (first && empty) T.moved.push(''); }
+    if (T.moved.length) T.save(); T.moved = T.moved.filter(Boolean); return T.d;
+  };
+  /* usunięcie wszystkiego obejmuje też kopie po dawnych grach, inaczej wróciłyby przy następnym uruchomieniu */
+  T.wipe = () => { for (const o of OLD) try { localStorage.removeItem(o.key); } catch (e) { /* nic */ } T.d = T.clean({}); T.save(); };
+  T.save = () => { T.d.vers = Object.fromEntries(Object.values(KV.PACKS).map(p => [p.id, p.version])); try { localStorage.setItem(KEY, JSON.stringify(T.d)); T.full = false; } catch (e) { T.full = true; } };
+  T.export = () => JSON.stringify({ app: KV.G.name, kind: 'backup', ...T.d }); T.import = text => { let d; try { d = JSON.parse(text); } catch (e) { return false; } if (!isO(d) || !KV.G.names.test(d.app) || d.kind !== 'backup') return false; const from = T.d ? T.d.from : {}; T.d = d.v === 2 ? T.clean(d) : T.upgrade(d, /Technik/.test(d.app) ? 'programista' : 'own'); T.d.from = { ...T.d.from, ...from }; T.save(); return true; };
 
   /* pytania własne są trzymane jako tekst i zawsze przechodzą przez ten sam parser */
   T.own = () => KV.qtext.parse(T.d.ownText, { known: (globalThis.KQ || {}).SECTIONS });
@@ -1149,19 +1220,20 @@ details>summary{cursor:pointer;font-weight:750;min-height:44px;display:flex;alig
   T.day = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   T.streak = (days, today = T.day()) => { const s = new Set(days); let n = 0; const d = new Date(today + 'T12:00:00'); if (!s.has(today)) d.setDate(d.getDate() - 1); while (s.has(T.day(+d))) { n++; d.setDate(d.getDate() - 1); } return n; };
   /* ostatnia odpowiedź decyduje, czy pytanie jest do powtórki; słaby dział: min. 5 pytań i poniżej 75% dobrych ostatnich odpowiedzi */
-  T.mistakes = (d = T.d) => Object.keys(d.q).filter(k => !d.q[k][2] && KV.qs.get(k));
-  T.weak = (d = T.d) => { const m = {}; for (const k in d.q) { const e = KV.qs.get(k); if (!e) continue; const z = m[e.s] = m[e.s] || [0, 0]; z[1]++; if (d.q[k][2]) z[0]++; } return Object.entries(m).filter(([, z]) => z[1] >= 5 && z[0] / z[1] < .75).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).slice(0, 3).map(([s]) => s); };
+  const inPool = (e, l) => !l || l.some(p => KV.qs.has(p, e));
+  T.mistakes = (d = T.d, l) => Object.keys(d.q).filter(k => { const e = !d.q[k][2] && KV.qs.get(k); return e && inPool(e, l); });
+  T.weak = (d = T.d, l) => { const m = {}; for (const k in d.q) { const e = KV.qs.get(k); if (!e || !inPool(e, l)) continue; const z = m[e.s] = m[e.s] || [0, 0]; z[1]++; if (d.q[k][2]) z[0]++; } return Object.entries(m).filter(([, z]) => z[1] >= 5 && z[0] / z[1] < .75).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).slice(0, 3).map(([s]) => s); };
 
   T.ACH = [
     ['first', '🐾', 'Pierwszy krok|First step', 'Zagraj pierwszy mecz.|Play your first match.', s => s.games >= 1], ['win1', '🥇', 'Smak zwycięstwa|Taste of victory', 'Wygraj mecz.|Win a match.', s => s.wins >= 1], ['win25', '🏆', 'Zawodowa kapibara|Pro capybara', 'Wygraj 25 meczów.|Win 25 matches.', s => s.wins >= 25], ['ok100', '💯', 'Setka|Hundred', 'Odpowiedz dobrze na 100 pytań.|Answer 100 questions correctly.', s => s.ok >= 100], ['ok1000', '🌌', 'Tysiąc mandarynek|A thousand tangerines', 'Odpowiedz dobrze na 1000 pytań.|Answer 1000 questions correctly.', s => s.ok >= 1000],
     ['str10', '🔥', 'Gorące źródło|Hot spring', 'Dziesięć dobrych odpowiedzi z rzędu.|Ten correct answers in a row.', s => s.best >= 10], ['str20', '☄️', 'Kometa|Comet', 'Dwadzieścia dobrych z rzędu.|Twenty in a row.', s => s.best >= 20], ['perfect', '💎', 'Bez skazy|Flawless', 'Mecz z co najmniej 8 pytaniami bez błędu.|A match of at least 8 questions with no mistakes.', s => s.perfect >= 1], ['duel10', '⚔️', 'Pojedynki|Duellist', 'Wygraj 10 pojedynków 1 na 1.|Win 10 one-on-one duels.', s => s.duel >= 10], ['king10', '👑', 'Mokra korona|Soggy crown', 'Utrzymaj koronę przez 10 pytań łącznie.|Hold the crown for 10 questions in total.', s => s.king >= 10], ['king50', '🏔️', 'Pan wzgórza|Lord of the hill', 'Utrzymaj koronę przez 50 pytań łącznie.|Hold the crown for 50 questions in total.', s => s.king >= 50],
     ['boss', '🐞', 'Odrobaczanie|Debugged', 'Pokonajcie Wielkiego Buga.|Defeat the Big Bug.', s => s.boss >= 1], ['boss10', '🛠️', 'Dział utrzymania|Maintenance team', 'Pokonajcie Wielkiego Buga 10 razy.|Defeat the Big Bug 10 times.', s => s.boss >= 10], ['cup', '🎪', 'Mistrzostwo klasy|Class champion', 'Wygraj turniej.|Win a tournament.', s => s.cup >= 1], ['sprint20', '⚡', 'Sprinterska forma|Sprint form', 'Co najmniej 20 dobrych odpowiedzi w sprincie.|At least 20 correct answers in one sprint.', s => s.sprint >= 20], ['exam50', '📝', 'Próg przekroczony|Over the bar', 'Zdobądź 50% w mini egzaminie.|Score 50% in a mini exam.', s => s.exam >= 50], ['exam90', '🎓', 'Prawie dyplom|Almost a diploma', 'Zdobądź 90% w mini egzaminie.|Score 90% in a mini exam.', s => s.exam >= 90],
-    ['fix25', '🩹', 'Łatanie dziur|Patching holes', 'Popraw 25 pytań, które wcześniej były błędne.|Fix 25 questions you had got wrong.', s => s.fixed >= 25], ['modes10', '🗺️', 'Ciekawość|Curiosity', 'Zagraj w 10 różnych wariantów.|Play 10 different variants.', s => Object.keys(s.modes).length >= 10], ['modes30', '🧭', 'Cała galaktyka|Whole galaxy', 'Zagraj w 30 różnych wariantów.|Play 30 different variants.', s => Object.keys(s.modes).length >= 30], ['secs', '📚', 'Pełny przegląd|Full overview', 'Dobra odpowiedź w każdym z 20 działów.|A correct answer in each of the 20 topics.', s => Object.values(s.secs).filter(v => v[0] > 0).length >= 20], ['day3', '🌱', 'Trzy dni|Three days', 'Graj trzy dni z rzędu.|Play three days in a row.', (s, d) => T.streak(s.days) >= 3], ['day7', '🌳', 'Tydzień w wodzie|A week in the water', 'Graj siedem dni z rzędu.|Play seven days in a row.', s => T.streak(s.days) >= 7], ['room5', '📡', 'Życie towarzyskie|Social animal', 'Zagraj 5 meczów w pokoju.|Play 5 room matches.', s => s.room >= 5],
+    ['fix25', '🩹', 'Łatanie dziur|Patching holes', 'Popraw 25 pytań, które wcześniej były błędne.|Fix 25 questions you had got wrong.', s => s.fixed >= 25], ['modes10', '🗺️', 'Ciekawość|Curiosity', 'Zagraj w 10 różnych wariantów.|Play 10 different variants.', s => Object.keys(s.modes).length >= 10], ['modes30', '🧭', 'Cała galaktyka|Whole galaxy', 'Zagraj w 30 różnych wariantów.|Play 30 different variants.', s => Object.keys(s.modes).length >= 30], ['secs', '📚', 'Pełny przegląd|Full overview', 'Dobra odpowiedź w 20 różnych działach.|A correct answer in 20 different topics.', s => Object.values(s.secs).filter(v => v[0] > 0).length >= 20], ['day3', '🌱', 'Trzy dni|Three days', 'Graj trzy dni z rzędu.|Play three days in a row.', (s, d) => T.streak(s.days) >= 3], ['day7', '🌳', 'Tydzień w wodzie|A week in the water', 'Graj siedem dni z rzędu.|Play seven days in a row.', s => T.streak(s.days) >= 7], ['room5', '📡', 'Życie towarzyskie|Social animal', 'Zagraj 5 meczów w pokoju.|Play 5 room matches.', s => s.room >= 5],
   ];
   /* dopisuje wynik jednej osoby; res = E.result(M), rev = E.review(M, id), hold = pytania w koronie; zwraca { xp, up, ach } */
   T.record = (res, id, rev, o = {}, d = T.d, now = Date.now()) => {
     const p = res.players.find(x => x.id === id); if (!p) return null; const s = d.st, all = p.ok + p.bad + p.none, comp = res.players.length > 1, win = comp && res.win.includes(id) ? 1 : 0, f = res.mode.split('.')[0], l0 = T.level(d.me.xp); let xp = 10 + win * 40;
-    for (const r of rev) { if (r.skip || r.ok === undefined) continue; const k = r.id, q = d.q[k] || [0, 0, 1, 0]; if (r.ok && q[0] && !q[2]) s.fixed++; d.q[k] = [q[0] + 1, q[1] + (r.ok ? 1 : 0), r.ok ? 1 : 0, now]; const c = s.secs[r.s] = s.secs[r.s] || [0, 0]; c[1]++; if (r.ok) { c[0]++; xp += 5 + 5 * (r.d || 1); } }
+    for (const r of rev) { if (r.skip || r.ok === undefined) continue; const k = r.id, sk = KV.qs.key(r.s, r.pk === 'own'), q = d.q[k] || [0, 0, 1, 0]; if (r.ok && q[0] && !q[2]) s.fixed++; d.q[k] = [q[0] + 1, q[1] + (r.ok ? 1 : 0), r.ok ? 1 : 0, now, ...(!r.ok && r.gs ? [r.gs] : [])]; const c = s.secs[sk] = s.secs[sk] || [0, 0]; c[1]++; if (r.ok) { c[0]++; xp += 5 + 5 * (r.d || 1); } }
     s.games++; s.wins += win; s.ok += p.ok; s.all += all; s.best = Math.max(s.best, p.best); if (all >= 8 && p.ok === all) s.perfect++; if (f === 'duel') s.duel += win; if (f === 'cup') s.cup += win; if (f === 'koth') s.king += o.hold || 0; if (res.mode === 'coop.boss') s.boss += win || (res.win.length ? 1 : 0); if (o.room) s.room++; if (res.mode === 'ffa.sprint') s.sprint = Math.max(s.sprint, p.ok); if (res.mode === 'train.exam' && all) s.exam = Math.max(s.exam, Math.round(100 * p.ok / all)); const m = s.modes[res.mode] = s.modes[res.mode] || [0, 0]; m[0]++; m[1] += win;
     const day = T.day(now); if (!s.days.includes(day)) s.days.push(day); if (o.daily) s.daily[o.daily] = Math.max(s.daily[o.daily] || 0, p.pts); d.me.xp += xp; d.hist.push({ at: now, mode: res.mode, place: p.place, of: res.players.length, pts: p.pts, ok: p.ok, all, win, room: o.room ? 1 : 0 }); if (d.hist.length > 200) d.hist.shift();
     const ach = T.ACH.filter(a => !d.ach[a[0]] && a[4](s, d)); ach.forEach(a => d.ach[a[0]] = now); return { xp, up: T.level(d.me.xp) > l0 ? T.level(d.me.xp) : 0, ach };
@@ -2279,8 +2351,12 @@ return {
   <script>
 /* Telefon gracza: dołączanie, poczekalnia, mecz. Nie ma tu bazy pytań; wszystko przychodzi od gospodarza i jest sprawdzane przed pokazaniem. */
 (() => {
-  const KV = globalThis.KV, KR = globalThis.CappyRoom, U = KV.ui, K = KV.kapi, T = KV.store, { L, h, btn } = U, P = KV.phone = {}, $ = id => document.getElementById(id);
-  const dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:', par = new URLSearchParams(location.search), cfg = () => ({ app: KV.G.id, lang: U.lang, nicks: 'approve', ...(dev && par.has('broker') ? { brokers: ['ws://127.0.0.1:' + parseInt(par.get('broker'), 10)] } : {}), ...(dev && par.has('local') ? { local: true } : {}) });
+  const KV = globalThis.KV, KR = globalThis.CappyRoom, U = KV.ui, K = KV.kapi, T = KV.store, { L, h, btn } = U, P = KV.phone = { app: KV.G.id }, $ = id => document.getElementById(id);
+  const dev = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === 'file:', par = new URLSearchParams(location.search), cfg = () => ({ app: P.app, lang: U.lang, nicks: 'approve', ...(dev && par.has('broker') ? { brokers: ['ws://127.0.0.1:' + parseInt(par.get('broker'), 10)] } : {}), ...(dev && par.has('local') ? { local: true } : {}) });
+  /* ?gra=technik: pokój założony w dawnej osobnej grze (plik zapisany na dysku). Rozmawiamy z nim po staremu */
+  const OLD = KV.G.old.map(o => o.room).filter(x => x !== KV.G.id), legacy = () => P.app !== KV.G.id; if (par.get('gra') === 'technik') P.app = 'kapiversus-technik';
+  const swap = app => { P.app = app; const u = new URL(location.href); app === KV.G.id ? u.searchParams.delete('gra') : u.searchParams.set('gra', 'technik'); try { history.replaceState(null, '', u.href); } catch (e) { /* plik z dysku */ } };
+  const myLook = l => ({ ...l, v: KV.G.proto });
   let g = null, off = 0, stage = null, pend = null, key = '', shown = '', saved = '', best = 1e9; const now = () => Date.now() + off, apply = () => { const s = T.d.set, r = document.documentElement; U.lang = s.lang || (/^pl/i.test(navigator.language || 'pl') ? 'pl' : 'en'); r.lang = U.lang; r.dataset.motion = s.motion; r.dataset.contrast = s.contrast ? 'hi' : ''; r.dataset.theme = s.theme === 'day' ? 'day' : 'night'; r.style.fontSize = s.scale + '%'; KV.sound.on = s.sound; KV.sound.vol = s.vol; };
   /* ---- dane od gospodarza ---- */
   const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : null, okS = s => obj(s) && typeof s.ph === 'string' && (s.ph === 'LOBBY' ? Array.isArray(s.list) : Array.isArray(s.players) && KV.modes.map[s.mode] && obj(s.x));
@@ -2294,8 +2370,8 @@ return {
   /* ---- ekrany ---- */
   const main = (...k) => { if (stage) { stage.destroy(); stage = null; } U.fill($('main'), k); }, chrome = () => { const d = T.d, me = g && g.me; U.fill($('top'), h('a', { class: 'brand', href: document.documentElement.dataset.app }, U.svg(K.head({ c: 0, h: 'none' }), 'blogo'), h('span', { class: 'lname' }, U.logo(), U.sub())), h('div', { class: 'sctl', style: 'margin-left:auto' }, h('button', { type: 'button', class: 'btn sm', onclick: () => { d.set.lang = U.lang === 'pl' ? 'en' : 'pl'; T.save(); apply(); chrome(); key = ''; g ? draw(true) : join(); } }, U.lang === 'pl' ? 'EN' : 'PL'), h('button', { type: 'button', class: 'ib', 'aria-label': L('Dźwięk|Sound'), onclick: () => { d.set.sound = KV.sound.on = !KV.sound.on; T.save(); chrome(); } }, U.ico(KV.sound.on ? 'sound' : 'mute')), me ? h('button', { type: 'button', class: 'ib', 'aria-label': L('Wyjdź z pokoju|Leave the room'), onclick: leave }, U.ico('x')) : null)); U.fill($('foot'), U.foot()); };
   const leave = async () => { if (await U.ask('Wyjść z pokoju?|Leave the room?', 'Możesz wrócić, wpisując kod jeszcze raz.|You can come back by entering the code again.', 'Wyjdź|Leave')) { const r = g; g = P.g = null; try { await r.leave(); } catch (e) { /* i tak wychodzimy */ } history.replaceState(null, '', location.pathname + location.search); chrome(); join(); } };
-  const join = err => { const box = h('div', { class: 'kr' }); main(h('section', { class: 'panel center phonejoin' }, U.svg(K.bath({ ...T.d.me.look, h: T.d.me.look.h === 'none' ? 'mandarin' : T.d.me.look.h }), 'bath'), h('h1', {}, L('Wskakuj do gry|Jump in')), err ? h('p', { class: 'warn', role: 'alert' }, L(err)) : null, box), h('p', { class: 'center' }, h('a', { href: document.documentElement.dataset.app }, L('Zagraj bez pokoju|Play without a room')))); if (KR.support()) return U.fill(box, h('p', { class: 'warn' }, L('Ta przeglądarka nie obsłuży pokoju. Otwórz stronę przez https w nowszej przeglądarce.|This browser cannot join a room. Open the page over https in a newer browser.'))); KR.ui.join(box, cfg(), { lang: U.lang, nick: false, onJoin: attach }); };
-  const look = async () => { const l = await U.pickLook(T.d.me.look); T.d.me.look = l; T.save(); if (g) g.send('lk', l).catch(() => { }); draw(true); };
+  const join = err => { const box = h('div', { class: 'kr' }); main(h('section', { class: 'panel center phonejoin' }, U.svg(K.bath({ ...T.d.me.look, h: T.d.me.look.h === 'none' ? 'mandarin' : T.d.me.look.h }), 'bath'), h('h1', {}, L('Wskakuj do gry|Jump in')), err ? h('p', { class: 'warn', role: 'alert' }, L(err)) : null, box), h('p', { class: 'center' }, h('a', { href: document.documentElement.dataset.app }, L('Zagraj bez pokoju|Play without a room')))); if (KR.support()) return U.fill(box, h('p', { class: 'warn' }, L('Ta przeglądarka nie obsłuży pokoju. Otwórz stronę przez https w nowszej przeglądarce.|This browser cannot join a room. Open the page over https in a newer browser.'))); /* kod dawnej osobnej gry i kod tej gry działają w tym samym polu */ KR.ui.join(box, cfg(), { lang: U.lang, nick: false, onCode: async text => { try { attach(await KR.join(text, cfg())); } catch (e) { const app = e && e.code === 'other-app' && [KV.G.id, ...OLD].find(x => x !== P.app && String(e.detail) === x); if (!app) throw e; swap(app); attach(await KR.join(text, cfg())); } } }); };
+  const look = async () => { const l = await U.pickLook(T.d.me.look); T.d.me.look = l; T.save(); if (g) g.send('lk', myLook(l)).catch(() => { }); draw(true); };
   const emotes = () => h('div', { class: 'emotes', role: 'group', 'aria-label': L('Reakcje|Reactions') }, [['👏', 'brawa|applause'], ['😂', 'śmiech|laughter'], ['😱', 'szok|shock'], ['🔥', 'ogień|fire'], ['🤔', 'myślę|thinking'], ['🍊', 'mandarynka|tangerine']].map(([e, n]) => h('button', { type: 'button', 'aria-label': L(n), onclick: ev => { const b = ev.currentTarget; b.disabled = true; setTimeout(() => { b.disabled = false; }, 1300); g.send('em', { e }).catch(() => { }); } }, e)));
   const pilot = D => { const c = (t, k, i) => btn(t, () => g.send('cmd', { do: k }).catch(() => { }), { class: 'xl', icon: i }), S = obj(g.state) || {}; main(h('section', { class: 'panel center' }, h('h1', {}, L('Pilot prowadzącego|Host’s remote')), h('div', { class: 'cards' }, c('Dalej|Next', 'next', 'play'), c('Zamknij pytanie|Close question', 'skip', 'skip'), S.paused ? c('Wznów|Resume', 'resume', 'play') : c('Pauza|Pause', 'pause', 'pause'))), h('section', { class: 'panel' }, h('h2', {}, L('Prośby o pseudonim|Nickname requests')), (Array.isArray(D.wants) ? D.wants : []).length ? D.wants.map(w => h('div', { class: 'row' }, h('b', {}, String(w.want)), h('small', {}, String(w.nick)), btn('Zgoda|Accept', () => g.send('cmd', { do: 'nick', id: w.id, ok: 1 }).catch(() => { }), { class: 'go sm' }), btn('Nie|No', () => g.send('cmd', { do: 'nick', id: w.id }).catch(() => { }), { class: 'sm' }))) : h('p', {}, L('Nikt nie czeka.|Nobody is waiting.')))); };
   const lobby = (S, D) => {
@@ -2305,11 +2381,11 @@ return {
       h('details', { class: 'panel' }, h('summary', {}, me.want ? L('Pseudonim czeka na zgodę: |Nickname awaiting approval: ') + me.want : L('Chcę własny pseudonim|I want my own nickname')), h('p', { class: 'dim' }, L('Bez imienia i nazwiska. Pojawi się po zgodzie gospodarza.|No real names. It appears once the host approves it.')), h('div', { class: 'row' }, inp, btn('Poproś|Ask', async () => { try { await g.setNick(inp.value.trim() || null); } catch (e) { U.toast(KR.errorText(e, U.lang)); } setTimeout(() => draw(true), 300); }, { class: 'go' }))));
   };
   const finale = (S, D) => {
-    const p = S.players.find(x => x.id === D.id), solo = !D.sum; if (!solo && saved !== S.id && Array.isArray(D.ids)) { saved = S.id; try { sessionStorage.setItem(KV.G.id + '.saved', S.id); } catch (e) { /* nic */ } const z = D.sum, res = { id: S.id, mode: S.mode, win: S.win || [], players: S.players.map(x => ({ id: x.id, place: x.place, pts: x.pts, ok: 0, bad: 0, none: 0, best: 0 })) }; Object.assign(res.players.find(x => x.id === D.id) || {}, { ok: z.ok | 0, bad: z.bad | 0, none: z.none | 0, best: z.best | 0 }); P.rec = T.record(res, D.id, D.ids.filter(x => Array.isArray(x) && typeof x[0] === 'string' && x[0].length < 60 && Object.prototype.hasOwnProperty.call(U.SECS || globalThis.KQ.SECTIONS, x[1])).slice(0, 200).map(([id, s, ok, d]) => ({ id, s, ok: ok ? 1 : 0, d: [1, 2, 3].includes(d) ? d : 1 })), { room: true, hold: D.hold | 0 }); T.save(); if (D.win) { U.confetti(50); KV.sound.play('win'); } }
+    const p = S.players.find(x => x.id === D.id), solo = !D.sum; if (!solo && saved !== S.id && Array.isArray(D.ids)) { saved = S.id; try { sessionStorage.setItem(KV.G.id + '.saved', S.id); } catch (e) { /* nic */ } const z = D.sum, res = { id: S.id, mode: S.mode, win: S.win || [], players: S.players.map(x => ({ id: x.id, place: x.place, pts: x.pts, ok: 0, bad: 0, none: 0, best: 0 })) }; Object.assign(res.players.find(x => x.id === D.id) || {}, { ok: z.ok | 0, bad: z.bad | 0, none: z.none | 0, best: z.best | 0 }); P.rec = T.record(res, D.id, D.ids.filter(x => Array.isArray(x) && typeof x[0] === 'string' && x[0].length < 60 && Object.prototype.hasOwnProperty.call(U.SECS || globalThis.KQ.SECTIONS, x[1])).slice(0, 200).map(([id, s, ok, d, own, gs]) => ({ id, s, ok: ok ? 1 : 0, d: [1, 2, 3].includes(d) ? d : 1, pk: own ? 'own' : '', gs: Number.isInteger(gs) ? gs : 0 })), { room: true, hold: D.hold | 0 }); T.save(); if (D.win) { U.confetti(50); KV.sound.play('win'); } }
     const r = P.rec, rv = Array.isArray(D.rv) ? D.rv.slice(0, 12) : []; main(solo ? null : h('section', { class: 'panel center' }, U.svg(K.body(D.win ? { ...(D.look || {}), h: 'crown' } : D.look, D.win ? 'win' : 'ok'), 'bath'), h('h1', {}, L(S.coop ? (S.coop === 'win' ? 'Udało się!|You did it!' : 'Było blisko|So close') : D.win ? 'Wygrana!|You win!' : `Miejsce ${D.place}|Place ${D.place}`)), h('p', { class: 'big' }, U.npt(D.pts || 0), ` · ${D.sum.ok}/${D.sum.ok + D.sum.bad + D.sum.none}`), r ? h('p', {}, `+${r.xp} `, L('doświadczenia na tym telefonie|experience on this phone'), r.up ? h('span', { class: 'mini ok' }, L(`poziom ${r.up}!|level ${r.up}!`)) : null) : null, r && r.ach.length ? h('div', { class: 'newach' }, r.ach.map(a => h('span', { class: 'ach on' }, h('i', {}, a[1]), h('b', {}, L(a[2])), h('small', {}, L(a[3]))))) : null), emotes(), rv.length ? h('section', { class: 'panel revs' }, h('h2', {}, L('Do poprawy|To fix')), rv.map(q => h('details', {}, h('summary', {}, U.md(U.B(q.q))), KV.ask.show(q, { mine: q.mine, small: true })))) : null, KV.stage.finale(S, D.id));
   };
   const draw = force => {
-    if (!g) return; const S = g.state, D = obj(g.data) || {}; status(); if (!okS(S)) return; if (D.pilot || (g.me && g.me.pilot)) { const k = 'p' + JSON.stringify([S.paused, S.ph, D]); if (k !== key || force) { key = k; pilot(D); } return; }
+    if (!g) return; const S = g.state, D = obj(g.data) || {}; status(); if (obj(S) && S.ph && !legacy() && S.pv !== KV.G.proto) { if (key !== 'pv') { key = 'pv'; main(h('section', { class: 'panel center' }, h('h1', {}, L('Odśwież stronę|Refresh the page')), h('p', {}, L('Telefon i komputer gospodarza mają różne wersje gry. Odśwież stronę tutaj, a jeśli to nie pomoże, także na komputerze gospodarza.|The phone and the host’s computer have different versions of the game. Refresh the page here and, if that does not help, on the host’s computer too.')), btn('Odśwież|Refresh', () => location.reload(), { class: 'go xl' }))); } return; } if (!okS(S)) return; if (D.pilot || (g.me && g.me.pilot)) { const k = 'p' + JSON.stringify([S.paused, S.ph, D]); if (k !== key || force) { key = k; pilot(D); } return; }
     if (S.now && best === 1e9) off = S.now - Date.now(); if (S.ph === 'LOBBY') { const k = 'l' + JSON.stringify([g.me, D.look, g.teams, g.canChooseTeam]); if ((k !== key && !(document.activeElement && document.activeElement.tagName === 'INPUT')) || force) { key = k; lobby(S, D); } return; }
     if (S.ph === 'MATCH_RESULTS') { const k = 'f' + S.id + (D.sum ? 1 : 0); if (k !== key || force) { key = k; finale(S, D); } return; }
     if (!stage || shown !== S.id) { shown = S.id; key = 'm'; const box = h('div', { class: 'play' }), bar = h('div', { class: 'mebar' }); main(h('h1', { class: 'sr' }, L((KV.modes.get(S.mode) || {}).name || KV.G.name)), bar, box); stage = KV.stage.mount(box, { act: send, now, ctl: false, phone: true, sound: v => { T.d.set.sound = v; T.save(); } }); stage.bar = bar; }
@@ -2320,7 +2396,7 @@ return {
   const attach = r => {
     g = P.g = r; pend = null; key = ''; best = 1e9; try { saved = sessionStorage.getItem(KV.G.id + '.saved') || ''; } catch (e) { saved = ''; } chrome(); for (const e of ['state', 'data', 'me']) r.on(e, () => draw()); r.on('status', s => { if (g !== r) return; if (['kicked', 'ended', 'replaced'].includes(r.status)) { g = P.g = null; chrome(); join({ kicked: 'Gospodarz usunął to urządzenie z pokoju.|The host removed this device from the room.', ended: 'Pokój został zamknięty. Dzięki za grę!|The room has been closed. Thanks for playing!', replaced: 'Grasz już w innej karcie.|You are already playing in another tab.' }[r.status]); return; } status(); });
     /* zegar gospodarza: najlepszy jest pomiar z najmniejszym opóźnieniem */
-    r.on('message', m => { const d = obj(m.data); if (m.type === 't' && d && Number.isFinite(d.n)) { const q = Math.max(0, Math.min(2000, +d.r || 0)); if (q <= best * 1.3 || best === 1e9) { best = Math.max(1, q); off = d.n + q / 2 - Date.now(); } } }); r.send('lk', T.d.me.look).catch(() => { }); if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => { }); draw(true);
+    r.on('message', m => { const d = obj(m.data); if (m.type === 't' && d && Number.isFinite(d.n)) { const q = Math.max(0, Math.min(2000, +d.r || 0)); if (q <= best * 1.3 || best === 1e9) { best = Math.max(1, q); off = d.n + q / 2 - Date.now(); } } }); r.send('lk', myLook(T.d.me.look)).catch(() => { }); if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => { }); draw(true);
   };
   document.addEventListener('keydown', e => { if (stage && !document.querySelector('dialog[open]') && stage.key(e)) e.preventDefault(); });
   P.start = async () => { T.load(); if (!T.d.me.xp && !T.d.st.games && T.d.me.look.c === 0 && !T.d.me.nick) { T.d.me.look = K.random(); T.save(); } apply(); chrome(); if (KR.support()) return join(); try { const r = await KR.resumeJoin(cfg()); if (r) return attach(r); } catch (e) { if (!KR.parseJoin(location.hash)) return join(KR.errorText(e, U.lang)); } join(); };

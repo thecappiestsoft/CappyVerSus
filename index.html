@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CappyVerSus – gra quizowa z własnymi pytaniami</title>
+  <title>CappyVerSus – gra quizowa dla technika informatyka i programisty</title>
   <meta name="cappy-a11y" content="v1">
-  <meta name="description" content="Bezpłatna gra quizowa z kapibarami i własnymi pytaniami: pojedynki, król wzgórza, drużyny, turnieje i gra na żywo z telefonów. Bez kont, działa offline. © 2026 CappySoft.pl">
+  <meta name="description" content="Bezpłatna gra quizowa INF.02, INF.03 i INF.04 dla technika informatyka i technika programisty: pojedynki, król wzgórza, drużyny, turnieje i gra na żywo z telefonów. Także z własnymi pytaniami. Bez kont, działa offline. © 2026 CappySoft.pl">
   <meta name="theme-color" content="#0e1738">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/app.css">
@@ -19,8 +19,14 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="live" class="sr" role="status" aria-live="polite"></div>
   <script>if (/[#&]kr=/.test(location.hash)) location.replace(document.documentElement.dataset.gracz + location.search + location.hash);</script>
+  <script src="js/pakiety.js"></script>
   <script src="js/gra.js"></script>
-  <script src="js/extra.js"></script>
+  <script src="js/gen.js"></script>
+  <script src="js/gen-inf02.js"></script>
+  <script src="js/pakiety/wsp.js"></script>
+  <script src="js/pakiety/inf02.js"></script>
+  <script src="js/pakiety/inf03.js"></script>
+  <script src="js/pakiety/inf04.js"></script>
   <script src="js/qtext.js"></script>
   <script src="js/questions.js"></script>
   <script src="js/engine.js"></script>
@@ -29,6 +35,7 @@
   <script src="js/kapi.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/figures.js"></script>
+  <script src="js/figures-inf02.js"></script>
   <script src="js/qview.js"></script>
   <script src="js/stage.js"></script>
   <script src="js/season.js"></script>
@@ -36,6 +43,7 @@
   <script src="js/session.js"></script>
   <script src="js/kapi-room.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/strona.js"></script>
   <script src="js/screens.js"></script>
   <script src="js/room.js"></script>
   <script>KV.app.start();</script>

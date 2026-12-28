@@ -13,7 +13,7 @@
   S.resume = d => { S.M = d.M; S.meta = d.meta; S.done = null; const now = S.now(); if (S.M.ph !== 'PAUSED') E.act(S.M, { type: 'pause' }, Math.max(S.M.at, Math.min(now, d.at || now))); beat(true); changed(); };
   /* odświeżenie zaraz po ruchu: ostatni stan zapisujemy przy zamykaniu strony */
   if (globalThis.addEventListener) addEventListener('pagehide', () => { if (S.M && S.meta && !S.meta.net && !S.done) save(); });
-  S.saved = () => { try { const d = JSON.parse(sessionStorage.getItem(SKEY)); return d && d.M && d.M.v === 1 && !['MATCH_RESULTS', 'ABORTED'].includes(d.M.ph) ? d : null; } catch (e) { return null; } };
+  S.saved = () => { try { const d = JSON.parse(sessionStorage.getItem(SKEY)); return d && d.M && d.M.v === 1 && d.M.cfg.packs && !['MATCH_RESULTS', 'ABORTED'].includes(d.M.ph) ? d : null; } catch (e) { return null; } };
   S.forget = () => { clearTimeout(saveT); try { sessionStorage.removeItem(SKEY); } catch (e) { /* nic */ } };
   S.stop = keep => { beat(false); S.M = null; S.done = null; if (!keep) S.meta = null; S.forget(); };
   function finish() { const M = S.M; S.done = { res: E.result(M), rec: null, season: false }; beat(false); setTimeout(() => { if (S.done || !S.M) S.forget(); }, 200); if (M.ph === 'ABORTED') return; const me = S.meta.me; if (me && M.S[me]) { S.done.rec = KV.store.record(S.done.res, me, E.review(M, me), { hold: M.S[me].hold, room: S.meta.net, daily: S.meta.daily }); KV.store.save(); } if (S.onEnd) S.onEnd(S.done); }

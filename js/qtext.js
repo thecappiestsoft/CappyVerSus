@@ -23,7 +23,7 @@
     const err = (line, msg) => errors.push({ line, msg });
     const end = () => { if (!q) return; const x = q; q = null; const bad = !x.s ? 'brak działu (= dział)|no section (= section)' : known && !known[x.s] ? `nie ma działu „${x.s}”|no such section: ${x.s}` : check(x); if (bad) return err(at, bad); x.id = T.id(x); x.line = at; list.push(x); };
     for (let i = 0; i < lines.length; i++) {
-      const l = lines[i], n = i + 1, m = l.match(/^\?([A-Z]?)\s+(?:\[([123])\]\s*)?(.+)$/);
+      const l = lines[i], n = i + 1, m = l.match(/^\?([A-Z]?)\s*(?:\[([123])\]\s*|\s)(.+)$/);
       if (!l.trim() || l.startsWith('# ')) continue;
       if (l.startsWith('= ')) { end(); sec = l.slice(2).trim(); } else if (l.startsWith('@ ')) { end(); link = l.slice(2).trim(); }
       else if (m) { end(); at = n; if (!(m[1] in KIND)) { err(n, `nieznany rodzaj ?${m[1]}|unknown kind ?${m[1]}`); continue; } q = { s: sec, t: KIND[m[1]], q: pair(m[3]) }; if (m[2]) q.d = +m[2]; if (link) q.link = link; if (q.t === 'tf') q.k = m[1] === 'P' ? 1 : 0; }
