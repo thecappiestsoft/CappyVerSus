@@ -1,4 +1,6 @@
 <!-- cappysoft.pl: NIE PUBLIKOWAĆ na stronie cappysoft.pl (decyzja właściciela). Pomiń przy dodawaniu aplikacji. -->
+
+> **Gra jest teraz częścią [CappyVerSus](https://app.cappysoft.pl/CappyVerSus/?zawod=programista).** Strona `index.html` i `gracz/` w tym repozytorium tylko przenoszą pod nowy adres, razem z kodem pokoju. Postępy przechodzą same przy pierwszym otwarciu. Kod w `js/` i `content/` oraz pliki w `dist/` to ostatnia osobna wersja, zachowana dla porównania.
 # CappyVerSus
 
 **Pusta gra quizowa z kapibarami, bez pytań.** Dodajesz własne w zakładce „Pytania” albo robisz z niej nową grę. Ma wszystkie tryby, pokoje z telefonami (CappyRoom), kapibary, kapiboty, turniej, sezon klasy, postępy i edytor pytań.
