@@ -1,0 +1,250 @@
+# INF.02: systemy operacyjne, część 2 (treść własna CappySoft)
+= systemy
+? [1] W której przystawce Windows zmienisz literę dysku i utworzysz partycję? ¦ Which Windows tool lets you change a drive letter and create a partition?
++ Zarządzanie dyskami ¦ Disk Management § Uruchomisz ją poleceniem `diskmgmt.msc`. ¦ You can start it with the command `diskmgmt.msc`.
+- Menedżer zadań ¦ Task Manager § Pokazuje procesy i obciążenie. ¦ It shows processes and load.
+- Podgląd zdarzeń ¦ Event Viewer § Pokazuje dzienniki. ¦ It shows logs.
+- Harmonogram zadań ¦ Task Scheduler § Uruchamia programy o wybranej porze. ¦ It runs programs at a chosen time.
+? [2] Program do kopii zapasowej ma się uruchamiać codziennie o 22:00. Czego użyć w Windows? ¦ A backup program should run every day at 22:00. What should you use in Windows?
++ Harmonogramu zadań ¦ Task Scheduler § Uruchamia zadania o wybranej porze lub po zdarzeniu. ¦ It runs tasks at a chosen time or after an event.
+- Menedżera urządzeń ¦ Device Manager § Służy do sterowników. ¦ It is for drivers.
+- Folderu Autostart ¦ The Startup folder § Uruchamia program po zalogowaniu, a nie o godzinie. ¦ It runs a program after sign-in, not at a set time.
+- Edytora rejestru ¦ Registry Editor § Zmienia ustawienia systemu. ¦ It changes system settings.
+? [2] Po instalacji nowego sterownika Windows uruchamia się z błędem. Który sposób uruchomi go z minimalnym zestawem sterowników? ¦ After a new driver was installed, Windows starts with an error. Which way starts it with a minimal set of drivers?
++ Tryb awaryjny ¦ Safe mode § Można w nim usunąć wadliwy sterownik. ¦ You can remove the faulty driver there.
+- Hibernacja ¦ Hibernation § Zapisuje stan pracy na dysku. ¦ It saves the working state to disk.
+- Szybkie uruchamianie ¦ Fast startup § Skraca start, ale ładuje te same sterowniki. ¦ It shortens startup but loads the same drivers.
+- Tryb samolotowy ¦ Airplane mode § Wyłącza łączność bezprzewodową. ¦ It turns off wireless connections.
+? [2] Czym różni się hibernacja od uśpienia? ¦ How does hibernation differ from sleep?
++ Zapisuje zawartość pamięci na dysku i nie potrzebuje zasilania ¦ It saves the memory contents to disk and needs no power § Uśpienie trzyma dane w RAM, więc pobiera trochę prądu. ¦ Sleep keeps data in RAM, so it uses a little power.
+- Zamyka wszystkie programy ¦ It closes all programs § Po wznowieniu programy są otwarte. ¦ The programs are open after resuming.
+- Usuwa pliki tymczasowe ¦ It deletes temporary files § Hibernacja nie sprząta dysku. ¦ Hibernation does not clean the disk.
+- Wylogowuje wszystkich użytkowników ¦ It signs out all users § Sesje pozostają zachowane. ¦ Sessions are kept.
+? [1] Które rozszerzenie ma skrypt programu PowerShell? ¦ Which extension does a PowerShell script have?
++ `.ps1` § Uruchamianie skryptów ogranicza zasada wykonywania. ¦ An execution policy limits running scripts.
+- `.bat` § To plik wsadowy wiersza polecenia. ¦ This is a command prompt batch file.
+- `.sh` § Tak zwykle nazywa się skrypty powłoki w Linuksie. ¦ Linux shell scripts are usually named this way.
+- `.msi` § To pakiet instalatora Windows. ¦ This is a Windows installer package.
+? [2] Które polecenie PowerShell wyświetli listę usług? ¦ Which PowerShell command lists services?
++ `Get-Service` § Nazwy poleceń mają postać czasownik-rzeczownik. ¦ Command names follow the verb-noun pattern.
+- `Get-Process` § Wyświetla procesy. ¦ It lists processes.
+- `Get-ChildItem` § Wyświetla zawartość folderu. ¦ It lists the contents of a folder.
+- `Get-Help` § Wyświetla pomoc. ¦ It shows help.
+? [2] W którym kluczu głównym rejestru są ustawienia aktualnie zalogowanej osoby? ¦ Which registry root key holds the settings of the person who is signed in?
++ `HKEY_CURRENT_USER` § W skrócie HKCU. ¦ HKCU for short.
+- `HKEY_LOCAL_MACHINE` § Dotyczy całego komputera. ¦ It concerns the whole computer.
+- `HKEY_CLASSES_ROOT` § Opisuje między innymi skojarzenia plików. ¦ It describes file associations, among other things.
+- `HKEY_USERS` § Zawiera profile wszystkich wczytanych kont. ¦ It holds the profiles of all loaded accounts.
+? [2] Udział na serwerze ma być niewidoczny na liście udziałów. Co dodać na końcu jego nazwy? ¦ A share on a server should not be visible in the list of shares. What should you add at the end of its name?
++ `$` § Kto zna nazwę i ma prawa, nadal go otworzy. ¦ Anyone who knows the name and has rights can still open it.
+- `#` § Ten znak nie ukrywa udziału. ¦ This character does not hide a share.
+- `~` § Ten znak nie ukrywa udziału. ¦ This character does not hide a share.
+- `.` § Kropka na początku nazwy ukrywa pliki, ale w Linuksie. ¦ A dot at the start of a name hides files, but in Linux.
+? [1] Które polecenie Linuksa pokaże zawartość katalogu razem z plikami ukrytymi i prawami? ¦ Which Linux command shows a directory’s contents, including hidden files and permissions?
++ `ls -la` § `l` to widok szczegółowy, a `a` dodaje pliki ukryte. ¦ `l` is the detailed view and `a` adds hidden files.
+- `ls -h` § Zmienia tylko zapis rozmiarów i to razem z `-l`. ¦ It only changes how sizes are shown, together with `-l`.
+- `cat .` § Służy do wyświetlania treści plików. ¦ It is for displaying the contents of files.
+- `pwd` § Podaje ścieżkę katalogu. ¦ It gives the path of the directory.
+? [2] Jak na bieżąco śledzić nowe wiersze dopisywane do pliku `syslog`? ¦ How do you follow new lines as they are added to the file `syslog`?
++ `tail -f syslog` § Opcja `-f` czeka na kolejne wiersze. ¦ The `-f` option waits for further lines.
+- `head syslog` § Pokazuje pierwsze 10 wierszy. ¦ It shows the first 10 lines.
+- `cat syslog` § Wypisuje cały plik i kończy pracę. ¦ It prints the whole file and exits.
+- `wc -l syslog` § Liczy wiersze. ¦ It counts lines.
+? [2] Co zrobi `ps aux | grep apache`? ¦ What does `ps aux | grep apache` do?
++ Z listy procesów wybierze wiersze ze słowem apache ¦ Picks lines with the word apache from the list of processes § Potok przekazuje wynik pierwszego polecenia do drugiego. ¦ The pipe passes the output of the first command to the second.
+- Zapisze listę procesów do pliku apache ¦ Saves the process list to a file called apache § Do zapisu służy znak większości. ¦ A greater-than sign saves to a file.
+- Zatrzyma serwer apache ¦ Stops the apache server § Potrzebne byłoby polecenie zatrzymujące usługę. ¦ You would need a command that stops the service.
+- Zainstaluje apache ¦ Installs apache § Robi to menedżer pakietów. ¦ A package manager does that.
+? [2] Proces o numerze 2410 nie reaguje na zwykłe zakończenie. Które polecenie wymusi jego zamknięcie? ¦ Process number 2410 does not react to a normal stop. Which command forces it to close?
++ `kill -9 2410` § Sygnału 9 proces nie może zignorować. ¦ A process cannot ignore signal 9.
+- `ps 2410` § Tylko wyświetla informacje o procesie. ¦ It only shows information about the process.
+- `rm 2410` § Usunęłoby plik o takiej nazwie. ¦ It would delete a file with that name.
+- `nice 2410` § Służy do uruchamiania z innym priorytetem. ¦ It starts programs with a different priority.
+? [2] Skrypt ma się uruchamiać w każdy poniedziałek o 6:30. Który wpis crontab jest poprawny? ¦ A script should run every Monday at 6:30. Which crontab entry is correct?
++ `30 6 * * 1 /opt/kopia.sh` § Kolejne pola to minuta, godzina, dzień, miesiąc i dzień tygodnia. ¦ The fields are minute, hour, day, month and day of the week.
+- `6 30 * * 1 /opt/kopia.sh` § Zamieniono minutę z godziną. ¦ The minute and hour are swapped.
+- `30 6 1 * * /opt/kopia.sh` § To pierwszy dzień każdego miesiąca. ¦ This is the first day of every month.
+- `* * * 1 30 /opt/kopia.sh` § Pola są w złej kolejności. ¦ The fields are in the wrong order.
+? [2] Które polecenie doda istniejące konto `ola` do grupy `druk`, nie usuwając jej z innych grup? ¦ Which command adds the existing account `ola` to the group `druk` without removing it from other groups?
++ `sudo usermod -aG druk ola` § Bez `-a` dotychczasowe grupy dodatkowe zostałyby zastąpione. ¦ Without `-a` the existing additional groups would be replaced.
+- `sudo usermod -G druk ola` § Zastępuje listę grup dodatkowych. ¦ It replaces the list of additional groups.
+- `sudo userdel ola` § Usuwa konto. ¦ It deletes the account.
+- `sudo passwd ola` § Zmienia hasło. ¦ It changes the password.
+? [2] Czym jest dowiązanie symboliczne w Linuksie? ¦ What is a symbolic link in Linux?
++ Małym plikiem wskazującym ścieżkę do innego ¦ A small file that points to the path of another § Tworzy je `ln -s`. Po usunięciu celu przestaje działać. ¦ `ln -s` creates it. It stops working when the target is deleted.
+- Pełną kopią pliku ¦ A full copy of a file § Kopię tworzy `cp`. ¦ `cp` creates a copy.
+- Zaszyfrowanym archiwum ¦ An encrypted archive § Dowiązanie nie szyfruje danych. ¦ A link does not encrypt data.
+- Kontem bez hasła ¦ An account with no password § Dowiązanie dotyczy plików, nie kont. ¦ A link concerns files, not accounts.
+? [2] Kto w Linuksie ma identyfikator UID równy 0? ¦ Who has a UID of 0 in Linux?
++ `root` § To konto o pełnych uprawnieniach. ¦ This is the account with full rights.
+- `nobody` § To konto o najmniejszych uprawnieniach dla usług. ¦ This is an account with minimal rights for services.
+- Pierwsza założona osoba ¦ The first person added § Zwykłe konta mają zazwyczaj numery od 1000. ¦ Ordinary accounts usually have numbers from 1000.
+- Gość ¦ The guest § Gość nie ma pełnych praw. ¦ A guest does not have full rights.
+? [3] Które polecenie sprawi, że usługa `nginx` będzie się uruchamiać **przy każdym starcie** systemu z systemd? ¦ Which command makes the service `nginx` start **at every boot** of a system with systemd?
++ `sudo systemctl enable nginx` § Samo włączenie autostartu nie uruchamia usługi od razu. ¦ Enabling autostart alone does not start the service right away.
+- `sudo systemctl start nginx` § Uruchamia tylko teraz. ¦ It starts it only now.
+- `sudo systemctl status nginx` § Pokazuje stan. ¦ It shows the status.
+- `sudo systemctl reload nginx` § Wczytuje ponownie konfigurację. ¦ It reloads the configuration.
+? [2] W domenie trzeba innymi zasadami objąć komputery sekretariatu, a innymi pracowni. Do czego je przydzielić? ¦ In a domain, the office computers and the lab computers need different policies. What should they be placed in?
++ Do osobnych jednostek organizacyjnych (OU) ¦ Separate organisational units (OUs) § Zasady grupy łączy się właśnie z jednostkami. ¦ Group policies are linked to these units.
+- Do osobnych drukarek ¦ Separate printers § Drukarka nie grupuje komputerów. ¦ A printer does not group computers.
+- Do osobnych stref czasowych ¦ Separate time zones § Strefa ustala tylko czas. ¦ A zone only sets the time.
+- Do osobnych partycji ¦ Separate partitions § Partycja dzieli dysk, a nie domenę. ¦ A partition divides a disk, not a domain.
+? [2] Która usługa Windows Server pozwala instalować aktualizacje z jednego serwera w sieci firmy? ¦ Which Windows Server service lets you install updates from one server on the company network?
++ WSUS § Administrator zatwierdza w niej poprawki. ¦ The administrator approves patches in it.
+- IIS § To serwer stron WWW. ¦ This is a web server.
+- DHCP § Przydziela adresy IP. ¦ It assigns IP addresses.
+- WINS § Zamieniała nazwy NetBIOS na adresy. ¦ It turned NetBIOS names into addresses.
+? [2] Jaką rolę zainstalować na Windows Server, żeby udostępniał stronę WWW? ¦ Which role should you install on Windows Server to make it host a website?
++ IIS § Internet Information Services to serwer WWW firmy Microsoft. ¦ Internet Information Services is Microsoft’s web server.
+- AD DS § Obsługuje konta domeny. ¦ It handles domain accounts.
+- WDS § Instaluje systemy przez sieć. ¦ It installs systems over the network.
+- Hyper-V § Uruchamia maszyny wirtualne. ¦ It runs virtual machines.
+? [2] Który program udostępnia w Linuksie foldery komputerom z Windows? ¦ Which program shares folders from Linux with Windows computers?
++ Samba § Obsługuje protokół SMB. ¦ It supports the SMB protocol.
+- Apache § To serwer WWW. ¦ This is a web server.
+- BIND § To serwer DNS. ¦ This is a DNS server.
+- CUPS § Obsługuje drukowanie. ¦ It handles printing.
+? [3] Osoba ma w NTFS prawo **Modyfikacja**, ale folder udostępniono z prawem **Odczyt**. Siada **bezpośrednio przy tym komputerze**. Co może? ¦ A person has the NTFS permission **Modify**, but the folder is shared with the permission **Read**. They sit **directly at that computer**. What can they do?
++ Zmieniać pliki ¦ Change files § Prawa udziału działają tylko przez sieć, lokalnie liczy się NTFS. ¦ Share permissions apply only over the network, and NTFS counts locally.
+- Tylko czytać ¦ Only read § Tak byłoby przy wejściu przez sieć. ¦ That would be the case over the network.
+- Nic ¦ Nothing § Żadne prawo nie zostało odmówione. ¦ No permission was denied.
+- Przejąć folder na własność ¦ Take ownership of the folder § Do tego potrzeba osobnego prawa. ¦ That needs a separate permission.
+?P [1] W Linuksie plik, którego nazwa zaczyna się od kropki, jest ukryty. ¦ In Linux, a file whose name starts with a dot is hidden.
+> Zobaczysz go po `ls -a`. ¦ You will see it with `ls -a`.
+?F [1] Szybkie formatowanie bezpowrotnie niszczy wszystkie dane na dysku. ¦ A quick format destroys all data on a disk for good.
+> Tworzy głównie nowe struktury systemu plików, więc część danych da się odzyskać. ¦ It mostly creates new file system structures, so some data can be recovered.
+?P [2] Dysk GPT może mieć w Windows więcej niż cztery partycje podstawowe. ¦ In Windows, a GPT disk can have more than four primary partitions.
+> Windows pozwala na 128, a MBR tylko na cztery. ¦ Windows allows 128, and MBR only four.
+?F [2] Punkt przywracania systemu Windows to pełna kopia zdjęć i dokumentów. ¦ A Windows restore point is a full copy of photos and documents.
+> Obejmuje ustawienia i pliki systemu. Dokumenty wymagają osobnej kopii. ¦ It covers system settings and files. Documents need a separate backup.
+?P [2] `sudo` pozwala wykonać jedno polecenie z uprawnieniami administratora bez logowania się na konto root. ¦ `sudo` lets you run one command with administrator rights without signing in as root.
+> Dzięki temu na co dzień pracujesz na zwykłym koncie. ¦ This way you use an ordinary account every day.
+?F [2] W Windows nazwa pliku może zawierać znak zapytania. ¦ In Windows a file name can contain a question mark.
+> Zabronione są między innymi ? * : < > i cudzysłów. ¦ Characters such as ? * : < > and quotation marks are not allowed.
+?P [2] Grupie warto nadać prawa raz, a potem tylko dodawać do niej osoby. ¦ It is worth giving rights to a group once and then only adding people to it.
+> Zmiana klasy lub stanowiska nie wymaga wtedy poprawiania folderów. ¦ A change of class or job then needs no changes to folders.
+?F [3] Wyłączone konto użytkownika traci przypisany identyfikator SID. ¦ A disabled user account loses its SID.
+> SID zostaje, więc po włączeniu wracają dawne prawa. Nowe konto o tej samej nazwie ma inny SID. ¦ The SID stays, so the old rights return when the account is enabled. A new account with the same name has a different SID.
+? [2] Które z tych systemów to dystrybucje Linuksa? (kilka) ¦ Which of these systems are Linux distributions? (several)
++ Debian
++ Fedora
++ Ubuntu
+- FreeBSD
+- macOS
+> FreeBSD i macOS wywodzą się z Uniksa, ale nie używają jądra Linux. ¦ FreeBSD and macOS come from Unix but do not use the Linux kernel.
+? [2] Które polecenia Linuksa **zmieniają** zawartość dysku? (kilka) ¦ Which Linux commands **change** what is on the disk? (several)
++ `touch nowy.txt`
++ `cp a.txt b.txt`
++ `rmdir pusty`
+- `cat a.txt`
+- `whoami`
+> Dwa ostatnie tylko wyświetlają informacje. ¦ The last two only display information.
+? [2] Co przyspieszy start komputera z Windows? (kilka) ¦ What will make a Windows computer start faster? (several)
++ wyłączenie zbędnych programów z autostartu ¦ turning off unneeded startup programs
++ wymiana dysku HDD na SSD ¦ replacing an HDD with an SSD
+- ustawienie większej rozdzielczości ¦ setting a higher resolution
+- dodanie ikon na pulpit ¦ adding icons to the desktop
+> Listę autostartu znajdziesz w Menedżerze zadań. ¦ You will find the startup list in Task Manager.
+? [3] Co spełnia **oficjalne** wymagania Windows 11? (kilka) ¦ What meets the **official** requirements of Windows 11? (several)
++ moduł TPM 2.0 ¦ a TPM 2.0 module
++ 4 GB pamięci RAM ¦ 4 GB of RAM
++ dysk 64 GB ¦ a 64 GB disk
+- procesor 32-bitowy ¦ a 32-bit processor
+- BIOS bez UEFI ¦ a BIOS without UEFI
+> Wymagany jest 64-bitowy procesor z listy zgodnych oraz UEFI z obsługą Secure Boot. ¦ It needs a 64-bit processor from the supported list and UEFI capable of Secure Boot.
+?L [1] W Windows polecenie `___` zmienia bieżący katalog w wierszu polecenia. ¦ In Windows, the command `___` changes the current directory in the command prompt.
++ cd | chdir
+> Aby przejść także na inny dysk, użyj `cd /d`. ¦ To move to another drive as well, use `cd /d`.
+?L [1] W Linuksie plik `a.txt` skopiujesz poleceniem `___ a.txt b.txt`. ¦ In Linux you copy the file `a.txt` with the command `___ a.txt b.txt`.
++ cp
+> Przenosi i zmienia nazwę `mv`. ¦ `mv` moves and renames.
+?L [2] Przystawkę usług w Windows uruchomisz poleceniem `___.msc`. ¦ You start the Services tool in Windows with the command `___.msc`.
++ services
+> Zmienisz tam typ uruchamiania każdej usługi. ¦ There you can change the startup type of each service.
+?L [2] Nazwę komputera w Windows i w Linuksie wyświetla polecenie `___`. ¦ The command `___` shows the computer’s name in both Windows and Linux.
++ hostname
+> W Linuksie z systemd zmienisz ją przez hostnamectl. ¦ In Linux with systemd you change it with hostnamectl.
+?L [2] W Linuksie instrukcję polecenia `ls` otworzysz, wpisując `___ ls`. ¦ In Linux you open the manual of the command `ls` by typing `___ ls`.
++ man
+> Podręcznik zamkniesz klawiszem q. ¦ Press q to close the manual.
+?L [2] Pierwszy wiersz skryptu Bash zaczyna się od znaków `___/bin/bash`. ¦ The first line of a Bash script starts with the characters `___/bin/bash`.
++ #!
+> Wskazuje program, który ma wykonać skrypt. ¦ It names the program that should run the script.
+?L [2] W Windows konsolę zarządzania użytkownikami i grupami lokalnymi otwiera `___.msc`. ¦ In Windows, `___.msc` opens the console for local users and groups.
++ lusrmgr
+> Nie działa w wersji Home. ¦ It does not work in the Home edition.
+?L [2] Katalog domowy użytkownika w powłoce Linuksa oznacza się znakiem `___`. ¦ In a Linux shell, the user’s home directory is written with the character `___`.
++ ~ | $HOME
+> Polecenie cd bez argumentu też do niego prowadzi. ¦ The command cd with no argument also takes you there.
+?L [3] W Windows partycje w wierszu polecenia utworzysz programem `___`. ¦ In Windows you create partitions from the command line with the program `___`.
++ diskpart | diskpart.exe
+> Uważaj na `clean`, które czyści wybrany dysk. ¦ Be careful with `clean`, which wipes the selected disk.
+?D [1] Połącz rozszerzenie z rodzajem pliku. ¦ Match the extension with the type of file.
+: `.exe` => program Windows ¦ a Windows program
+: `.deb` => pakiet Debiana ¦ a Debian package
+: `.iso` => obraz płyty ¦ a disc image
+: `.bat` => plik wsadowy ¦ a batch file
+> Obraz ISO nagrasz na pendrive programem do nośników startowych. ¦ You write an ISO image to a USB stick with a bootable media tool.
+?D [2] Połącz polecenie Linuksa z działaniem. ¦ Match the Linux command with what it does.
+: `find` => szuka plików ¦ looks for files
+: `grep` => szuka tekstu w plikach ¦ looks for text in files
+: `sort` => układa wiersze ¦ sorts lines
+: `wc` => liczy wiersze i słowa ¦ counts lines and words
+> Łączysz je potokiem w większe narzędzia. ¦ You combine them into larger tools with a pipe.
+?D [2] Połącz plik Linuksa z zawartością. ¦ Match the Linux file with its contents.
+: `/etc/passwd` => lista kont ¦ list of accounts
+: `/etc/group` => lista grup ¦ list of groups
+: `/etc/hostname` => nazwa komputera ¦ computer name
+: `/etc/resolv.conf` => serwery DNS ¦ DNS servers
+> Mimo nazwy w passwd nie ma dziś haseł. ¦ Despite its name, passwd holds no passwords today.
+?D [2] Połącz przystawkę Windows z zadaniem. ¦ Match the Windows console with its task.
+: `devmgmt.msc` => sterowniki ¦ drivers
+: `eventvwr.msc` => dzienniki ¦ logs
+: `gpedit.msc` => zasady lokalne ¦ local policies
+: `perfmon.msc` => wydajność ¦ performance
+> Wszystkie uruchomisz przez Win+R. ¦ You can start them all with Win+R.
+?D [2] Połącz zapis w powłoce z działaniem. ¦ Match the shell notation with its effect.
+: `>` => zapisuje wynik od nowa ¦ writes output from scratch
+: `<` => czyta dane z pliku ¦ reads data from a file
+: `|` => przekazuje wynik dalej ¦ passes output on
+: `&&` => uruchamia następne po sukcesie ¦ runs the next one on success
+> Zwykłe błędy trafiają osobno, przez `2>`. ¦ Error messages go separately, through `2>`.
+?D [3] Połącz zakres grupy w Active Directory z typowym użyciem. ¦ Match the Active Directory group scope with its typical use.
+: globalna ¦ global => zbiera konta z jednej domeny ¦ collects accounts from one domain
+: domenowa lokalna ¦ domain local => dostaje prawa do zasobu ¦ receives rights to a resource
+: uniwersalna ¦ universal => łączy grupy z wielu domen ¦ joins groups from many domains
+> Konta trafiają do grup globalnych, a te do lokalnych z prawami. ¦ Accounts go into global groups, and those into domain local ones with rights.
+?K [2] Ułóż instalację systemu z pendrive’a. ¦ Order the steps of installing a system from a USB stick.
+1. przygotowanie nośnika ¦ preparing the USB stick
+2. wybór pendrive’a w menu startowym ¦ choosing the USB stick in the boot menu
+3. podział dysku ¦ partitioning the disk
+4. kopiowanie plików systemu ¦ copying system files
+5. utworzenie konta ¦ creating an account
+6. aktualizacje i sterowniki ¦ updates and drivers
+> Kolejność w instalatorze Linuksa może się nieco różnić. ¦ The order in a Linux installer may differ a little.
+?K [2] Ułóż dołączanie komputera do domeny. ¦ Order the steps of joining a computer to a domain.
+1. ustawienie adresu serwera DNS domeny ¦ setting the domain’s DNS server address
+2. wpisanie nazwy domeny ¦ entering the domain name
+3. podanie konta z uprawnieniami ¦ giving an account with rights
+4. ponowne uruchomienie ¦ restarting
+5. logowanie kontem domenowym ¦ signing in with a domain account
+> Bez właściwego DNS komputer nie znajdzie kontrolera. ¦ Without the right DNS the computer will not find the controller.
+?W [2] Który wiersz crontab uruchomi skrypt **co minutę**? ¦ Which crontab line runs a script **every minute**?
+~
+0 * * * * /opt/a.sh
+* * * * * /opt/b.sh
+0 0 * * * /opt/c.sh
+0 0 1 * * /opt/d.sh
+~
++ 2
+> Pozostałe działają co godzinę, raz dziennie i raz w miesiącu. ¦ The others run every hour, once a day and once a month.
+?W [2] Polecenia miały posprzątać folder `foto`. Który wiersz usuwa dużo więcej, niż trzeba? ¦ The commands were meant to clean up the folder `foto`. Which line deletes much more than needed?
+~bash
+cd /home/ola/foto
+rm -f *.tmp
+rm -rf /home/ola
+ls -la
+~
++ 3
+> Usuwa cały katalog domowy razem z dokumentami. ¦ It deletes the whole home directory with the documents.
