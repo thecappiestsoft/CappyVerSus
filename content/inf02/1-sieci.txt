@@ -1,427 +1,439 @@
 # INF.02: sieci komputerowe (treść własna CappySoft)
 = sieci
-? [1] Pracownia w Kapibarowie ma 24 komputery. Które urządzenie połączy je kablami w jedną sieć lokalną?
-+ Przełącznik § Ma wiele portów i kieruje ramki do właściwego urządzenia.
-- Konwerter mediów § Zamienia tylko sygnał, na przykład ze światłowodu na skrętkę.
-- Modem § Łączy z operatorem, a nie komputery ze sobą.
-- Zasilacz UPS § Podtrzymuje zasilanie.
-? [1] Które urządzenie przekazuje pakiety między **różnymi** sieciami na podstawie adresów IP?
-+ Router § Wybiera trasę według tablicy routingu.
-- Koncentrator § Powiela sygnał na wszystkie porty i nie zna adresów.
-- Przełącznik warstwy 2 § Kieruje ramki według adresów MAC w obrębie jednej sieci.
-- Panel krosowy § To tylko uporządkowane gniazda kabli.
-? [2] Na jakiej podstawie zwykły przełącznik warstwy 2 decyduje, do którego portu wysłać ramkę?
-+ Adresu MAC odbiorcy § Porównuje go z tablicą adresów MAC, którą sam buduje.
-- Adresu IP odbiorcy § To robi router albo przełącznik warstwy 3.
-- Numeru portu TCP § Tym zajmuje się warstwa transportowa.
-- Nazwy komputera § Nazwy tłumaczy DNS, zanim ramka powstanie.
-? [2] Kapi podłącza trzy komputery do **koncentratora**. Ile domen kolizyjnych powstanie?
-+ 1 § Koncentrator powiela sygnał wszędzie, więc wszyscy dzielą jedno medium.
-- 3 § Tyle byłoby przy przełączniku.
-- 0 § Przy wspólnym medium kolizje są możliwe.
-- 4 § Port koncentratora nie tworzy osobnej domeny.
-? [2] Ile domen kolizyjnych pokazuje schemat?
+? [1] Pracownia w Kapibarowie ma 24 komputery. Które urządzenie połączy je kablami w jedną sieć lokalną? ¦ The computer lab in Kapibarowo has 24 computers. Which device connects them with cables into one local network?
++ Przełącznik ¦ A switch § Ma wiele portów i kieruje ramki do właściwego urządzenia. ¦ It has many ports and sends frames to the right device.
+- Konwerter mediów ¦ A media converter § Zamienia tylko sygnał, na przykład ze światłowodu na skrętkę. ¦ It only converts the signal, for example from fibre to twisted pair.
+- Modem ¦ A modem § Łączy z operatorem, a nie komputery ze sobą. ¦ It connects to the provider, not the computers to each other.
+- Zasilacz UPS ¦ A UPS § Podtrzymuje zasilanie. ¦ It keeps the power on.
+? [1] Które urządzenie przekazuje pakiety między **różnymi** sieciami na podstawie adresów IP? ¦ Which device forwards packets between **different** networks based on IP addresses?
++ Router ¦ A router § Wybiera trasę według tablicy routingu. ¦ It picks the route using its routing table.
+- Koncentrator ¦ A hub § Powiela sygnał na wszystkie porty i nie zna adresów. ¦ It repeats the signal on every port and knows no addresses.
+- Przełącznik warstwy 2 ¦ A layer 2 switch § Kieruje ramki według adresów MAC w obrębie jednej sieci. ¦ It forwards frames by MAC address within one network.
+- Panel krosowy ¦ A patch panel § To tylko uporządkowane gniazda kabli. ¦ It is just a tidy set of cable sockets.
+? [2] Na jakiej podstawie zwykły przełącznik warstwy 2 decyduje, do którego portu wysłać ramkę? ¦ What does an ordinary layer 2 switch use to decide which port to send a frame to?
++ Adresu MAC odbiorcy ¦ The recipient’s MAC address § Porównuje go z tablicą adresów MAC, którą sam buduje. ¦ It looks it up in the MAC address table that it builds itself.
+- Adresu IP odbiorcy ¦ The recipient’s IP address § To robi router albo przełącznik warstwy 3. ¦ A router or a layer 3 switch does that.
+- Numeru portu TCP ¦ The TCP port number § Tym zajmuje się warstwa transportowa. ¦ That belongs to the transport layer.
+- Nazwy komputera ¦ The computer name § Nazwy tłumaczy DNS, zanim ramka powstanie. ¦ DNS translates names before the frame is created.
+? [2] Kapi podłącza trzy komputery do **koncentratora**. Ile domen kolizyjnych powstanie? ¦ Kapi connects three computers to a **hub**. How many collision domains are there?
++ 1 § Koncentrator powiela sygnał wszędzie, więc wszyscy dzielą jedno medium. ¦ A hub repeats the signal everywhere, so everyone shares one medium.
+- 3 § Tyle byłoby przy przełączniku. ¦ That would be the case with a switch.
+- 0 § Przy wspólnym medium kolizje są możliwe. ¦ Collisions are possible on a shared medium.
+- 4 § Port koncentratora nie tworzy osobnej domeny. ¦ A hub port does not create a separate domain.
+? [2] Ile domen kolizyjnych pokazuje schemat? ¦ How many collision domains does the diagram show?
 ^ i2-domeny
-+ 4 § Każdy używany port przełącznika to osobna domena: trzy komputery i koncentrator z całą swoją grupą.
-- 1 § Przełącznik rozdziela domeny kolizyjne.
-- 5 § Dwa komputery przy koncentratorze dzielą jedną domenę.
-- 6 § Komputery przy koncentratorze i ich łącza tworzą razem jedną domenę.
-? [2] Ile domen rozgłoszeniowych ma ta sieć, jeśli nie skonfigurowano VLAN-ów?
++ 4 § Każdy używany port przełącznika to osobna domena: trzy komputery i koncentrator z całą swoją grupą. ¦ Each switch port in use is a separate domain: three computers, plus the hub with its whole group.
+- 1 § Przełącznik rozdziela domeny kolizyjne. ¦ A switch separates collision domains.
+- 5 § Dwa komputery przy koncentratorze dzielą jedną domenę. ¦ The two computers on the hub share one domain.
+- 6 § Komputery przy koncentratorze i ich łącza tworzą razem jedną domenę. ¦ The computers on the hub and their links form one domain together.
+? [2] Ile domen rozgłoszeniowych ma ta sieć, jeśli nie skonfigurowano VLAN-ów? ¦ How many broadcast domains does this network have if no VLANs are configured?
 ^ i2-domeny
-+ 1 § Przełącznik i koncentrator przepuszczają rozgłoszenia. Zatrzymuje je dopiero router albo podział na VLAN-y.
-- 2 § Koncentrator nie dzieli domeny rozgłoszeniowej.
-- 4 § To liczba domen kolizyjnych.
-- 5 § Komputery nie tworzą własnych domen rozgłoszeniowych.
-? [1] Jak nazywa się topologia fizyczna z rysunku?
++ 1 § Przełącznik i koncentrator przepuszczają rozgłoszenia. Zatrzymuje je dopiero router albo podział na VLAN-y. ¦ A switch and a hub let broadcasts through. Only a router or a split into VLANs stops them.
+- 2 § Koncentrator nie dzieli domeny rozgłoszeniowej. ¦ A hub does not divide a broadcast domain.
+- 4 § To liczba domen kolizyjnych. ¦ That is the number of collision domains.
+- 5 § Komputery nie tworzą własnych domen rozgłoszeniowych. ¦ Computers do not create their own broadcast domains.
+? [1] Jak nazywa się topologia fizyczna z rysunku? ¦ What is the physical topology in the drawing called?
 ^ gwiazda
-+ Gwiazda § Każdy komputer ma własny kabel do urządzenia centralnego. W szkole poznasz ją po wiązce kabli zbiegających się w szafie.
-- Magistrala § Tam wszyscy dzielą jeden wspólny kabel.
-- Pierścień § Tam każde urządzenie łączy się z dwoma sąsiadami.
-- Siatka § Tam urządzenia mają po kilka bezpośrednich połączeń.
-? [1] Jak nazywa się topologia fizyczna pokazana na schemacie?
++ Gwiazda ¦ Star § Każdy komputer ma własny kabel do urządzenia centralnego. W szkole poznasz ją po wiązce kabli zbiegających się w szafie. ¦ Each computer has its own cable to the central device. At school you can spot it by the bundle of cables meeting in the cabinet.
+- Magistrala ¦ Bus § Tam wszyscy dzielą jeden wspólny kabel. ¦ There, everyone shares one common cable.
+- Pierścień ¦ Ring § Tam każde urządzenie łączy się z dwoma sąsiadami. ¦ There, each device connects to two neighbours.
+- Siatka ¦ Mesh § Tam urządzenia mają po kilka bezpośrednich połączeń. ¦ There, devices have several direct links each.
+? [1] Jak nazywa się topologia fizyczna pokazana na schemacie? ¦ What is the physical topology shown in the diagram called?
 ^ i2-magistrala
-+ Magistrala § Wszystkie komputery wiszą na jednym kablu z terminatorami na końcach. Dziś spotkasz ją głównie w starych sieciach koncentrycznych.
-- Pierścień § Kabel z rysunku nie tworzy zamkniętego obwodu.
-- Gwiazda § Brakuje urządzenia centralnego.
-- Pełna siatka § Komputery nie mają połączeń każdy z każdym.
-? [2] Pełna siatka łączy każdy router z każdym. Ile łączy trzeba położyć dla 5 routerów?
-+ 10 § n · (n − 1) / 2 = 5 · 4 / 2.
-- 5 § Tyle wystarczy na pierścień.
-- 20 § Każde łącze policzono dwa razy.
-- 4 § Tyle wystarczy na gwiazdę z jednym routerem w środku.
-? [1] Jaki adres IPv4 ma zawsze własny komputer w pętli zwrotnej (loopback)?
-+ `127.0.0.1` § Pakiet nie opuszcza komputera, więc tak sprawdza się samą obsługę TCP/IP.
-- `192.168.0.1` § To adres prywatny, często nadawany bramie.
-- `255.255.255.255` § To rozgłoszenie w sieci lokalnej.
-- `0.0.0.1` § Tego adresu nie używa się do pętli.
-? [1] Komputer dostał adres `169.254.18.7`. Co to najczęściej znaczy?
-+ Nie odpowiedział serwer DHCP § System sam przydzielił sobie adres APIPA.
-- Komputer ma adres publiczny § Zakres 169.254.0.0/16 działa tylko w lokalnym łączu.
-- Adres nadano ręcznie jako bramę § Bramy nie ustawia się w tym zakresie.
-- Serwer DNS nie zna nazwy § DNS nie przydziela adresów.
-? [2] Które adresy należą do zakresów **prywatnych** IPv4? (kilka)
-+ `10.20.30.40` § Zakres 10.0.0.0/8.
-+ `172.20.1.5` § Zakres 172.16.0.0/12, czyli od 172.16 do 172.31.
-+ `192.168.77.3` § Zakres 192.168.0.0/16.
-- `172.40.1.5` § Drugi oktet jest większy niż 31.
-- `192.169.1.1` § Prywatny jest tylko początek 192.168.
-? [2] Serwer ma adres `10.0.0.5/24`, a drukarka `10.0.1.9/24`. Co jest potrzebne, żeby się komunikowały?
-+ Router § To dwie różne sieci: 10.0.0.0/24 i 10.0.1.0/24.
-- Dłuższy kabel § Problemem jest adresacja, a nie długość.
-- Drugi przełącznik § Przełącznik warstwy 2 nie łączy różnych sieci IP.
-- Serwer DNS § Nazwy nie mają tu znaczenia.
-? [1] Do czego służy brama domyślna w ustawieniach karty sieciowej?
-+ Przyjmuje pakiety kierowane poza własną sieć § To adres routera w tej samej podsieci.
-- Tłumaczy nazwy na adresy § Tym zajmuje się DNS.
-- Przydziela adresy komputerom § To rola DHCP.
-- Szyfruje ruch w sieci § Do tego służy na przykład VPN.
-? [1] Ile bitów ma adres IPv6?
-+ 128 § Osiem grup po 16 bitów.
-- 32 § Tyle ma IPv4.
-- 48 § Tyle ma adres MAC.
-- 64 § Tyle ma zwykle część określająca sieć.
-? [2] Jak najkrócej zapisać adres `2001:0db8:0000:0000:0000:0000:0000:0012`?
-+ `2001:db8::12` § Zera na początku grup można pominąć, a jeden ciąg grup zerowych zastąpić ::.
-- `2001:db8:0:12` § Bez :: adres musi mieć osiem grup.
-- `2001:db8::0012::` § Znak :: może wystąpić tylko raz.
-- `2001:db8::12:0` § To inny adres: ostatnia grupa to 0.
-? [2] Który adres IPv6 jest adresem lokalnym łącza (link-local)?
-+ `fe80::1c2d` § Zakres fe80::/10. Host tworzy go sam na każdym interfejsie.
-- `::1` § To pętla zwrotna.
-- `2001:db8::7` § To zakres przeznaczony do przykładów w dokumentacji.
-- `ff02::1` § To adres grupowy (multicast).
-? [2] Który rodzaj transmisji **nie istnieje** w IPv6?
-+ Broadcast § Zastępuje go multicast, na przykład ff02::1 dla wszystkich węzłów w łączu.
-- Unicast § Jeden nadawca, jeden odbiorca: istnieje.
-- Multicast § Istnieje i jest często używany.
-- Anycast § Istnieje: odbiera najbliższe urządzenie z grupy.
-? [1] Który protokół automatycznie nadaje komputerom adres IP, maskę i bramę?
-+ DHCP § Komputer dostaje dzierżawę na określony czas.
-- DNS § Tłumaczy nazwy na adresy.
-- FTP § Przesyła pliki.
-- SMTP § Wysyła pocztę.
-? [2] Dyrekcja chce, żeby drukarka zawsze dostawała ten sam adres z serwera DHCP. Co trzeba ustawić?
-+ Rezerwację dla adresu MAC drukarki § Serwer rozpoznaje kartę po MAC i daje jej stały adres.
-- Krótszą dzierżawę § Adres będzie odnawiany częściej, ale nadal może się zmienić.
-- Wykluczenie całej puli § Wtedy nikt nie dostanie adresu.
-- Rekord MX § To wpis DNS dla poczty.
-? [2] Jaki protokół zamienia znany adres IPv4 na adres MAC w sieci lokalnej?
-+ ARP § Pyta rozgłoszeniem: kto ma ten adres IP?
-- RARP § Działa w drugą stronę.
-- ICMP § Przenosi komunikaty diagnostyczne.
-- NAT § Podmienia adresy IP na routerze.
-? [2] W jakim rekordzie DNS zapisuje się serwer pocztowy domeny?
-+ MX § Podaje nazwę serwera poczty i jego priorytet.
-- A § Wiąże nazwę z adresem IPv4.
-- CNAME § To alias innej nazwy.
-- PTR § Służy do zamiany adresu na nazwę.
-? [2] Cała szkoła wychodzi do internetu jednym adresem publicznym. Który mechanizm to umożliwia?
-+ NAT z translacją portów § Router odróżnia połączenia po numerach portów.
-- STP § Usuwa pętle między przełącznikami.
-- VLAN § Dzieli sieć lokalną na części.
-- DHCP § Rozdaje adresy w sieci lokalnej.
-? [2] Na stronie działa certyfikat, a przeglądarka łączy się z domyślnym portem HTTPS. Który to port?
-+ 443 § HTTP bez szyfrowania używa portu 80.
-- 80 § To port HTTP.
-- 22 § To port SSH.
-- 8443 § Bywa używany, ale nie jest domyślny.
-? [2] Trzeba zdalnie zarządzać przełącznikiem przez konsolę tekstową tak, by nikt nie podsłuchał hasła. Co wybrać?
-+ SSH § Szyfruje całą sesję.
-- Telnet § Przesyła wszystko, także hasło, jawnym tekstem.
-- TFTP § Przesyła pliki, bez logowania i szyfrowania.
-- HTTP § Nie szyfruje danych.
-? [3] Wysłanie pliku przez TCP trwa, a rozmowa głosowa idzie przez UDP. Dlaczego do głosu wybiera się UDP?
-+ Mniejsze opóźnienie jest ważniejsze niż odzyskanie każdego pakietu § Spóźniony fragment głosu i tak byłby bezużyteczny.
-- UDP gwarantuje kolejność pakietów § Tego nie robi, to cecha TCP.
-- UDP szyfruje rozmowę § Szyfrowanie zapewniają inne protokoły.
-- TCP nie działa w sieci bezprzewodowej § Działa normalnie.
-? [2] Po co na przełączniku dzieli się porty na VLAN-y?
-+ Żeby rozdzielić ruch grup na osobne domeny rozgłoszeniowe § Na przykład pracownia i sekretariat na jednym przełączniku.
-- Żeby podwoić prędkość portów § VLAN nie zmienia prędkości łącza.
-- Żeby zastąpić okablowanie § Kable nadal są potrzebne.
-- Żeby przydzielać adresy IP § To zadanie DHCP.
-? [3] Jak nazywa się port przełącznika, który przenosi ramki **wielu** VLAN-ów do drugiego przełącznika?
-+ Port trunk § Ramki mają znaczniki 802.1Q z numerem VLAN-u.
-- Port dostępowy § Należy do jednego VLAN-u i trafia do komputera.
-- Port konsolowy § Służy do konfiguracji urządzenia.
-- Port lustrzany § Kopiuje ruch do analizy.
-? [3] Dwa przełączniki połączono dwoma kablami i sieć stanęła od nadmiaru rozgłoszeń. Który protokół temu zapobiega?
-+ STP § Wykrywa pętlę i blokuje nadmiarowe łącze do czasu awarii.
-- OSPF § To protokół routingu.
-- SNMP § Służy do monitorowania urządzeń.
-- NTP § Synchronizuje czas.
-? [3] W tablicy routera są trasy do `10.1.0.0/16` i `10.1.5.0/24`. Którą wybierze pakiet do `10.1.5.77`?
-+ `10.1.5.0/24` § Wygrywa najdłuższe dopasowanie, czyli najbardziej szczegółowa trasa.
-- `10.1.0.0/16` § Też pasuje, ale jest mniej szczegółowa.
-- Obie po kolei § Router wybiera jedną najlepszą trasę.
-- Trasę domyślną § Używa się jej dopiero, gdy nic innego nie pasuje.
-? [2] Jaka jest największa długość segmentu skrętki dla Ethernetu 1000BASE-T?
-+ 100 m § Razem z kablami krosowymi po obu stronach.
-- 50 m § To za mało, norma pozwala na więcej.
-- 185 m § To limit cienkiego kabla koncentrycznego 10BASE2.
-- 500 m § To limit grubego koncentryka 10BASE5.
-? [2] Która kategoria skrętki obsłuży 10 Gb/s na pełnych 100 m?
-+ 6A § Ma pasmo 500 MHz i utrzymuje 10 Gb/s na całym dystansie.
-- 5e § Przewidziana dla 1 Gb/s.
-- 5 § Przewidziana dla 100 Mb/s i starszych sieci.
-- 3 § To kabel do telefonu i Ethernetu 10 Mb/s.
-? [2] Co oznacza symbol **U/FTP** na skrętce?
-+ Każda para ma własny ekran z folii, a całość nie ma ekranu § Litera przed ukośnikiem opisuje ekran całego kabla.
-- Cały kabel ma ekran z siatki § Wtedy na początku stałoby S.
-- Kabel nie ma żadnego ekranu § To U/UTP.
-- Kabel jest światłowodem § Światłowody opisuje się inaczej, na przykład OM4 lub OS2.
-? [1] Jaki wtyk zaciska się na skrętce komputerowej?
-+ 8P8C (RJ-45) § Ma osiem styków i plastikowy zatrzask.
-- RJ-11 § Jest węższy, używany w telefonach.
-- BNC § Złącze kabla koncentrycznego.
-- LC § Złącze światłowodowe.
-? [2] Wtyk na rysunku widzisz od strony styków: zatrzask jest z tyłu, a kabel wychodzi w dół. Według jakiej sekwencji ułożono żyły?
++ Magistrala ¦ Bus § Wszystkie komputery wiszą na jednym kablu z terminatorami na końcach. Dziś spotkasz ją głównie w starych sieciach koncentrycznych. ¦ All computers hang on one cable with terminators at the ends. Today you will mostly meet it in old coaxial networks.
+- Pierścień ¦ Ring § Kabel z rysunku nie tworzy zamkniętego obwodu. ¦ The cable in the drawing does not form a closed loop.
+- Gwiazda ¦ Star § Brakuje urządzenia centralnego. ¦ There is no central device.
+- Pełna siatka ¦ Full mesh § Komputery nie mają połączeń każdy z każdym. ¦ The computers are not all connected to each other.
+? [2] Pełna siatka łączy każdy router z każdym. Ile łączy trzeba położyć dla 5 routerów? ¦ A full mesh connects every router to every other one. How many links are needed for 5 routers?
++ 10 § n · (n − 1) / 2 = 5 · 4 / 2. ¦ n · (n − 1) / 2 = 5 · 4 / 2.
+- 5 § Tyle wystarczy na pierścień. ¦ That is enough for a ring.
+- 20 § Każde łącze policzono dwa razy. ¦ Each link was counted twice.
+- 4 § Tyle wystarczy na gwiazdę z jednym routerem w środku. ¦ That is enough for a star with one router in the middle.
+? [1] Jaki adres IPv4 ma zawsze własny komputer w pętli zwrotnej (loopback)? ¦ Which IPv4 address does your own computer always have in the loopback?
++ `127.0.0.1` § Pakiet nie opuszcza komputera, więc tak sprawdza się samą obsługę TCP/IP. ¦ The packet never leaves the computer, so this tests TCP/IP support itself.
+- `192.168.0.1` § To adres prywatny, często nadawany bramie. ¦ This is a private address, often given to the gateway.
+- `255.255.255.255` § To rozgłoszenie w sieci lokalnej. ¦ This is the broadcast on the local network.
+- `0.0.0.1` § Tego adresu nie używa się do pętli. ¦ This address is not used for the loopback.
+? [1] Komputer dostał adres `169.254.18.7`. Co to najczęściej znaczy? ¦ A computer has been given the address `169.254.18.7`. What does this usually mean?
++ Nie odpowiedział serwer DHCP ¦ The DHCP server did not respond § System sam przydzielił sobie adres APIPA. ¦ The system gave itself an APIPA address.
+- Komputer ma adres publiczny ¦ The computer has a public address § Zakres 169.254.0.0/16 działa tylko w lokalnym łączu. ¦ The range 169.254.0.0/16 only works on the local link.
+- Adres nadano ręcznie jako bramę ¦ The address was set manually as a gateway § Bramy nie ustawia się w tym zakresie. ¦ Gateways are not set in this range.
+- Serwer DNS nie zna nazwy ¦ The DNS server does not know the name § DNS nie przydziela adresów. ¦ DNS does not assign addresses.
+? [2] Które adresy należą do zakresów **prywatnych** IPv4? (kilka) ¦ Which addresses belong to the **private** IPv4 ranges? (several)
++ `10.20.30.40` § Zakres 10.0.0.0/8. ¦ The range 10.0.0.0/8.
++ `172.20.1.5` § Zakres 172.16.0.0/12, czyli od 172.16 do 172.31. ¦ The range 172.16.0.0/12, that is from 172.16 to 172.31.
++ `192.168.77.3` § Zakres 192.168.0.0/16. ¦ The range 192.168.0.0/16.
+- `172.40.1.5` § Drugi oktet jest większy niż 31. ¦ The second octet is greater than 31.
+- `192.169.1.1` § Prywatny jest tylko początek 192.168. ¦ Only addresses starting with 192.168 are private.
+? [2] Serwer ma adres `10.0.0.5/24`, a drukarka `10.0.1.9/24`. Co jest potrzebne, żeby się komunikowały? ¦ A server has the address `10.0.0.5/24` and a printer has `10.0.1.9/24`. What do they need to communicate?
++ Router ¦ A router § To dwie różne sieci: 10.0.0.0/24 i 10.0.1.0/24. ¦ These are two different networks: 10.0.0.0/24 and 10.0.1.0/24.
+- Dłuższy kabel ¦ A longer cable § Problemem jest adresacja, a nie długość. ¦ The problem is the addressing, not the length.
+- Drugi przełącznik ¦ A second switch § Przełącznik warstwy 2 nie łączy różnych sieci IP. ¦ A layer 2 switch does not connect different IP networks.
+- Serwer DNS ¦ A DNS server § Nazwy nie mają tu znaczenia. ¦ Names do not matter here.
+? [1] Do czego służy brama domyślna w ustawieniach karty sieciowej? ¦ What is the default gateway in the network card settings for?
++ Przyjmuje pakiety kierowane poza własną sieć ¦ It accepts packets going outside the local network § To adres routera w tej samej podsieci. ¦ It is the address of a router in the same subnet.
+- Tłumaczy nazwy na adresy ¦ It translates names into addresses § Tym zajmuje się DNS. ¦ DNS does that.
+- Przydziela adresy komputerom ¦ It assigns addresses to computers § To rola DHCP. ¦ That is the role of DHCP.
+- Szyfruje ruch w sieci ¦ It encrypts network traffic § Do tego służy na przykład VPN. ¦ A VPN, for example, does that.
+? [1] Ile bitów ma adres IPv6? ¦ How many bits does an IPv6 address have?
++ 128 § Osiem grup po 16 bitów. ¦ Eight groups of 16 bits.
+- 32 § Tyle ma IPv4. ¦ That is IPv4.
+- 48 § Tyle ma adres MAC. ¦ That is a MAC address.
+- 64 § Tyle ma zwykle część określająca sieć. ¦ That is usually the size of the network part.
+? [2] Jak najkrócej zapisać adres `2001:0db8:0000:0000:0000:0000:0000:0012`? ¦ What is the shortest way to write the address `2001:0db8:0000:0000:0000:0000:0000:0012`?
++ `2001:db8::12` § Zera na początku grup można pominąć, a jeden ciąg grup zerowych zastąpić ::. ¦ Leading zeros in a group can be dropped, and one run of zero groups can be replaced with ::.
+- `2001:db8:0:12` § Bez :: adres musi mieć osiem grup. ¦ Without :: an address must have eight groups.
+- `2001:db8::0012::` § Znak :: może wystąpić tylko raz. ¦ The :: sign can appear only once.
+- `2001:db8::12:0` § To inny adres: ostatnia grupa to 0. ¦ This is a different address: its last group is 0.
+? [2] Który adres IPv6 jest adresem lokalnym łącza (link-local)? ¦ Which IPv6 address is a link-local address?
++ `fe80::1c2d` § Zakres fe80::/10. Host tworzy go sam na każdym interfejsie. ¦ The range fe80::/10. The host creates it by itself on every interface.
+- `::1` § To pętla zwrotna. ¦ This is the loopback.
+- `2001:db8::7` § To zakres przeznaczony do przykładów w dokumentacji. ¦ This range is reserved for examples in documentation.
+- `ff02::1` § To adres grupowy (multicast). ¦ This is a multicast address.
+? [2] Który rodzaj transmisji **nie istnieje** w IPv6? ¦ Which type of transmission **does not exist** in IPv6?
++ Broadcast § Zastępuje go multicast, na przykład ff02::1 dla wszystkich węzłów w łączu. ¦ Multicast replaces it, for example ff02::1 for all nodes on the link.
+- Unicast § Jeden nadawca, jeden odbiorca: istnieje. ¦ One sender, one recipient: it exists.
+- Multicast § Istnieje i jest często używany. ¦ It exists and is used often.
+- Anycast § Istnieje: odbiera najbliższe urządzenie z grupy. ¦ It exists: the nearest device in the group receives the data.
+? [1] Który protokół automatycznie nadaje komputerom adres IP, maskę i bramę? ¦ Which protocol automatically gives computers an IP address, a mask and a gateway?
++ DHCP § Komputer dostaje dzierżawę na określony czas. ¦ The computer gets a lease for a set time.
+- DNS § Tłumaczy nazwy na adresy. ¦ It translates names into addresses.
+- FTP § Przesyła pliki. ¦ It transfers files.
+- SMTP § Wysyła pocztę. ¦ It sends mail.
+? [2] Dyrekcja chce, żeby drukarka zawsze dostawała ten sam adres z serwera DHCP. Co trzeba ustawić? ¦ The school office wants the printer to always get the same address from the DHCP server. What needs to be set?
++ Rezerwację dla adresu MAC drukarki ¦ A reservation for the printer’s MAC address § Serwer rozpoznaje kartę po MAC i daje jej stały adres. ¦ The server recognises the card by its MAC and gives it a fixed address.
+- Krótszą dzierżawę ¦ A shorter lease § Adres będzie odnawiany częściej, ale nadal może się zmienić. ¦ The address will be renewed more often but can still change.
+- Wykluczenie całej puli ¦ An exclusion of the whole pool § Wtedy nikt nie dostanie adresu. ¦ Then nobody will get an address.
+- Rekord MX ¦ An MX record § To wpis DNS dla poczty. ¦ This is a DNS entry for mail.
+? [2] Jaki protokół zamienia znany adres IPv4 na adres MAC w sieci lokalnej? ¦ Which protocol turns a known IPv4 address into a MAC address on the local network?
++ ARP § Pyta rozgłoszeniem: kto ma ten adres IP? ¦ It asks with a broadcast: who has this IP address?
+- RARP § Działa w drugą stronę. ¦ It works the other way round.
+- ICMP § Przenosi komunikaty diagnostyczne. ¦ It carries diagnostic messages.
+- NAT § Podmienia adresy IP na routerze. ¦ It replaces IP addresses on the router.
+? [2] W jakim rekordzie DNS zapisuje się serwer pocztowy domeny? ¦ Which DNS record holds a domain’s mail server?
++ MX § Podaje nazwę serwera poczty i jego priorytet. ¦ It gives the name of the mail server and its priority.
+- A § Wiąże nazwę z adresem IPv4. ¦ It links a name to an IPv4 address.
+- CNAME § To alias innej nazwy. ¦ This is an alias for another name.
+- PTR § Służy do zamiany adresu na nazwę. ¦ It is used to turn an address into a name.
+? [2] Cała szkoła wychodzi do internetu jednym adresem publicznym. Który mechanizm to umożliwia? ¦ The whole school reaches the internet through one public address. Which mechanism makes this possible?
++ NAT z translacją portów ¦ NAT with port translation § Router odróżnia połączenia po numerach portów. ¦ The router tells connections apart by port numbers.
+- STP § Usuwa pętle między przełącznikami. ¦ It removes loops between switches.
+- VLAN § Dzieli sieć lokalną na części. ¦ It divides a local network into parts.
+- DHCP § Rozdaje adresy w sieci lokalnej. ¦ It hands out addresses on the local network.
+? [2] Na stronie działa certyfikat, a przeglądarka łączy się z domyślnym portem HTTPS. Który to port? ¦ A website has a working certificate and the browser connects to the default HTTPS port. Which port is it?
++ 443 § HTTP bez szyfrowania używa portu 80. ¦ Unencrypted HTTP uses port 80.
+- 80 § To port HTTP. ¦ This is the HTTP port.
+- 22 § To port SSH. ¦ This is the SSH port.
+- 8443 § Bywa używany, ale nie jest domyślny. ¦ It is sometimes used but is not the default.
+? [2] Trzeba zdalnie zarządzać przełącznikiem przez konsolę tekstową tak, by nikt nie podsłuchał hasła. Co wybrać? ¦ You need to manage a switch remotely through a text console so that nobody can eavesdrop on the password. What should you choose?
++ SSH § Szyfruje całą sesję. ¦ It encrypts the whole session.
+- Telnet § Przesyła wszystko, także hasło, jawnym tekstem. ¦ It sends everything, including the password, in plain text.
+- TFTP § Przesyła pliki, bez logowania i szyfrowania. ¦ It transfers files, with no login and no encryption.
+- HTTP § Nie szyfruje danych. ¦ It does not encrypt data.
+? [3] Wysłanie pliku przez TCP trwa, a rozmowa głosowa idzie przez UDP. Dlaczego do głosu wybiera się UDP? ¦ A file is sent over TCP, while a voice call goes over UDP. Why is UDP chosen for voice?
++ Mniejsze opóźnienie jest ważniejsze niż odzyskanie każdego pakietu ¦ Lower delay matters more than recovering every packet § Spóźniony fragment głosu i tak byłby bezużyteczny. ¦ A late piece of sound would be useless anyway.
+- UDP gwarantuje kolejność pakietów ¦ UDP guarantees the order of packets § Tego nie robi, to cecha TCP. ¦ It does not, that is a feature of TCP.
+- UDP szyfruje rozmowę ¦ UDP encrypts the call § Szyfrowanie zapewniają inne protokoły. ¦ Other protocols provide encryption.
+- TCP nie działa w sieci bezprzewodowej ¦ TCP does not work on a wireless network § Działa normalnie. ¦ It works normally.
+? [2] Po co na przełączniku dzieli się porty na VLAN-y? ¦ Why are switch ports divided into VLANs?
++ Żeby rozdzielić ruch grup na osobne domeny rozgłoszeniowe ¦ To separate the traffic of groups into their own broadcast domains § Na przykład pracownia i sekretariat na jednym przełączniku. ¦ For example, the computer lab and the office on one switch.
+- Żeby podwoić prędkość portów ¦ To double the speed of the ports § VLAN nie zmienia prędkości łącza. ¦ A VLAN does not change the link speed.
+- Żeby zastąpić okablowanie ¦ To replace the cabling § Kable nadal są potrzebne. ¦ Cables are still needed.
+- Żeby przydzielać adresy IP ¦ To assign IP addresses § To zadanie DHCP. ¦ That is the job of DHCP.
+? [3] Jak nazywa się port przełącznika, który przenosi ramki **wielu** VLAN-ów do drugiego przełącznika? ¦ What is a switch port that carries frames of **many** VLANs to another switch called?
++ Port trunk ¦ A trunk port § Ramki mają znaczniki 802.1Q z numerem VLAN-u. ¦ The frames have 802.1Q tags with the VLAN number.
+- Port dostępowy ¦ An access port § Należy do jednego VLAN-u i trafia do komputera. ¦ It belongs to one VLAN and goes to a computer.
+- Port konsolowy ¦ A console port § Służy do konfiguracji urządzenia. ¦ It is used to configure the device.
+- Port lustrzany ¦ A mirror port § Kopiuje ruch do analizy. ¦ It copies traffic for analysis.
+? [3] Dwa przełączniki połączono dwoma kablami i sieć stanęła od nadmiaru rozgłoszeń. Który protokół temu zapobiega? ¦ Two switches were joined with two cables and the network stopped because of too many broadcasts. Which protocol prevents this?
++ STP § Wykrywa pętlę i blokuje nadmiarowe łącze do czasu awarii. ¦ It detects the loop and blocks the redundant link until a failure occurs.
+- OSPF § To protokół routingu. ¦ This is a routing protocol.
+- SNMP § Służy do monitorowania urządzeń. ¦ It is used to monitor devices.
+- NTP § Synchronizuje czas. ¦ It synchronises time.
+? [3] W tablicy routera są trasy do `10.1.0.0/16` i `10.1.5.0/24`. Którą wybierze pakiet do `10.1.5.77`? ¦ A router’s table has routes to `10.1.0.0/16` and `10.1.5.0/24`. Which one will a packet to `10.1.5.77` take?
++ `10.1.5.0/24` § Wygrywa najdłuższe dopasowanie, czyli najbardziej szczegółowa trasa. ¦ The longest match wins, that is the most specific route.
+- `10.1.0.0/16` § Też pasuje, ale jest mniej szczegółowa. ¦ It also matches but is less specific.
+- Obie po kolei ¦ Both in turn § Router wybiera jedną najlepszą trasę. ¦ A router picks one best route.
+- Trasę domyślną ¦ The default route § Używa się jej dopiero, gdy nic innego nie pasuje. ¦ It is only used when nothing else matches.
+? [2] Jaka jest największa długość segmentu skrętki dla Ethernetu 1000BASE-T? ¦ What is the maximum length of a twisted-pair segment for 1000BASE-T Ethernet?
++ 100 m § Razem z kablami krosowymi po obu stronach. ¦ Including the patch cables on both sides.
+- 50 m § To za mało, norma pozwala na więcej. ¦ Too short, the standard allows more.
+- 185 m § To limit cienkiego kabla koncentrycznego 10BASE2. ¦ This is the limit of thin 10BASE2 coaxial cable.
+- 500 m § To limit grubego koncentryka 10BASE5. ¦ This is the limit of thick 10BASE5 coaxial cable.
+? [2] Która kategoria skrętki obsłuży 10 Gb/s na pełnych 100 m? ¦ Which twisted-pair category supports 10 Gb/s over a full 100 m?
++ 6A § Ma pasmo 500 MHz i utrzymuje 10 Gb/s na całym dystansie. ¦ It has a 500 MHz bandwidth and keeps 10 Gb/s over the whole distance.
+- 5e § Przewidziana dla 1 Gb/s. ¦ Designed for 1 Gb/s.
+- 5 § Przewidziana dla 100 Mb/s i starszych sieci. ¦ Designed for 100 Mb/s and older networks.
+- 3 § To kabel do telefonu i Ethernetu 10 Mb/s. ¦ This is a cable for telephones and 10 Mb/s Ethernet.
+? [2] Co oznacza symbol **U/FTP** na skrętce? ¦ What does the symbol **U/FTP** on a twisted-pair cable mean?
++ Każda para ma własny ekran z folii, a całość nie ma ekranu ¦ Each pair has its own foil shield and there is no overall shield § Litera przed ukośnikiem opisuje ekran całego kabla. ¦ The letter before the slash describes the shield of the whole cable.
+- Cały kabel ma ekran z siatki ¦ The whole cable has a braided shield § Wtedy na początku stałoby S. ¦ Then it would start with S.
+- Kabel nie ma żadnego ekranu ¦ The cable has no shield at all § To U/UTP. ¦ That is U/UTP.
+- Kabel jest światłowodem ¦ The cable is optical fibre § Światłowody opisuje się inaczej, na przykład OM4 lub OS2. ¦ Fibre is labelled differently, for example OM4 or OS2.
+? [1] Jaki wtyk zaciska się na skrętce komputerowej? ¦ Which plug is crimped onto a computer network cable?
++ 8P8C (RJ-45) § Ma osiem styków i plastikowy zatrzask. ¦ It has eight contacts and a plastic latch.
+- RJ-11 § Jest węższy, używany w telefonach. ¦ It is narrower and used in telephones.
+- BNC § Złącze kabla koncentrycznego. ¦ A coaxial cable connector.
+- LC § Złącze światłowodowe. ¦ A fibre connector.
+? [2] Wtyk na rysunku widzisz od strony styków: zatrzask jest z tyłu, a kabel wychodzi w dół. Według jakiej sekwencji ułożono żyły? ¦ You see the plug in the drawing from the contact side: the latch is at the back and the cable leaves downwards. Which sequence were the wires arranged in?
 ^ i2-t568b
-+ T568B § Zaczyna się od pary pomarańczowej, a zielona zajmuje styki 3 i 6.
-- T568A § Zaczyna się od pary zielonej.
-- Kabel konsolowy § Tam kolejność żył po drugiej stronie jest odwrócona.
-- USOC § To układ telefoniczny z parami zagnieżdżonymi.
-? [2] Jednomodowy światłowód ma od wielomodowego:
-+ Cieńszy rdzeń i większy zasięg § Rdzeń ma około 9 µm, więc światło biegnie jednym modem na kilometry.
-- Grubszy rdzeń i mniejszy zasięg § To opis światłowodu wielomodowego.
-- Rdzeń z miedzi § Rdzeń jest ze szkła.
-- Zawsze niebieską diodę zamiast lasera § W jednomodowych stosuje się lasery.
-? [2] Jakie urządzenie znajdzie **miejsce** przerwania światłowodu na kilkukilometrowym odcinku?
-+ Reflektometr optyczny (OTDR) § Wysyła impuls i mierzy, po jakim czasie wraca odbicie.
-- Multimetr § Mierzy wielkości elektryczne.
-- Prosty tester skrętki § Sprawdza ciągłość żył miedzianych.
-- Analizator widma Wi-Fi § Pokazuje zajętość kanałów radiowych.
-? [1] Do czego służy narzędzie uderzeniowe (KRONE)?
-+ Do wciskania żył w złącza gniazd i paneli § Jednym ruchem wciska żyłę i ucina nadmiar.
-- Do zaciskania wtyków 8P8C § Do tego jest zaciskarka.
-- Do spawania światłowodu § Do tego służy spawarka.
-- Do mierzenia napięcia § To zadanie multimetru.
-? [2] Które kanały Wi-Fi 2,4 GHz o szerokości 20 MHz w Europie **nie nachodzą** na siebie?
-+ 1, 6, 11 § Dzieli je po pięć numerów, czyli 25 MHz.
-- 1, 2, 3 § Sąsiednie kanały mocno się pokrywają.
-- 3, 5, 7 § Dzielą je tylko dwa numery.
-- 6, 8, 10 § Też leżą zbyt blisko siebie.
-? [1] Które zabezpieczenie Wi-Fi wybrać z listy w nowym punkcie dostępowym?
-+ WPA3 § Najnowsze. Gdy starsze urządzenia go nie znają, wybierz WPA2 z AES.
-- WEP § Da się go złamać w kilka minut.
-- WPA z TKIP § Jest przestarzałe.
-- Sieć otwarta § Nie szyfruje ruchu hasłem.
-? [2] Jak nazywa się norma Wi-Fi 6?
-+ IEEE 802.11ax § Działa w pasmach 2,4 i 5 GHz, a odmiana 6E także w 6 GHz.
-- IEEE 802.11ac § To Wi-Fi 5.
-- IEEE 802.11n § To Wi-Fi 4.
-- IEEE 802.3ab § To Ethernet 1000BASE-T.
-? [1] Co rozsyła punkt dostępowy, żeby telefon pokazał nazwę sieci na liście?
-+ SSID § To nazwa sieci bezprzewodowej.
-- Klucz WPA § Klucza nigdy się nie rozgłasza.
-- Adres bramy § Telefon poznaje go dopiero po połączeniu.
-- Tablicę routingu § Punkt dostępowy jej nie rozsyła.
-?P [1] Adres MAC ma 48 bitów i zapisuje się go szesnastkowo.
-> To sześć bajtów, na przykład 02:4B:41:50:49:01.
-?F [1] Dwa komputery w tej samej sieci lokalnej mogą bez problemu używać tego samego adresu IP.
-> Powstaje konflikt adresów i oba tracą łączność lub działają z przerwami.
-?F [2] Przełącznik warstwy 2 zatrzymuje rozgłoszenia między swoimi portami.
-> Wysyła je na wszystkie porty tego samego VLAN-u. Rozgłoszenia zatrzymuje router.
-?P [2] Światłowód jest odporny na zakłócenia elektromagnetyczne.
-> Sygnałem jest światło, więc silnik czy świetlówka obok kabla mu nie przeszkadza.
-?F [1] Protokół Telnet szyfruje hasło podczas logowania.
-> Wszystko idzie jawnym tekstem. Bezpiecznym następcą jest SSH.
-?P [2] W pracy w pełnym dupleksie urządzenie może w tej samej chwili nadawać i odbierać.
-> Dlatego na łączu przełącznik–komputer kolizje już nie występują.
-?F [2] Ukrycie nazwy sieci (SSID) wystarcza jako zabezpieczenie Wi-Fi.
-> Nazwę da się odczytać z ruchu innych urządzeń. Chroni dopiero szyfrowanie i silne hasło.
-?P [2] Pasmo 5 GHz ma zwykle mniejszy zasięg za ścianami niż 2,4 GHz.
-> Fale o wyższej częstotliwości są mocniej tłumione przez przeszkody.
-?P [3] Dwie sieci IP na jednym przełączniku bez VLAN-ów nadal należą do jednej domeny rozgłoszeniowej.
-> Podział adresów nie dzieli domeny rozgłoszeniowej. Robi to router albo VLAN.
-?F [2] Adres `192.168.10.255/24` można nadać komputerowi.
-> To adres rozgłoszeniowy tej podsieci.
-?P [3] Adres `192.168.10.255/23` można nadać komputerowi.
-> Przy /23 podsieć obejmuje 192.168.10.0–192.168.11.255, więc ten adres leży w środku.
-?P [1] Serwer DNS zamienia nazwę strony na adres IP.
-> Bez niego trzeba by wpisywać adresy liczbowe.
-? [2] Co zapewnia protokół TCP, a czego **nie** zapewnia UDP? (kilka)
-+ Potwierdzanie odbioru § Odbiorca potwierdza dane numerami.
-+ Ponowne wysyłanie zgubionych segmentów § TCP wykrywa braki i wysyła je jeszcze raz.
-+ Nawiązanie połączenia przed wysłaniem danych § Służy do tego uzgadnianie w trzech krokach.
-- Numery portów § Mają je oba protokoły.
-- Szyfrowanie treści § Żaden z nich nie szyfruje.
-? [2] Które protokoły służą do **odbierania** poczty przez program pocztowy? (kilka)
-+ IMAP § Poczta zostaje na serwerze i jest widoczna na wielu urządzeniach.
-+ POP3 § Zwykle pobiera wiadomości na komputer.
-- SMTP § Służy do wysyłania.
-- SNMP § Monitoruje urządzenia sieciowe.
-? [2] Które polecenia pomagają znaleźć miejsce problemu z łącznością? (kilka)
-+ `ping` § Sprawdza, czy host odpowiada i z jakim opóźnieniem.
-+ `tracert` § Pokazuje kolejne routery na trasie.
-+ `nslookup` § Sprawdza, czy działa zamiana nazw na adresy.
-- `chkdsk` § Sprawdza dysk.
-- `gpupdate` § Odświeża zasady grupy.
-? [2] Które protokoły routingu są **dynamiczne**, czyli same wymieniają trasy? (kilka)
-+ OSPF § Protokół stanu łącza, używany wewnątrz jednej organizacji.
-+ RIP § Prosty, liczy tylko liczbę przeskoków.
-+ BGP § Łączy sieci operatorów w internecie.
-- DHCP § Przydziela adresy.
-- ARP § Zamienia IP na MAC.
-? [3] Które cechy ma światłowód w porównaniu ze skrętką? (kilka)
-+ Większy zasięg bez wzmacniania § Tłumienie światła w szkle jest niewielkie.
-+ Odporność na zakłócenia § Światło nie reaguje na pole elektromagnetyczne.
-- Możliwość zasilania urządzeń przez PoE § PoE wymaga żył miedzianych.
-- Dowolnie ciasne zginanie § Zbyt mały promień gięcia gubi światło lub łamie włókno.
-?L [1] Usługa SSH domyślnie nasłuchuje na porcie ___.
++ T568B § Zaczyna się od pary pomarańczowej, a zielona zajmuje styki 3 i 6. ¦ It starts with the orange pair, and the green one takes pins 3 and 6.
+- T568A § Zaczyna się od pary zielonej. ¦ It starts with the green pair.
+- Kabel konsolowy ¦ Console cable § Tam kolejność żył po drugiej stronie jest odwrócona. ¦ There, the order of the wires is reversed at the other end.
+- USOC § To układ telefoniczny z parami zagnieżdżonymi. ¦ This is a telephone layout with nested pairs.
+? [2] Jednomodowy światłowód ma od wielomodowego: ¦ Compared with multi-mode fibre, single-mode fibre has:
++ Cieńszy rdzeń i większy zasięg ¦ A thinner core and a longer range § Rdzeń ma około 9 µm, więc światło biegnie jednym modem na kilometry. ¦ The core is about 9 µm, so light travels in one mode for kilometres.
+- Grubszy rdzeń i mniejszy zasięg ¦ A thicker core and a shorter range § To opis światłowodu wielomodowego. ¦ This describes multi-mode fibre.
+- Rdzeń z miedzi ¦ A copper core § Rdzeń jest ze szkła. ¦ The core is made of glass.
+- Zawsze niebieską diodę zamiast lasera ¦ Always a blue LED instead of a laser § W jednomodowych stosuje się lasery. ¦ Lasers are used with single-mode fibre.
+? [2] Jakie urządzenie znajdzie **miejsce** przerwania światłowodu na kilkukilometrowym odcinku? ¦ Which device will find the **location** of a break in a fibre several kilometres long?
++ Reflektometr optyczny (OTDR) ¦ An optical time-domain reflectometer (OTDR) § Wysyła impuls i mierzy, po jakim czasie wraca odbicie. ¦ It sends a pulse and measures how long the reflection takes to return.
+- Multimetr ¦ A multimeter § Mierzy wielkości elektryczne. ¦ It measures electrical quantities.
+- Prosty tester skrętki ¦ A simple cable tester § Sprawdza ciągłość żył miedzianych. ¦ It checks the continuity of copper wires.
+- Analizator widma Wi-Fi ¦ A Wi-Fi spectrum analyser § Pokazuje zajętość kanałów radiowych. ¦ It shows how busy the radio channels are.
+? [1] Do czego służy narzędzie uderzeniowe (KRONE)? ¦ What is a punch-down tool (KRONE) for?
++ Do wciskania żył w złącza gniazd i paneli ¦ Pushing wires into the contacts of sockets and panels § Jednym ruchem wciska żyłę i ucina nadmiar. ¦ In one move it pushes the wire in and cuts off the excess.
+- Do zaciskania wtyków 8P8C ¦ Crimping 8P8C plugs § Do tego jest zaciskarka. ¦ A crimping tool does that.
+- Do spawania światłowodu ¦ Splicing optical fibre § Do tego służy spawarka. ¦ A fusion splicer does that.
+- Do mierzenia napięcia ¦ Measuring voltage § To zadanie multimetru. ¦ That is a job for a multimeter.
+? [2] Które kanały Wi-Fi 2,4 GHz o szerokości 20 MHz w Europie **nie nachodzą** na siebie? ¦ Which 20 MHz-wide 2.4 GHz Wi-Fi channels in Europe **do not overlap**?
++ 1, 6, 11 § Dzieli je po pięć numerów, czyli 25 MHz. ¦ They are five numbers apart, that is 25 MHz.
+- 1, 2, 3 § Sąsiednie kanały mocno się pokrywają. ¦ Adjacent channels overlap heavily.
+- 3, 5, 7 § Dzielą je tylko dwa numery. ¦ They are only two numbers apart.
+- 6, 8, 10 § Też leżą zbyt blisko siebie. ¦ They are also too close together.
+? [1] Które zabezpieczenie Wi-Fi wybrać z listy w nowym punkcie dostępowym? ¦ Which Wi-Fi security should you choose from the list on a new access point?
++ WPA3 § Najnowsze. Gdy starsze urządzenia go nie znają, wybierz WPA2 z AES. ¦ The newest. If older devices do not support it, choose WPA2 with AES.
+- WEP § Da się go złamać w kilka minut. ¦ It can be broken in a few minutes.
+- WPA z TKIP ¦ WPA with TKIP § Jest przestarzałe. ¦ It is outdated.
+- Sieć otwarta ¦ An open network § Nie szyfruje ruchu hasłem. ¦ It does not encrypt traffic with a password.
+? [2] Jak nazywa się norma Wi-Fi 6? ¦ What is the Wi-Fi 6 standard called?
++ IEEE 802.11ax § Działa w pasmach 2,4 i 5 GHz, a odmiana 6E także w 6 GHz. ¦ It works in the 2.4 and 5 GHz bands, and the 6E variant also in 6 GHz.
+- IEEE 802.11ac § To Wi-Fi 5. ¦ This is Wi-Fi 5.
+- IEEE 802.11n § To Wi-Fi 4. ¦ This is Wi-Fi 4.
+- IEEE 802.3ab § To Ethernet 1000BASE-T. ¦ This is 1000BASE-T Ethernet.
+? [1] Co rozsyła punkt dostępowy, żeby telefon pokazał nazwę sieci na liście? ¦ What does an access point broadcast so that a phone shows the network name in the list?
++ SSID § To nazwa sieci bezprzewodowej. ¦ This is the name of the wireless network.
+- Klucz WPA ¦ The WPA key § Klucza nigdy się nie rozgłasza. ¦ The key is never broadcast.
+- Adres bramy ¦ The gateway address § Telefon poznaje go dopiero po połączeniu. ¦ The phone only learns it after connecting.
+- Tablicę routingu ¦ The routing table § Punkt dostępowy jej nie rozsyła. ¦ An access point does not broadcast it.
+?P [1] Adres MAC ma 48 bitów i zapisuje się go szesnastkowo. ¦ A MAC address has 48 bits and is written in hexadecimal.
+> To sześć bajtów, na przykład 02:4B:41:50:49:01. ¦ That is six bytes, for example 02:4B:41:50:49:01.
+?F [1] Dwa komputery w tej samej sieci lokalnej mogą bez problemu używać tego samego adresu IP. ¦ Two computers on the same local network can use the same IP address without any problem.
+> Powstaje konflikt adresów i oba tracą łączność lub działają z przerwami. ¦ An address conflict occurs and both lose their connection or work with interruptions.
+?F [2] Przełącznik warstwy 2 zatrzymuje rozgłoszenia między swoimi portami. ¦ A layer 2 switch stops broadcasts between its ports.
+> Wysyła je na wszystkie porty tego samego VLAN-u. Rozgłoszenia zatrzymuje router. ¦ It sends them to all ports of the same VLAN. A router stops broadcasts.
+?P [2] Światłowód jest odporny na zakłócenia elektromagnetyczne. ¦ Optical fibre is immune to electromagnetic interference.
+> Sygnałem jest światło, więc silnik czy świetlówka obok kabla mu nie przeszkadza. ¦ The signal is light, so a motor or a fluorescent lamp near the cable does not disturb it.
+?F [1] Protokół Telnet szyfruje hasło podczas logowania. ¦ The Telnet protocol encrypts the password during login.
+> Wszystko idzie jawnym tekstem. Bezpiecznym następcą jest SSH. ¦ Everything is sent in plain text. SSH is its secure successor.
+?P [2] W pracy w pełnym dupleksie urządzenie może w tej samej chwili nadawać i odbierać. ¦ In full duplex, a device can send and receive at the same moment.
+> Dlatego na łączu przełącznik–komputer kolizje już nie występują. ¦ That is why collisions no longer occur on a switch-to-computer link.
+?F [2] Ukrycie nazwy sieci (SSID) wystarcza jako zabezpieczenie Wi-Fi. ¦ Hiding the network name (SSID) is enough to secure Wi-Fi.
+> Nazwę da się odczytać z ruchu innych urządzeń. Chroni dopiero szyfrowanie i silne hasło. ¦ The name can be read from other devices’ traffic. Only encryption and a strong password protect the network.
+?P [2] Pasmo 5 GHz ma zwykle mniejszy zasięg za ścianami niż 2,4 GHz. ¦ The 5 GHz band usually has a shorter range through walls than 2.4 GHz.
+> Fale o wyższej częstotliwości są mocniej tłumione przez przeszkody. ¦ Higher-frequency waves are weakened more by obstacles.
+?P [3] Dwie sieci IP na jednym przełączniku bez VLAN-ów nadal należą do jednej domeny rozgłoszeniowej. ¦ Two IP networks on one switch without VLANs still belong to one broadcast domain.
+> Podział adresów nie dzieli domeny rozgłoszeniowej. Robi to router albo VLAN. ¦ Dividing addresses does not divide the broadcast domain. A router or a VLAN does.
+?F [2] Adres `192.168.10.255/24` można nadać komputerowi. ¦ The address `192.168.10.255/24` can be assigned to a computer.
+> To adres rozgłoszeniowy tej podsieci. ¦ This is the broadcast address of that subnet.
+?P [3] Adres `192.168.10.255/23` można nadać komputerowi. ¦ The address `192.168.10.255/23` can be assigned to a computer.
+> Przy /23 podsieć obejmuje 192.168.10.0–192.168.11.255, więc ten adres leży w środku. ¦ With /23 the subnet covers 192.168.10.0–192.168.11.255, so this address lies in the middle.
+?P [1] Serwer DNS zamienia nazwę strony na adres IP. ¦ A DNS server turns a website name into an IP address.
+> Bez niego trzeba by wpisywać adresy liczbowe. ¦ Without it you would have to type numeric addresses.
+? [2] Co zapewnia protokół TCP, a czego **nie** zapewnia UDP? (kilka) ¦ What does the TCP protocol provide that UDP **does not**? (several)
++ Potwierdzanie odbioru ¦ Acknowledging received data § Odbiorca potwierdza dane numerami. ¦ The recipient confirms data using numbers.
++ Ponowne wysyłanie zgubionych segmentów ¦ Resending lost segments § TCP wykrywa braki i wysyła je jeszcze raz. ¦ TCP detects gaps and sends them again.
++ Nawiązanie połączenia przed wysłaniem danych ¦ Setting up a connection before sending data § Służy do tego uzgadnianie w trzech krokach. ¦ The three-way handshake does this.
+- Numery portów ¦ Port numbers § Mają je oba protokoły. ¦ Both protocols have them.
+- Szyfrowanie treści ¦ Encrypting the content § Żaden z nich nie szyfruje. ¦ Neither of them encrypts.
+? [2] Które protokoły służą do **odbierania** poczty przez program pocztowy? (kilka) ¦ Which protocols are used by a mail program to **receive** mail? (several)
++ IMAP § Poczta zostaje na serwerze i jest widoczna na wielu urządzeniach. ¦ Mail stays on the server and is visible on many devices.
++ POP3 § Zwykle pobiera wiadomości na komputer. ¦ It usually downloads messages to the computer.
+- SMTP § Służy do wysyłania. ¦ It is used for sending.
+- SNMP § Monitoruje urządzenia sieciowe. ¦ It monitors network devices.
+? [2] Które polecenia pomagają znaleźć miejsce problemu z łącznością? (kilka) ¦ Which commands help to find where a connection problem is? (several)
++ `ping` § Sprawdza, czy host odpowiada i z jakim opóźnieniem. ¦ It checks whether a host responds and with what delay.
++ `tracert` § Pokazuje kolejne routery na trasie. ¦ It shows the routers along the route.
++ `nslookup` § Sprawdza, czy działa zamiana nazw na adresy. ¦ It checks whether names are being turned into addresses.
+- `chkdsk` § Sprawdza dysk. ¦ It checks a disk.
+- `gpupdate` § Odświeża zasady grupy. ¦ It refreshes group policies.
+? [2] Które protokoły routingu są **dynamiczne**, czyli same wymieniają trasy? (kilka) ¦ Which routing protocols are **dynamic**, meaning that they exchange routes by themselves? (several)
++ OSPF § Protokół stanu łącza, używany wewnątrz jednej organizacji. ¦ A link-state protocol used within one organisation.
++ RIP § Prosty, liczy tylko liczbę przeskoków. ¦ A simple one, it only counts hops.
++ BGP § Łączy sieci operatorów w internecie. ¦ It connects the networks of internet operators.
+- DHCP § Przydziela adresy. ¦ It assigns addresses.
+- ARP § Zamienia IP na MAC. ¦ It turns an IP into a MAC.
+? [3] Które cechy ma światłowód w porównaniu ze skrętką? (kilka) ¦ Which features does optical fibre have compared with twisted pair? (several)
++ Większy zasięg bez wzmacniania ¦ A longer range without amplification § Tłumienie światła w szkle jest niewielkie. ¦ Light loses little strength in glass.
++ Odporność na zakłócenia ¦ Immunity to interference § Światło nie reaguje na pole elektromagnetyczne. ¦ Light does not react to an electromagnetic field.
+- Możliwość zasilania urządzeń przez PoE ¦ The ability to power devices over PoE § PoE wymaga żył miedzianych. ¦ PoE needs copper wires.
+- Dowolnie ciasne zginanie ¦ Bending as tightly as you like § Zbyt mały promień gięcia gubi światło lub łamie włókno. ¦ Too small a bend radius loses light or breaks the fibre.
+?L [1] Usługa SSH domyślnie nasłuchuje na porcie ___. ¦ The SSH service listens on port ___ by default.
 + 22
-> Telnet używa portu 23.
-?L [1] Usługa DNS domyślnie nasłuchuje na porcie ___.
+> Telnet używa portu 23. ¦ Telnet uses port 23.
+?L [1] Usługa DNS domyślnie nasłuchuje na porcie ___. ¦ The DNS service listens on port ___ by default.
 + 53
-> Zwykłe zapytania idą przez UDP, a duże odpowiedzi przez TCP.
-?L [2] Zdalny pulpit Windows (RDP) domyślnie używa portu ___.
+> Zwykłe zapytania idą przez UDP, a duże odpowiedzi przez TCP. ¦ Ordinary queries use UDP and large responses use TCP.
+?L [2] Zdalny pulpit Windows (RDP) domyślnie używa portu ___. ¦ Windows Remote Desktop (RDP) uses port ___ by default.
 + 3389
-> Nie wystawiaj go wprost do internetu. Użyj VPN.
-?L [1] Maska `255.255.255.0` w zapisie skróconym to /___.
+> Nie wystawiaj go wprost do internetu. Użyj VPN. ¦ Do not expose it directly to the internet. Use a VPN.
+?L [1] Maska `255.255.255.0` w zapisie skróconym to /___. ¦ The mask `255.255.255.0` in short notation is /___.
 + 24
-> Trzy pełne oktety to 3 · 8 = 24 jedynki.
-?L [2] Pętlę zwrotną IPv6 zapisuje się najkrócej jako ___.
+> Trzy pełne oktety to 3 · 8 = 24 jedynki. ¦ Three full octets are 3 · 8 = 24 ones.
+?L [2] Pętlę zwrotną IPv6 zapisuje się najkrócej jako ___. ¦ The shortest way to write the IPv6 loopback is ___.
 + ::1
-> To odpowiednik adresu 127.0.0.1.
-?L [2] Adres MAC rozgłoszeniowy składa się z samych cyfr szesnastkowych ___.
+> To odpowiednik adresu 127.0.0.1. ¦ It is the counterpart of the address 127.0.0.1.
+?L [2] Adres MAC rozgłoszeniowy składa się z samych cyfr szesnastkowych ___. ¦ The broadcast MAC address consists only of the hexadecimal digit ___.
 + F
-> FF:FF:FF:FF:FF:FF odbierają wszystkie karty w sieci lokalnej.
-?L [2] W Windows pełną konfigurację kart, z adresem MAC i serwerem DHCP, pokazuje polecenie `ipconfig ___`.
+> FF:FF:FF:FF:FF:FF odbierają wszystkie karty w sieci lokalnej. ¦ FF:FF:FF:FF:FF:FF is received by all cards on the local network.
+?L [2] W Windows pełną konfigurację kart, z adresem MAC i serwerem DHCP, pokazuje polecenie `ipconfig ___`. ¦ In Windows, the full card configuration, with the MAC address and the DHCP server, is shown by the command `ipconfig ___`.
 + /all | -all
-> Bez przełącznika widać tylko adres, maskę i bramę.
-?L [2] Kapi chce wyczyścić pamięć podręczną DNS w Windows. Wpisuje `ipconfig ___`.
+> Bez przełącznika widać tylko adres, maskę i bramę. ¦ Without the switch you only see the address, mask and gateway.
+?L [2] Kapi chce wyczyścić pamięć podręczną DNS w Windows. Wpisuje `ipconfig ___`. ¦ Kapi wants to clear the DNS cache in Windows and types `ipconfig ___`.
 + /flushdns | -flushdns
-> Pomaga, gdy strona zmieniła adres, a komputer pamięta stary.
-?L [2] Tablicę zamian adresów IP na MAC w Windows pokazuje polecenie `___ -a`.
+> Pomaga, gdy strona zmieniła adres, a komputer pamięta stary. ¦ It helps when a website has changed its address and the computer remembers the old one.
+?L [2] Tablicę zamian adresów IP na MAC w Windows pokazuje polecenie `___ -a`. ¦ In Windows, the table that maps IP addresses to MAC addresses is shown by the command `___ -a`.
 + arp
-> Znajdziesz w niej urządzenia, z którymi komputer niedawno rozmawiał.
-?L [2] Standard ramek ze znacznikiem VLAN to IEEE ___.
+> Znajdziesz w niej urządzenia, z którymi komputer niedawno rozmawiał. ¦ It lists the devices your computer has talked to recently.
+?L [2] Standard ramek ze znacznikiem VLAN to IEEE ___. ¦ The standard for frames with a VLAN tag is IEEE ___.
 + 802.1Q | 802.1q
-> Znacznik ma cztery bajty i zawiera numer VLAN-u.
-?L [3] Trasa domyślna w IPv4 ma postać `0.0.0.0/___`.
+> Znacznik ma cztery bajty i zawiera numer VLAN-u. ¦ The tag has four bytes and contains the VLAN number.
+?L [3] Trasa domyślna w IPv4 ma postać `0.0.0.0/___`. ¦ The default route in IPv4 has the form `0.0.0.0/___`.
 + 0
-> Pasuje do każdego adresu, więc używa się jej na końcu.
-?L [2] Zasilanie urządzeń przez skrętkę oznacza się skrótem ___.
+> Pasuje do każdego adresu, więc używa się jej na końcu. ¦ It matches every address, so it is used last.
+?L [2] Zasilanie urządzeń przez skrętkę oznacza się skrótem ___. ¦ Powering devices over twisted pair is known by the abbreviation ___.
 + PoE | Power over Ethernet
-> Tak zasila się kamery i punkty dostępowe, bez gniazdka obok.
-?D [1] Połącz usługę z jej domyślnym portem.
+> Tak zasila się kamery i punkty dostępowe, bez gniazdka obok. ¦ This is how cameras and access points are powered without a nearby socket.
+?D [1] Połącz usługę z jej domyślnym portem. ¦ Match the service with its default port.
 : HTTP => 80
 : HTTPS => 443
 : SSH => 22
 : SMTP => 25
-> Numery portów poniżej 1024 to porty dobrze znane.
-?D [2] Połącz protokół z zadaniem.
-: DHCP => przydziela adresy
-: DNS => zamienia nazwy na adresy
-: NTP => synchronizuje zegary
-: SNMP => monitoruje urządzenia
-> Wszystkie cztery działają zwykle w tle, dlatego ich awaria bywa myląca.
-?D [2] Połącz warstwę modelu ISO/OSI z jednostką danych.
-: transportowa => segment
-: sieciowa => pakiet
-: łącza danych => ramka
-: fizyczna => bit
-> Każda warstwa pakuje dane z warstwy wyższej do własnej koperty.
-?D [2] Połącz urządzenie z warstwą modelu ISO/OSI, w której głównie pracuje.
-: koncentrator => fizyczna
-: przełącznik => łącza danych
-: router => sieciowa
-> Koncentrator zna tylko sygnał, przełącznik adresy MAC, a router adresy IP.
-?D [2] Połącz rekord DNS z jego treścią.
-: A => adres IPv4
-: AAAA => adres IPv6
-: CNAME => alias innej nazwy
-: MX => serwer poczty
-> AAAA, bo adres IPv6 jest cztery razy dłuższy od IPv4.
-?D [2] Połącz nazwę Wi-Fi z normą.
+> Numery portów poniżej 1024 to porty dobrze znane. ¦ Port numbers below 1024 are the well-known ports.
+?D [2] Połącz protokół z zadaniem. ¦ Match the protocol with its task.
+: DHCP => przydziela adresy ¦ assigns addresses
+: DNS => zamienia nazwy na adresy ¦ turns names into addresses
+: NTP => synchronizuje zegary ¦ synchronises clocks
+: SNMP => monitoruje urządzenia ¦ monitors devices
+> Wszystkie cztery działają zwykle w tle, dlatego ich awaria bywa myląca. ¦ All four usually work in the background, so their failure can be confusing.
+?D [2] Połącz warstwę modelu ISO/OSI z jednostką danych. ¦ Match the ISO/OSI layer with its data unit.
+: transportowa ¦ transport => segment
+: sieciowa ¦ network => pakiet ¦ packet
+: łącza danych ¦ data link => ramka ¦ frame
+: fizyczna ¦ physical => bit
+> Każda warstwa pakuje dane z warstwy wyższej do własnej koperty. ¦ Each layer wraps the data from the layer above in its own envelope.
+?D [2] Połącz urządzenie z warstwą modelu ISO/OSI, w której głównie pracuje. ¦ Match the device with the ISO/OSI layer it mainly works in.
+: koncentrator ¦ hub => fizyczna ¦ physical
+: przełącznik ¦ switch => łącza danych ¦ data link
+: router => sieciowa ¦ network
+> Koncentrator zna tylko sygnał, przełącznik adresy MAC, a router adresy IP. ¦ A hub only knows the signal, a switch knows MAC addresses and a router knows IP addresses.
+?D [2] Połącz rekord DNS z jego treścią. ¦ Match the DNS record with its content.
+: A => adres IPv4 ¦ IPv4 address
+: AAAA => adres IPv6 ¦ IPv6 address
+: CNAME => alias innej nazwy ¦ alias of another name
+: MX => serwer poczty ¦ mail server
+> AAAA, bo adres IPv6 jest cztery razy dłuższy od IPv4. ¦ AAAA, because an IPv6 address is four times longer than an IPv4 one.
+?D [2] Połącz nazwę Wi-Fi z normą. ¦ Match the Wi-Fi name with the standard.
 : Wi-Fi 4 => 802.11n
 : Wi-Fi 5 => 802.11ac
 : Wi-Fi 6 => 802.11ax
-> Numery wprowadzono, żeby nie zapamiętywać liter.
-?D [1] Połącz narzędzie z zadaniem przy okablowaniu.
-: zaciskarka => zakłada wtyk 8P8C
-: narzędzie uderzeniowe => wciska żyły w panel
-: tester => sprawdza kolejność żył
-: ściągacz izolacji => zdejmuje powłokę kabla
-> Test wykonuje się po każdym zarobieniu kabla, zanim trafi do szafy.
-?D [2] Połącz maskę z liczbą adresów w podsieci.
+> Numery wprowadzono, żeby nie zapamiętywać liter. ¦ The numbers were introduced so that nobody has to remember the letters.
+?D [1] Połącz narzędzie z zadaniem przy okablowaniu. ¦ Match the tool with its cabling task.
+: zaciskarka ¦ crimping tool => zakłada wtyk 8P8C ¦ attaches an 8P8C plug
+: narzędzie uderzeniowe ¦ punch-down tool => wciska żyły w panel ¦ pushes wires into a panel
+: tester => sprawdza kolejność żył ¦ checks the order of the wires
+: ściągacz izolacji ¦ cable stripper => zdejmuje powłokę kabla ¦ removes the cable sheath
+> Test wykonuje się po każdym zarobieniu kabla, zanim trafi do szafy. ¦ Test every cable after terminating it, before it goes into the cabinet.
+?D [2] Połącz maskę z liczbą adresów w podsieci. ¦ Match the mask with the number of addresses in the subnet.
 : /24 => 256
 : /25 => 128
 : /26 => 64
 : /28 => 16
-> Każdy kolejny bit maski dzieli podsieć na pół.
-?D [3] Połącz polecenie z tym, co pokazuje.
-: `netstat` => aktywne połączenia i porty
-: `route print` => tablica routingu
-: `nslookup` => odpowiedź serwera DNS
-: `tracert` => routery po drodze
-> W Linuksie odpowiednikami są między innymi ss, ip route, dig i traceroute.
-?K [2] Ułóż wymianę komunikatów, gdy komputer po raz pierwszy prosi o adres z DHCP.
+> Każdy kolejny bit maski dzieli podsieć na pół. ¦ Each further mask bit halves the subnet.
+?D [3] Połącz polecenie z tym, co pokazuje. ¦ Match the command with what it shows.
+: `netstat` => aktywne połączenia i porty ¦ active connections and ports
+: `route print` => tablica routingu ¦ the routing table
+: `nslookup` => odpowiedź serwera DNS ¦ the DNS server’s response
+: `tracert` => routery po drodze ¦ the routers along the way
+> W Linuksie odpowiednikami są między innymi ss, ip route, dig i traceroute. ¦ The Linux counterparts include ss, ip route, dig and traceroute.
+?K [2] Ułóż wymianę komunikatów, gdy komputer po raz pierwszy prosi o adres z DHCP. ¦ Order the messages exchanged when a computer asks DHCP for an address for the first time.
 1. DISCOVER
 2. OFFER
 3. REQUEST
 4. ACK
-> Skrót DORA pomaga zapamiętać kolejność.
-?K [2] Ułóż warstwy modelu ISO/OSI od najniższej.
-1. fizyczna
-2. łącza danych
-3. sieciowa
-4. transportowa
-5. sesji
-6. prezentacji
-7. aplikacji
-> Od kabla po program.
-?K [3] Ułóż nawiązanie połączenia TCP.
-1. klient wysyła SYN
-2. serwer odpowiada SYN-ACK
-3. klient wysyła ACK
-> Po trzech krokach obie strony wiedzą, że się słyszą.
-?K [2] Ułóż zakładanie wtyku 8P8C na skrętkę.
-1. zdjęcie powłoki kabla
-2. rozplecenie i ułożenie żył w kolejności
-3. równe przycięcie żył
-4. wsunięcie żył do wtyku
-5. zaciśnięcie wtyku
-6. sprawdzenie testerem
-> Rozplataj pary jak najkrócej, najlepiej poniżej 13 mm.
-?K [3] Ułóż sekwencję T568B od styku 1 do 4.
-1. biało-pomarańczowy
-2. pomarańczowy
-3. biało-zielony
-4. niebieski
-> Para zielona jest rozdzielona: zajmuje styki 3 i 6, a między nimi leży niebieska.
-?K [2] Internet nie działa na jednym komputerze. Ułóż sprawdzanie od najbliższego do najdalszego.
-1. kabel i dioda karty sieciowej
-2. adres własnego komputera (ipconfig)
-3. ping bramy
-4. ping adresu w internecie
-5. ping nazwy strony
-> Pierwszy krok, który się nie uda, wskazuje miejsce problemu. Gdy zawodzi tylko ostatni, winny jest DNS.
-?K [2] Ułóż media od najwolniejszego do najszybszego standardu.
+> Skrót DORA pomaga zapamiętać kolejność. ¦ The abbreviation DORA helps you remember the order.
+?K [2] Ułóż warstwy modelu ISO/OSI od najniższej. ¦ Order the layers of the ISO/OSI model from the lowest.
+1. fizyczna ¦ physical
+2. łącza danych ¦ data link
+3. sieciowa ¦ network
+4. transportowa ¦ transport
+5. sesji ¦ session
+6. prezentacji ¦ presentation
+7. aplikacji ¦ application
+> Od kabla po program. ¦ From the cable to the program.
+?K [3] Ułóż nawiązanie połączenia TCP. ¦ Order the steps of setting up a TCP connection.
+1. klient wysyła SYN ¦ the client sends SYN
+2. serwer odpowiada SYN-ACK ¦ the server responds with SYN-ACK
+3. klient wysyła ACK ¦ the client sends ACK
+> Po trzech krokach obie strony wiedzą, że się słyszą. ¦ After three steps both sides know that they can hear each other.
+?K [2] Ułóż zakładanie wtyku 8P8C na skrętkę. ¦ Order the steps of putting an 8P8C plug on a twisted-pair cable.
+1. zdjęcie powłoki kabla ¦ removing the cable sheath
+2. rozplecenie i ułożenie żył w kolejności ¦ untwisting the wires and arranging them in order
+3. równe przycięcie żył ¦ cutting the wires evenly
+4. wsunięcie żył do wtyku ¦ sliding the wires into the plug
+5. zaciśnięcie wtyku ¦ crimping the plug
+6. sprawdzenie testerem ¦ checking with a tester
+> Rozplataj pary jak najkrócej, najlepiej poniżej 13 mm. ¦ Untwist the pairs as little as possible, ideally less than 13 mm.
+?K [3] Ułóż sekwencję T568B od styku 1 do 4. ¦ Order the T568B sequence from pin 1 to 4.
+1. biało-pomarańczowy ¦ white-orange
+2. pomarańczowy ¦ orange
+3. biało-zielony ¦ white-green
+4. niebieski ¦ blue
+> Para zielona jest rozdzielona: zajmuje styki 3 i 6, a między nimi leży niebieska. ¦ The green pair is split: it takes pins 3 and 6, with the blue pair between them.
+?K [2] Internet nie działa na jednym komputerze. Ułóż sprawdzanie od najbliższego do najdalszego. ¦ The internet does not work on one computer. Order the checks from the nearest to the farthest.
+1. kabel i dioda karty sieciowej ¦ the cable and the network card light
+2. adres własnego komputera (ipconfig) ¦ the computer’s own address (ipconfig)
+3. ping bramy ¦ a ping to the gateway
+4. ping adresu w internecie ¦ a ping to an address on the internet
+5. ping nazwy strony ¦ a ping to a website name
+> Pierwszy krok, który się nie uda, wskazuje miejsce problemu. Gdy zawodzi tylko ostatni, winny jest DNS. ¦ The first step that fails shows where the problem is. If only the last one fails, DNS is to blame.
+?K [2] Ułóż media od najwolniejszego do najszybszego standardu. ¦ Order the media from the slowest standard to the fastest.
 1. 10BASE-T
 2. 100BASE-TX
 3. 1000BASE-T
 4. 10GBASE-T
-> Liczba na początku to prędkość w Mb/s, a z literą G w Gb/s.
-?W [2] W którym wierszu konfiguracji komputera jest błąd?
+> Liczba na początku to prędkość w Mb/s, a z literą G w Gb/s. ¦ The number at the start is the speed in Mb/s, or in Gb/s with the letter G.
+?W [2] W którym wierszu konfiguracji komputera jest błąd? ¦ Which line of the computer’s configuration contains an error?
 ~
 Adres IP: 192.168.4.20
 Maska: 255.255.255.0
 Brama: 192.168.5.1
 DNS: 192.168.4.1
 ~
+~en
+IP address: 192.168.4.20
+Mask: 255.255.255.0
+Gateway: 192.168.5.1
+DNS: 192.168.4.1
+~
 + 3
-> Brama musi leżeć w tej samej podsieci, czyli 192.168.4.0/24.
-?W [2] Kapi sprawdza łączność. Od którego wiersza widać, że problemem jest DNS?
+> Brama musi leżeć w tej samej podsieci, czyli 192.168.4.0/24. ¦ The gateway must be in the same subnet, that is 192.168.4.0/24.
+?W [2] Kapi sprawdza łączność. Od którego wiersza widać, że problemem jest DNS? ¦ Kapi is checking the connection. Which line shows that the problem is DNS?
 ~
 ping 127.0.0.1         odpowiedź
 ping 192.168.1.1       odpowiedź
 ping 9.9.9.9           odpowiedź
 ping www.example.com   nie można znaleźć hosta
 ~
+~en
+ping 127.0.0.1         reply
+ping 192.168.1.1       reply
+ping 9.9.9.9           reply
+ping www.example.com   could not find host
+~
 + 4
-> Adres liczbowy odpowiada, a nazwy nie da się zamienić na adres.
-?W [3] Na liście ustawień interfejsów routera jeden wpis koliduje z innym. Który wiersz trzeba zmienić, jeśli pierwszy zostaje?
+> Adres liczbowy odpowiada, a nazwy nie da się zamienić na adres. ¦ The numeric address responds, but the name cannot be turned into an address.
+?W [3] Na liście ustawień interfejsów routera jeden wpis koliduje z innym. Który wiersz trzeba zmienić, jeśli pierwszy zostaje? ¦ In a list of router interface settings, one entry conflicts with another. Which line has to change if the first one stays?
 ~
 g0/0  10.0.0.1/24
 g0/1  10.0.1.1/24
@@ -429,13 +441,19 @@ g0/2  10.0.0.129/25
 g0/3  10.0.2.1/24
 ~
 + 3
-> Sieć 10.0.0.128/25 mieści się w 10.0.0.0/24 z pierwszego wiersza, a interfejsy routera muszą mieć rozłączne sieci.
-?W [2] Który wiersz tabeli żył kabla prostego T568B jest błędny?
+> Sieć 10.0.0.128/25 mieści się w 10.0.0.0/24 z pierwszego wiersza, a interfejsy routera muszą mieć rozłączne sieci. ¦ The network 10.0.0.128/25 is inside 10.0.0.0/24 from the first line, and router interfaces must have separate networks.
+?W [2] Który wiersz tabeli żył kabla prostego T568B jest błędny? ¦ Which line of the wire table for a straight-through T568B cable is wrong?
 ~
 styk 1: biało-pomarańczowy
 styk 2: pomarańczowy
 styk 3: zielony
 styk 4: niebieski
 ~
+~en
+pin 1: white-orange
+pin 2: orange
+pin 3: green
+pin 4: blue
+~
 + 3
-> Na styku 3 jest żyła biało-zielona, a zielona dopiero na styku 6.
+> Na styku 3 jest żyła biało-zielona, a zielona dopiero na styku 6. ¦ Pin 3 is the white-green wire, and the green one only comes at pin 6.

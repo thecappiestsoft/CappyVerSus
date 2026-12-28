@@ -59,7 +59,7 @@
     let r = e.raw; const o = { id: e.id, base: e.base, pk: e.pk, src: e.src, t: e.t, s: e.s, d: e.d, est: e.est, l: Q.link(e) };
     /* liczby w pytaniu z generatora zależą tylko od ziarna gs, więc przy powtórce błędów wracają te same */
     if (e.src === 'gen') { const old = M.cfg && M.cfg.gs && M.cfg.gs[e.base], X = { seed: old || Q.int(M, 1, 2147483646) }; o.gs = X.seed; for (let k = 0; k < 300; k++) { const g = e.raw.f((a, b) => Q.int(X, a, b)), a = g.a.map(x => typeof x === 'number' ? String(x) : x); if (new Set(a.map(t0)).size === a.length) { r = { q: g.q, a, w: g.w, c: g.c, g: g.g }; if (g.f) o.f = g.f; break; } } o.est = Q.est('single', e.d, t0(r.q).length, (r.c || '').length, len(r.a)); }
-    Object.assign(o, { q: r.q }); if (e.pk === 'own' && Q.names && Q.names[e.s]) o.sn = Q.names[e.s]; if (r.c) o.c = r.c; if (r.g) o.g = r.g; if (r.f && e.src !== 'gen') o.f = r.f;
+    Object.assign(o, { q: r.q }); if (e.pk === 'own' && Q.names && Q.names[e.s]) o.sn = Q.names[e.s]; if (r.c) o.c = r.c; if (r.ce) o.ce = r.ce; if (r.g) o.g = r.g; if (r.f && e.src !== 'gen') o.f = r.f;
     if (e.t === 'tf' && r.a) { const k = Q.rnd(M) < .5 ? 0 : Q.int(M, 1, r.a.length - 1); o.claim = r.a[k]; o.opts = LAB; o.key = k ? 1 : 0; o.why = r.w[k]; if (k) { o.right = r.a[0]; o.why2 = r.w[0]; } }
     else if (e.t === 'tf') { o.opts = LAB; o.key = r.k ? 0 : 1; o.why = r.why; }
     else if (e.t === 'single' || e.t === 'multi') { const n = r.ok || 1, p = Q.shuffle(M, r.a.map((_, i) => i)); o.opts = p.map(i => r.a[i]); o.w = p.map(i => (r.w || [])[i] || ''); o.key = e.t === 'single' ? p.indexOf(0) : p.map((x, i) => x < n ? i : -1).filter(i => i >= 0); if (r.why) o.why = r.why; }
@@ -69,7 +69,7 @@
     else if (e.t === 'line') { o.key = r.k - 1; o.why = r.why; }
     return o;
   };
-  const PUB = ['t', 's', 'sn', 'd', 'q', 'c', 'g', 'f', 'opts', 'left', 'claim', 'num'], REV = ['key', 'w', 'why', 'right', 'why2', 'l', 'pk', 'gs'];
+  const PUB = ['t', 's', 'sn', 'd', 'q', 'c', 'ce', 'g', 'f', 'opts', 'left', 'claim', 'num'], REV = ['key', 'w', 'why', 'right', 'why2', 'l', 'pk', 'gs'];
   const take = (q, k) => { const o = {}; for (const x of k) if (q[x] !== undefined && q[x] !== null) o[x] = q[x]; return o; };
   Q.pub = q => take(q, PUB); Q.rev = q => ({ ...take(q, REV), id: q.base });
 

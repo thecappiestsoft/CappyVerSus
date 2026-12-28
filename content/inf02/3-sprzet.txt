@@ -1,155 +1,161 @@
 # INF.02: podzespoły komputera (treść własna CappySoft)
 = sprzet
-? [1] Element oznaczony literą **A** to:
+? [1] Element oznaczony literą **A** to: ¦ The element marked with the letter **A** is:
 ^ i2-plyta
-+ Gniazdo procesora § Rozpoznasz je po kwadratowej ramce z dźwignią, zwykle blisko gniazd pamięci.
-- Gniazdo pamięci RAM § Gniazda pamięci są długie i wąskie, z zatrzaskami.
-- Złącze PCI Express x16 § To długie złącze w dolnej części płyty.
-- Bateria CMOS § To srebrna moneta.
-? [1] Do czego służy złącze oznaczone literą **B**?
++ Gniazdo procesora ¦ The processor socket § Rozpoznasz je po kwadratowej ramce z dźwignią, zwykle blisko gniazd pamięci. ¦ You can recognise it by the square frame with a lever, usually near the memory slots.
+- Gniazdo pamięci RAM ¦ A RAM slot § Gniazda pamięci są długie i wąskie, z zatrzaskami. ¦ Memory slots are long and narrow, with latches.
+- Złącze PCI Express x16 ¦ A PCI Express x16 slot § To długie złącze w dolnej części płyty. ¦ This is the long slot in the lower part of the board.
+- Bateria CMOS ¦ The CMOS battery § To srebrna moneta. ¦ This is a silver coin.
+? [1] Do czego służy złącze oznaczone literą **B**? ¦ What is the slot marked with the letter **B** for?
 ^ i2-plyta
-+ Do montażu karty graficznej § To długie złącze PCI Express x16 z zatrzaskiem na końcu.
-- Do pamięci RAM § Gniazda RAM są obok procesora i mają zatrzaski po bokach.
-- Do zasilania płyty § Zasilanie ma 24-stykową wtyczkę przy krawędzi.
-- Do dysku SATA § Złącze SATA jest małe, w kształcie litery L.
-? [2] Procesor bez nóżek, z płaskimi polami stykowymi, a nóżki są w gnieździe. Jaki to typ?
-+ LGA § Uważaj na sprężynki w gnieździe: łatwo je zgiąć przy montażu.
-- PGA § Tam nóżki są na procesorze.
-- BGA § Tam układ jest przylutowany do płyty kulkami cyny.
-- DIP § To podłużny układ z nóżkami po dwóch stronach.
-? [2] Rysunek pokazuje spód procesora. Jaka to obudowa?
++ Do montażu karty graficznej ¦ Installing a graphics card § To długie złącze PCI Express x16 z zatrzaskiem na końcu. ¦ This is a long PCI Express x16 slot with a latch at the end.
+- Do pamięci RAM ¦ RAM § Gniazda RAM są obok procesora i mają zatrzaski po bokach. ¦ RAM slots are next to the processor and have latches at the sides.
+- Do zasilania płyty ¦ Powering the board § Zasilanie ma 24-stykową wtyczkę przy krawędzi. ¦ Power uses a 24-pin plug near the edge.
+- Do dysku SATA ¦ A SATA disk § Złącze SATA jest małe, w kształcie litery L. ¦ The SATA connector is small and L-shaped.
+? [2] Procesor bez nóżek, z płaskimi polami stykowymi, a nóżki są w gnieździe. Jaki to typ? ¦ A processor has no pins, only flat contact pads, and the pins are in the socket. What type is it?
++ LGA § Uważaj na sprężynki w gnieździe: łatwo je zgiąć przy montażu. ¦ Watch the springs in the socket: they bend easily during installation.
+- PGA § Tam nóżki są na procesorze. ¦ There, the pins are on the processor.
+- BGA § Tam układ jest przylutowany do płyty kulkami cyny. ¦ There, the chip is soldered to the board with solder balls.
+- DIP § To podłużny układ z nóżkami po dwóch stronach. ¦ This is an oblong chip with pins on two sides.
+? [2] Rysunek pokazuje spód procesora. Jaka to obudowa? ¦ The drawing shows the underside of a processor. Which package is it?
 ^ i2-pga
-+ PGA § Nóżki są na procesorze. Przed montażem dopasuj trójkąt w rogu do znaku na gnieździe.
-- LGA § Procesor LGA ma płaskie pola zamiast nóżek.
-- SODIMM § To format pamięci do laptopów.
-- M.2 § To format dysków i kart rozszerzeń.
-? [2] Dlaczego modułu DDR4 nie da się włożyć do gniazda DDR5?
++ PGA § Nóżki są na procesorze. Przed montażem dopasuj trójkąt w rogu do znaku na gnieździe. ¦ The pins are on the processor. Before installing it, match the triangle in the corner with the mark on the socket.
+- LGA § Procesor LGA ma płaskie pola zamiast nóżek. ¦ An LGA processor has flat pads instead of pins.
+- SODIMM § To format pamięci do laptopów. ¦ This is a memory format for laptops.
+- M.2 § To format dysków i kart rozszerzeń. ¦ This is a format for disks and expansion cards.
+? [2] Dlaczego modułu DDR4 nie da się włożyć do gniazda DDR5? ¦ Why can’t a DDR4 module be put into a DDR5 slot?
 ^ i2-dimm
-+ Wycięcie jest w innym miejscu § Oba moduły DIMM mają po 288 styków, ale różnią się też napięciem i sygnałami.
-- DDR5 ma dwa razy dłuższy moduł § Długość jest praktycznie taka sama.
-- DDR4 ma styki tylko z jednej strony § Ma je po obu stronach.
-- Gniazdo DDR5 jest okrągłe § Jest podłużne, jak wcześniejsze.
-? [2] Kapi ma płytę z czterema gniazdami RAM i dwa moduły. Po co włożyć je w gniazda wskazane w instrukcji, zwykle A2 i B2?
-+ Żeby działał tryb dwukanałowy § Każdy moduł pracuje wtedy na osobnym kanale.
-- Żeby podwoić pojemność § Pojemność to zawsze suma modułów.
-- Żeby obniżyć zużycie prądu o połowę § Nie ma takiego efektu.
-- Żeby działał procesor graficzny § Będzie działał i bez tego, tylko wolniej.
-? [2] Zestaw pobiera do 380 W. Jaki zasilacz będzie rozsądny?
-+ 550 W § Zostaje zapas na skoki poboru, a zasilacz pracuje w wydajnym zakresie.
-- 300 W § Za słaby: komputer będzie się wyłączał.
-- 380 W § Bez zapasu na chwilowe skoki.
-- 1500 W § Zadziała, ale to zbędny koszt.
-? [2] Jaką wtyczkę przedstawia rysunek?
++ Wycięcie jest w innym miejscu ¦ The notch is in a different place § Oba moduły DIMM mają po 288 styków, ale różnią się też napięciem i sygnałami. ¦ Both DIMM modules have 288 contacts, but they also differ in voltage and signals.
+- DDR5 ma dwa razy dłuższy moduł ¦ A DDR5 module is twice as long § Długość jest praktycznie taka sama. ¦ The length is practically the same.
+- DDR4 ma styki tylko z jednej strony ¦ DDR4 has contacts on one side only § Ma je po obu stronach. ¦ It has them on both sides.
+- Gniazdo DDR5 jest okrągłe ¦ The DDR5 slot is round § Jest podłużne, jak wcześniejsze. ¦ It is oblong, like the earlier ones.
+? [2] Kapi ma płytę z czterema gniazdami RAM i dwa moduły. Po co włożyć je w gniazda wskazane w instrukcji, zwykle A2 i B2? ¦ Kapi has a board with four RAM slots and two modules. Why put them in the slots given in the manual, usually A2 and B2?
++ Żeby działał tryb dwukanałowy ¦ To make dual-channel mode work § Każdy moduł pracuje wtedy na osobnym kanale. ¦ Each module then works on a separate channel.
+- Żeby podwoić pojemność ¦ To double the capacity § Pojemność to zawsze suma modułów. ¦ The capacity is always the sum of the modules.
+- Żeby obniżyć zużycie prądu o połowę ¦ To halve the power consumption § Nie ma takiego efektu. ¦ There is no such effect.
+- Żeby działał procesor graficzny ¦ To make the graphics processor work § Będzie działał i bez tego, tylko wolniej. ¦ It will work without it, only more slowly.
+? [2] Zestaw pobiera do 380 W. Jaki zasilacz będzie rozsądny? ¦ A computer draws up to 380 W. Which power supply is a sensible choice?
++ 550 W § Zostaje zapas na skoki poboru, a zasilacz pracuje w wydajnym zakresie. ¦ It leaves a margin for power spikes, and the power supply works in its efficient range.
+- 300 W § Za słaby: komputer będzie się wyłączał. ¦ Too weak: the computer will switch off.
+- 380 W § Bez zapasu na chwilowe skoki. ¦ No margin for short spikes.
+- 1500 W § Zadziała, ale to zbędny koszt. ¦ It will work, but it is a needless expense.
+? [2] Jaką wtyczkę przedstawia rysunek? ¦ Which plug does the drawing show?
 ^ i2-atx
-+ ATX 24-pin, główne zasilanie płyty § Największa wtyczka zasilacza: dwa rzędy po 12 styków i zatrzask.
-- PCIe 8-pin § Ma tylko dwa rzędy po 4 styki.
-- Molex § Ma cztery duże styki w jednym rzędzie.
-- Zasilanie SATA § Jest płaskie, z 15 stykami.
-? [2] Który dysk najszybciej wczyta system?
-+ SSD M.2 NVMe § Korzysta z linii PCI Express.
-- SSD SATA § Ogranicza go interfejs do około 550 MB/s.
-- HDD 7200 obr./min § Talerze i głowica mają długi czas dostępu.
-- Pendrive USB 2.0 § W praktyce poniżej 40 MB/s.
-? [2] Schemat pokazuje zapis bloków A i B na dwóch dyskach. Który to poziom RAID?
++ ATX 24-pin, główne zasilanie płyty ¦ ATX 24-pin, the main board power § Największa wtyczka zasilacza: dwa rzędy po 12 styków i zatrzask. ¦ The largest plug of a power supply: two rows of 12 contacts and a latch.
+- PCIe 8-pin § Ma tylko dwa rzędy po 4 styki. ¦ It has only two rows of 4 contacts.
+- Molex § Ma cztery duże styki w jednym rzędzie. ¦ It has four large contacts in one row.
+- Zasilanie SATA ¦ SATA power § Jest płaskie, z 15 stykami. ¦ It is flat, with 15 contacts.
+? [2] Który dysk najszybciej wczyta system? ¦ Which disk will load the system fastest?
++ SSD M.2 NVMe § Korzysta z linii PCI Express. ¦ It uses PCI Express lanes.
+- SSD SATA § Ogranicza go interfejs do około 550 MB/s. ¦ Its interface limits it to about 550 MB/s.
+- HDD 7200 obr./min ¦ HDD 7200 rpm § Talerze i głowica mają długi czas dostępu. ¦ The platters and the head have a long access time.
+- Pendrive USB 2.0 ¦ USB 2.0 stick § W praktyce poniżej 40 MB/s. ¦ In practice below 40 MB/s.
+? [2] Schemat pokazuje zapis bloków A i B na dwóch dyskach. Który to poziom RAID? ¦ The diagram shows how blocks A and B are written on two disks. Which RAID level is it?
 ^ i2-raid1
-+ RAID 1 § Oba dyski mają te same bloki. Awaria jednego nie kasuje danych.
-- RAID 0 § Tam bloki są rozdzielone między dyski, bez kopii.
-- RAID 5 § Wymaga co najmniej trzech dysków i parzystości.
-- JBOD § Tam dyski są tylko połączone jeden za drugim.
-? [2] Trzy dyski po 2 TB pracują w RAID 5. Ile miejsca na dane zostaje?
-+ 4 TB § Pojemność jednego dysku zajmuje parzystość.
-- 6 TB § Tyle byłoby w RAID 0.
-- 2 TB § Tyle byłoby przy trzech kopiach.
-- 3 TB § Parzystość zabiera cały jeden dysk, a nie połowę.
-?P [1] Przed włożeniem pamięci RAM trzeba odłączyć komputer od zasilania.
-> Napięcie czuwania 5 V jest na płycie nawet w wyłączonym komputerze.
-?F [1] Pasta termoprzewodząca powinna tworzyć jak najgrubszą warstwę.
-> Ma tylko wypełnić nierówności. Gruba warstwa gorzej odprowadza ciepło.
-?F [2] RAID 0 chroni dane przed awarią jednego dysku.
-> Bloki są rozdzielone między dyski, więc awaria jednego niszczy całość.
-?P [2] Opaska antystatyczna wyrównuje potencjał ciała i obudowy komputera.
-> Wyładowanie, którego nawet nie poczujesz, może uszkodzić układ.
-?F [2] 32-bitowy system bez rozszerzeń wykorzysta 16 GB pamięci RAM.
-> 32 bity adresują najwyżej 4 GiB.
-?P [2] Wyładowana bateria na płycie głównej może powodować utratę daty i ustawień UEFI.
-> To zwykle ogniwo CR2032, podobne do srebrnej monety.
-? [2] Które z tych złączy przesyłają **obraz**? (kilka)
-+ HDMI § Przesyła obraz i dźwięk.
-+ DisplayPort § Popularny w monitorach i kartach graficznych.
-+ DVI § Starsze złącze obrazu.
-- SATA § Łączy dyski.
-- RJ-45 § Łączy z siecią.
-? [2] Co sprawdzisz, zanim dobierzesz procesor do posiadanej płyty? (kilka)
-+ Typ gniazda § Procesor musi do niego pasować mechanicznie.
-+ Listę obsługiwanych modeli i wersję UEFI § Nowszy procesor bywa obsługiwany dopiero po aktualizacji.
-+ Pobór mocy procesora § Sekcja zasilania i chłodzenie muszą sobie poradzić.
-- Kolor obudowy § Nie ma wpływu na zgodność.
-? [2] Komputer po włączeniu nie wyświetla obrazu i wydaje serię dźwięków. Co może być przyczyną? (kilka)
-+ Źle włożona pamięć RAM § Najczęstszy powód, zacznij od niego.
-+ Uszkodzona lub niedociśnięta karta graficzna § POST nie znajduje urządzenia obrazu.
-- Brak dostępu do internetu § Test sprzętu odbywa się bez sieci.
-- Pełny dysk § Dźwięki pojawiają się przed odczytem systemu.
-?L [2] Moduły pamięci do laptopów mają format ___.
++ RAID 1 § Oba dyski mają te same bloki. Awaria jednego nie kasuje danych. ¦ Both disks have the same blocks. If one fails, the data is not lost.
+- RAID 0 § Tam bloki są rozdzielone między dyski, bez kopii. ¦ There, blocks are split between the disks, with no copy.
+- RAID 5 § Wymaga co najmniej trzech dysków i parzystości. ¦ It needs at least three disks and parity.
+- JBOD § Tam dyski są tylko połączone jeden za drugim. ¦ There, the disks are simply joined one after another.
+? [2] Trzy dyski po 2 TB pracują w RAID 5. Ile miejsca na dane zostaje? ¦ Three 2 TB disks work in RAID 5. How much space is left for data?
++ 4 TB § Pojemność jednego dysku zajmuje parzystość. ¦ Parity takes the capacity of one disk.
+- 6 TB § Tyle byłoby w RAID 0. ¦ That would be RAID 0.
+- 2 TB § Tyle byłoby przy trzech kopiach. ¦ That would be the case with three copies.
+- 3 TB § Parzystość zabiera cały jeden dysk, a nie połowę. ¦ Parity takes one whole disk, not half of one.
+?P [1] Przed włożeniem pamięci RAM trzeba odłączyć komputer od zasilania. ¦ You must disconnect the computer from the power before inserting RAM.
+> Napięcie czuwania 5 V jest na płycie nawet w wyłączonym komputerze. ¦ The 5 V standby voltage is on the board even when the computer is off.
+?F [1] Pasta termoprzewodząca powinna tworzyć jak najgrubszą warstwę. ¦ Thermal paste should form as thick a layer as possible.
+> Ma tylko wypełnić nierówności. Gruba warstwa gorzej odprowadza ciepło. ¦ It should only fill the unevenness. A thick layer carries heat away less well.
+?F [2] RAID 0 chroni dane przed awarią jednego dysku. ¦ RAID 0 protects data against the failure of one disk.
+> Bloki są rozdzielone między dyski, więc awaria jednego niszczy całość. ¦ Blocks are split between the disks, so the failure of one destroys everything.
+?P [2] Opaska antystatyczna wyrównuje potencjał ciała i obudowy komputera. ¦ An anti-static wrist strap equalises the potential of your body and the computer case.
+> Wyładowanie, którego nawet nie poczujesz, może uszkodzić układ. ¦ A discharge that you do not even feel can damage a chip.
+?F [2] 32-bitowy system bez rozszerzeń wykorzysta 16 GB pamięci RAM. ¦ A 32-bit system without extensions will use 16 GB of RAM.
+> 32 bity adresują najwyżej 4 GiB. ¦ 32 bits address at most 4 GiB.
+?P [2] Wyładowana bateria na płycie głównej może powodować utratę daty i ustawień UEFI. ¦ A flat battery on the motherboard can cause the date and UEFI settings to be lost.
+> To zwykle ogniwo CR2032, podobne do srebrnej monety. ¦ It is usually a CR2032 cell that looks like a silver coin.
+? [2] Które z tych złączy przesyłają **obraz**? (kilka) ¦ Which of these connectors carry a **picture**? (several)
++ HDMI § Przesyła obraz i dźwięk. ¦ It carries picture and sound.
++ DisplayPort § Popularny w monitorach i kartach graficznych. ¦ Popular in monitors and graphics cards.
++ DVI § Starsze złącze obrazu. ¦ An older video connector.
+- SATA § Łączy dyski. ¦ It connects disks.
+- RJ-45 § Łączy z siecią. ¦ It connects to a network.
+? [2] Co sprawdzisz, zanim dobierzesz procesor do posiadanej płyty? (kilka) ¦ What should you check before choosing a processor for a board you already have? (several)
++ Typ gniazda ¦ The socket type § Procesor musi do niego pasować mechanicznie. ¦ The processor must fit it mechanically.
++ Listę obsługiwanych modeli i wersję UEFI ¦ The list of supported models and the UEFI version § Nowszy procesor bywa obsługiwany dopiero po aktualizacji. ¦ A newer processor is sometimes supported only after an update.
++ Pobór mocy procesora ¦ The processor’s power consumption § Sekcja zasilania i chłodzenie muszą sobie poradzić. ¦ The power circuit and the cooling must cope with it.
+- Kolor obudowy ¦ The colour of the case § Nie ma wpływu na zgodność. ¦ It does not affect compatibility.
+? [2] Komputer po włączeniu nie wyświetla obrazu i wydaje serię dźwięków. Co może być przyczyną? (kilka) ¦ After switching on, a computer shows no picture and gives a series of beeps. What may be the cause? (several)
++ Źle włożona pamięć RAM ¦ Badly seated RAM § Najczęstszy powód, zacznij od niego. ¦ The most common reason, start with it.
++ Uszkodzona lub niedociśnięta karta graficzna ¦ A damaged or loose graphics card § POST nie znajduje urządzenia obrazu. ¦ POST cannot find a display device.
+- Brak dostępu do internetu ¦ No internet access § Test sprzętu odbywa się bez sieci. ¦ The hardware test runs without a network.
+- Pełny dysk ¦ A full disk § Dźwięki pojawiają się przed odczytem systemu. ¦ The beeps come before the system is read.
+?L [2] Moduły pamięci do laptopów mają format ___. ¦ Memory modules for laptops have the ___ format.
 + SO-DIMM | SODIMM | SO DIMM
-> Są mniej więcej o połowę krótsze od modułów DIMM.
-?L [1] Bateria podtrzymująca zegar na płycie głównej ma zwykle oznaczenie CR___.
+> Są mniej więcej o połowę krótsze od modułów DIMM. ¦ They are about half the length of DIMM modules.
+?L [1] Bateria podtrzymująca zegar na płycie głównej ma zwykle oznaczenie CR___. ¦ The battery that keeps the clock running on a motherboard is usually marked CR___.
 + 2032
-> 20 mm średnicy i 3,2 mm grubości.
-?L [2] RAID, który tylko dzieli dane między dyski i nie ma nadmiarowości, to RAID ___.
+> 20 mm średnicy i 3,2 mm grubości. ¦ 20 mm in diameter and 3.2 mm thick.
+?L [2] RAID, który tylko dzieli dane między dyski i nie ma nadmiarowości, to RAID ___. ¦ The RAID level that only splits data between disks and has no redundancy is RAID ___.
 + 0 | zero
-> Jest szybki, ale awaria jednego dysku oznacza utratę wszystkich danych.
-?D [2] Połącz literę z rysunku z nazwą złącza.
+> Jest szybki, ale awaria jednego dysku oznacza utratę wszystkich danych. ¦ It is fast, but the failure of one disk means losing all the data.
+?D [2] Połącz literę z rysunku z nazwą złącza. ¦ Match the letter in the drawing with the name of the connector.
 ^ i2-porty
 : A => HDMI
 : B => DisplayPort
 : C => VGA
-: D => USB typu A
-> Po kształcie: HDMI zwęża się po obu stronach, DisplayPort ma jeden ścięty róg, VGA ma trzy rzędy otworów, a USB typu A jest prostokątne.
-?D [2] Połącz podzespół z interfejsem, którym zwykle łączy się z płytą.
-: karta graficzna => PCI Express x16
-: dysk HDD => SATA
-: pamięć RAM => gniazdo DIMM
-: szybki dysk SSD => M.2
-> W M.2 zmieści się też SSD na SATA, więc przed zakupem sprawdź instrukcję płyty.
-?D [1] Połącz pamięć z jej cechą.
-: RAM => traci dane po wyłączeniu
-: SSD => przechowuje pliki bez ruchomych części
-: HDD => zapisuje na wirujących talerzach
-: cache => jest wbudowana w procesor
-> Im bliżej procesora, tym szybciej, ale i mniej miejsca.
-?D [2] Połącz kolor przewodu w standardowej wiązce zasilacza ATX z napięciem.
-: żółty => +12 V
-: czerwony => +5 V
-: pomarańczowy => +3,3 V
-: czarny => masa
-> Fioletowy to +5 V czuwania. W zasilaczach z czarnymi wiązkami kolorów nie ma, zostaje numer styku.
-?K [1] Ułóż montaż procesora z gniazdem LGA i chłodzeniem.
-1. otwarcie dźwigni i ramki gniazda
-2. włożenie procesora zgodnie ze znacznikiem
-3. zamknięcie ramki i dźwigni
-4. nałożenie pasty
-5. przykręcenie chłodzenia
-6. podłączenie wentylatora
-> Śruby dokręcaj na krzyż, po trochu.
-?K [2] Ułóż interfejsy od najwolniejszego.
+: D => USB typu A ¦ USB type A
+> Po kształcie: HDMI zwęża się po obu stronach, DisplayPort ma jeden ścięty róg, VGA ma trzy rzędy otworów, a USB typu A jest prostokątne. ¦ By shape: HDMI narrows on both sides, DisplayPort has one cut corner, VGA has three rows of holes and USB type A is rectangular.
+?D [2] Połącz podzespół z interfejsem, którym zwykle łączy się z płytą. ¦ Match the component with the interface that usually connects it to the board.
+: karta graficzna ¦ graphics card => PCI Express x16
+: dysk HDD ¦ hard disk => SATA
+: pamięć RAM ¦ RAM => gniazdo DIMM ¦ DIMM slot
+: szybki dysk SSD ¦ fast SSD => M.2
+> W M.2 zmieści się też SSD na SATA, więc przed zakupem sprawdź instrukcję płyty. ¦ An M.2 slot can also take a SATA SSD, so check the board’s manual before buying.
+?D [1] Połącz pamięć z jej cechą. ¦ Match the memory with its feature.
+: RAM => traci dane po wyłączeniu ¦ loses data when switched off
+: SSD => przechowuje pliki bez ruchomych części ¦ stores files with no moving parts
+: HDD => zapisuje na wirujących talerzach ¦ writes on spinning platters
+: cache => jest wbudowana w procesor ¦ is built into the processor
+> Im bliżej procesora, tym szybciej, ale i mniej miejsca. ¦ The closer to the processor, the faster, but also the smaller.
+?D [2] Połącz kolor przewodu w standardowej wiązce zasilacza ATX z napięciem. ¦ Match the wire colour in a standard ATX power supply harness with the voltage.
+: żółty ¦ yellow => +12 V
+: czerwony ¦ red => +5 V
+: pomarańczowy ¦ orange => +3,3 V ¦ +3.3 V
+: czarny ¦ black => masa ¦ ground
+> Fioletowy to +5 V czuwania. W zasilaczach z czarnymi wiązkami kolorów nie ma, zostaje numer styku. ¦ Purple is the +5 V standby. Power supplies with all-black cables have no colours, so go by the pin number.
+?K [1] Ułóż montaż procesora z gniazdem LGA i chłodzeniem. ¦ Order the steps of installing an LGA processor and its cooler.
+1. otwarcie dźwigni i ramki gniazda ¦ opening the lever and frame of the socket
+2. włożenie procesora zgodnie ze znacznikiem ¦ inserting the processor according to the marker
+3. zamknięcie ramki i dźwigni ¦ closing the frame and lever
+4. nałożenie pasty ¦ applying the paste
+5. przykręcenie chłodzenia ¦ screwing on the cooler
+6. podłączenie wentylatora ¦ connecting the fan
+> Śruby dokręcaj na krzyż, po trochu. ¦ Tighten the screws crosswise, a little at a time.
+?K [2] Ułóż interfejsy od najwolniejszego. ¦ Order the interfaces from the slowest.
 1. USB 2.0
 2. SATA III
 3. USB 3.2 Gen 2
 4. PCI Express 4.0 x4
-> Kolejno 480 Mb/s, 6 Gb/s, 10 Gb/s i około 64 Gb/s.
-?K [2] Ułóż pamięci od najszybszej do najwolniejszej.
-1. rejestry procesora
-2. pamięć cache
-3. pamięć RAM
-4. dysk SSD
-5. dysk HDD
-> Ta sama kolejność opisuje zwykle pojemność: od najmniejszej.
-?W [2] W zestawieniu części jedna nie pasuje do reszty. Który to wiersz?
+> Kolejno 480 Mb/s, 6 Gb/s, 10 Gb/s i około 64 Gb/s. ¦ In turn: 480 Mb/s, 6 Gb/s, 10 Gb/s and about 64 Gb/s.
+?K [2] Ułóż pamięci od najszybszej do najwolniejszej. ¦ Order the types of memory from the fastest to the slowest.
+1. rejestry procesora ¦ processor registers
+2. pamięć cache ¦ cache memory
+3. pamięć RAM ¦ RAM
+4. dysk SSD ¦ SSD
+5. dysk HDD ¦ hard disk
+> Ta sama kolejność opisuje zwykle pojemność: od najmniejszej. ¦ The same order usually describes capacity: from the smallest.
+?W [2] W zestawieniu części jedna nie pasuje do reszty. Który to wiersz? ¦ In a parts list, one item does not match the rest. Which line is it?
 ~
 Płyta: gniazdo AM5, pamięć DDR5
 Procesor: gniazdo AM5
 Pamięć: 2 x 16 GB DDR4
 Dysk: SSD M.2 NVMe
 ~
+~en
+Board: AM5 socket, DDR5 memory
+Processor: AM5 socket
+Memory: 2 x 16 GB DDR4
+Disk: M.2 NVMe SSD
+~
 + 3
-> Płyta z pierwszego wiersza przyjmuje tylko DDR5.
+> Płyta z pierwszego wiersza przyjmuje tylko DDR5. ¦ The board in the first line only takes DDR5.

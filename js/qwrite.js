@@ -7,7 +7,7 @@
   /* pytanie w tej samej postaci, jaką oddaje parse() */
   T.write = q => {
     const o = [`${q.t === 'tf' ? (q.k ? '?P' : '?F') : KIND[q.t]} ${q.d ? `[${q.d}] ` : ''}${both(q.q)}`], n = q.ok || 1;
-    if (q.c) o.push('~' + (/^\w+$/.test(q.g || '') ? q.g : ''), ...String(q.c).replace(/\r/g, '').split('\n').map(l => l === '~' ? '~ ' : l), '~'); if (q.f) o.push('^ ' + q.f);
+    if (q.c) o.push('~' + (/^\w+$/.test(q.g || '') ? q.g : ''), ...String(q.c).replace(/\r/g, '').split('\n').map(l => l === '~' ? '~ ' : l), '~'); if (q.c && q.ce) o.push('~en', ...String(q.ce).replace(/\r/g, '').split('\n').map(l => l === '~' ? '~ ' : l), '~'); if (q.f) o.push('^ ' + q.f);
     if (q.a) q.a.forEach((x, i) => { const w = both((q.w || [])[i]); o.push(`${i < n ? '+' : '-'} ${both(x)}${w ? ' § ' + w : ''}`); });
     if (q.t === 'gap') o.push(`${q.cs ? '+=' : '+'} ${q.k.map(x => one(x).replace(/§/g, '\\§').replace(/\|/g, '\\|')).join(' | ')}`); if (q.t === 'line') o.push('+ ' + q.k);
     if (q.p) q.p.forEach(p => o.push(': ' + p.map(x => both(x).replace(/=>/g, '\\=>')).join(' => '))); if (q.o) q.o.forEach((x, i) => o.push(`${i + 1}. ${both(x)}`));
