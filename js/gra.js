@@ -1,32 +1,21 @@
-/* TU ZACZYNA SIĘ NOWA GRA. Wszystko, co ją odróżnia: nazwa, adres, zakresy, działy. Silnik, tryby, pokoje i wygląd są wspólne.
-   Po zmianie: node tools/build.js && node tools/test.js && node tools/bundle.js. Teksty mają postać 'polski|english'. */
+/* Nazwa, adres i identyfikator gry. Pakiety pytań i zawody są w js/pakiety.js. Po zmianie: node tools/build.js && node tools/bundle.js. Teksty mają postać 'polski|english'. */
 (() => {
-  const KV = globalThis.KV = globalThis.KV || {}, KQ = globalThis.KQ = globalThis.KQ || {};
-  /* działy: krótki skrót bez spacji → nazwa. Skrótu używają pliki z pytaniami („= dzial1”) */
-  KQ.SECTIONS = {
-    dzial1: 'Dział pierwszy|Topic one',
-    dzial2: 'Dział drugi|Topic two',
-    dzial3: 'Dział trzeci|Topic three',
-  };
+  const KV = globalThis.KV = globalThis.KV || {};
   KV.G = {
-    id: 'kapiversus',                       // ZMIEŃ w nowej grze: małe litery, cyfry i myślnik; inny w każdej grze, potem już stały
+    id: 'kapiversus',                       // identyfikator pokoju i danych w przeglądarce; już się nie zmienia
     name: 'CappyVerSus', logo: ['Cappy', 'Ver', 'Sus'], file: 'CappyVerSus',
-    sub: '',                                // podpis pod logo, np. 'Chemia|Chemistry'; '' = bez podpisu
-    title: 'gra quizowa z własnymi pytaniami',
-    about: 'Bezpłatna gra quizowa z kapibarami i własnymi pytaniami: pojedynki, król wzgórza, drużyny, turnieje i gra na żywo z telefonów. Bez kont, działa offline.',
-    lead: 'Kapibary w goglach, buzzer pod łapą i pytania na dowolny temat, które dodajesz w zakładce „Pytania”. Kto przejmie gorące źródło?|Capybaras in goggles, a buzzer under the paw and questions on any topic, added in the “Questions” tab. Who takes the hot spring?',
-    url: 'https://app.cappysoft.pl/CappyVerSus/',   // ZMIEŃ w nowej grze: adres opublikowanej gry, z ukośnikiem na końcu
-    join: 'https://app.cappysoft.pl/CappyRoom/dolacz/',   // wspólna strona dołączania na rzutniku; w nowej grze wpisz '', dopóki jej id nie ma na liście w CappyRoom
-    legal: '',                              // dopisek w stopce, np. 'Niezwiązana z CKE.|Not affiliated with CKE.'
-    plOnly: true,                           // true = pytania mogą być tylko po polsku
-    /* Zakresy, np. dwa egzaminy albo klasy. mix: waga działu w losowaniu. Jeden zakres: wybór znika z ekranu.
-       Dwa lub więcej: pojawia się wybór i „combo”, które bierze pytania na zmianę. */
-    examLabel: 'Zakres|Scope',
-    exams: [
-      { id: 'A', name: 'Zakres A|Scope A', desc: '', mix: { dzial1: 2, dzial2: 1 } },
-      { id: 'B', name: 'Zakres B|Scope B', desc: '', mix: { dzial2: 1, dzial3: 2 } },
-    ],
-    // bots: ['Pixel', 'Kropka', 'Bąbel', 'Trawka', 'Plusk', 'Mandaryn', 'Drzemka'],   // własne imiona kapibotów
-    words: {},                              // zamiana słów w całym interfejsie, np. { 'Wielki Bug': 'Wielki Smok', 'The Big Bug': 'The Big Dragon' }
+    sub: '',                                // podpis pod logo: ustawia go wybrany zawód
+    title: 'gra quizowa dla technika informatyka i programisty',
+    about: 'Bezpłatna gra quizowa INF.02, INF.03 i INF.04 dla technika informatyka i technika programisty: pojedynki, król wzgórza, drużyny, turnieje i gra na żywo z telefonów. Także z własnymi pytaniami. Bez kont, działa offline.',
+    lead: 'Kapibary w goglach, buzzer pod łapą i pytania z wybranych egzaminów. Kto przejmie gorące źródło?|Capybaras in goggles, a buzzer under the paw and questions from the exams you choose. Who takes the hot spring?',
+    url: 'https://app.cappysoft.pl/CappyVerSus/',
+    join: 'https://app.cappysoft.pl/CappyRoom/dolacz/',   // wspólna strona dołączania, jej adres widać na rzutniku
+    legal: 'Niezwiązana z CKE ani OKE.|Not affiliated with the Polish exam boards (CKE, OKE).',
+    packs: ['inf02', 'inf03', 'inf04'],     // pula, gdy nikt nic nie wybrał
+    proto: 2,                               // wersja rozmowy pokoju; starsza strona telefonu dostaje prośbę o odświeżenie
+    /* dawne gry, z których przejmujemy postęp: klucz zapisu w przeglądarce, zawód i identyfikator ich pokojów */
+    old: [{ key: 'kapiversus-technik.v1', prof: 'programista', room: 'kapiversus-technik' }, { key: 'kapiversus.v1', prof: 'own', room: 'kapiversus' }],
+    names: /^(Kapi|Cappy)VerSus( Technik Programista)?$/, // nazwy w kopiach i plikach sezonów, które umiemy wczytać
+    words: {},
   };
 })();

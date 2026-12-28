@@ -1,0 +1,24 @@
+#!/usr/bin/env node
+/* Kreator bez przeglądarki: pytanie → tekst → to samo pytanie, stare teksty bez strat, znaki specjalne, nazwy działów, wklejanie. Użycie: node tools/test-kreator.js */
+'use strict';
+const KV = require('./load.js'), KQ = globalThis.KQ, X = KV.qtext, fs = require('fs'), path = require('path'); let n = 0, bad = 0; const ok = (c, m) => { n++; if (!c && ++bad < 30) console.log('  BŁĄD ' + m); }, eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`);
+const K = ['s', 'd', 't', 'q', 'c', 'g', 'f', 'a', 'ok', 'w', 'why', 'k', 'cs', 'p', 'o'], one = x => typeof x === 'string' ? x.replace(/\s+/g, ' ').trim() : Array.isArray(x) ? x.map(one) : x, pl = x => Array.isArray(x) && x.length === 2 && x[0] === x[1] ? x[0] : x, norm = q => K.map(k => k === 'c' ? q.c || '' : ['q', 'why'].includes(k) ? pl(one(q[k])) || '' : k === 'ok' ? q.a ? q.ok || 1 : 0 : ['a', 'w', 'o'].includes(k) ? (q[k] || []).map(x => pl(one(x)) || '') : k === 'p' ? (q.p || []).map(p => p.map(x => pl(one(x)))) : q[k] === undefined ? null : one(q[k]));
+const trip = (q, m) => { const r = X.parse(`= ${q.s}\n${X.write(q)}`, { known: KQ.SECTIONS }); ok(!r.errors.length && r.list.length === 1, m + ' czyta się: ' + JSON.stringify(r.errors)); if (r.list[0]) eq(norm(r.list[0]), norm(q), m); };
+/* każde pytanie z każdego pakietu */
+for (const p of Object.values(KV.PACKS)) for (const q of p.questions || []) if (!q.bank || (q.a && q.a.every(a => !/^\s*$/.test([].concat(a)[0])))) trip({ ...q, t: q.t || 'single' }, q.id);
+/* znaki, które mają znaczenie w zapisie */
+const Z = ['§ 5 ust. 1', 'a ¦ b', 'x | y', 'a => b', '- minus', '+ plus', '# hasz', '? pytajnik', '[3] nawias', '~', '1. punkt', '<b>x</b>', '= dzial', 'C:\\temp', '„cudzysłów”', 'a\nb'];
+for (const z of Z) { trip({ s: 'dzial1', d: 2, t: 'multi', q: z, a: [z, z + ' 2', 'inna ' + z], ok: 2, w: [z, '', z], why: z }, 'wybór ' + z); trip({ s: 'dzial1', d: 1, t: 'gap', q: z + ' ___', k: [z, 'x|y'], why: z }, 'luka ' + z); trip({ s: 'dzial1', d: 3, t: 'pairs', q: z, p: [[z, z], ['b', 'c' + z]] }, 'pary ' + z); trip({ s: 'dzial2', d: 1, t: 'order', q: z, o: [z, 'b', 'c'] }, 'kolejność ' + z); trip({ s: 'dzial2', d: 1, t: 'line', q: z, c: `${z === '~' ? '~ ' : z}\n? x\n= y\n\n- z`, k: 2 }, 'wiersz ' + JSON.stringify(z)); trip({ s: 'dzial2', d: 1, t: 'tf', q: [z, z + ' en'], k: 0 }, 'prawda ' + z); }
+/* dawne teksty: podział i sklejenie niczego nie zmieniają */
+const same = (text, m) => { const a = X.parse(text, { known: KQ.SECTIONS }), t = X.join(X.items(text)), b = X.parse(t, { known: KQ.SECTIONS }), s = r => r.list.map(q => [q.id, q.s, q.link || '', ...norm(q)]); eq(s(b), s(a), m); eq(b.errors.map(e => e.msg), a.errors.map(e => e.msg), m + ', błędy'); eq(b.names, a.names, m + ', nazwy'); eq(X.join(X.items(t)), t, m + ', drugi zapis'); };
+for (const d of ['content', 'content/inf02']) for (const f of fs.readdirSync(path.join(__dirname, '..', d)).filter(f => /\.txt$/.test(f) && f !== 'trudnosc.txt')) same(fs.readFileSync(path.join(__dirname, '..', d, f), 'utf8'), f);
+for (const f of ['technik', 'technik-kapi', 'pusta']) same(JSON.parse(JSON.parse(fs.readFileSync(path.join(__dirname, 'wzorce', f + '.json'), 'utf8')).raw).ownText, 'zapis ' + f);
+same('# notatka\n= dzial1 | Potop ¦ Deluge\n? [1] A\n+ b\n- c\n# uwaga\n\n= nieznany\n? x\n+ a\n- b\n\n= dzial1\n?L bez luki\n+ x\n\n?Z zły rodzaj\nśmieci', 'tekst z błędami'); eq(X.join(X.items('')), '', 'pusty tekst');
+/* nazwy działów w grze */
+KV.qs.setOwn(X.parse('= dzial1 | Potop ¦ Deluge\n? [1] A\n+ b\n- c', { known: KQ.SECTIONS })); eq(KQ.SECTIONS.dzial1, 'Potop|Deluge', 'nazwa działu'); const e = KV.qs.all().find(x => x.src === 'own'); eq(KV.qs.pub(KV.qs.prepare({ seed: 1 }, e)).sn, 'Potop|Deluge', 'telefon dostaje nazwę działu'); KV.qs.setOwn([]); eq(KQ.SECTIONS.dzial1, 'Dział pierwszy|Topic one', 'powrót do nazwy domyślnej');
+/* wklejanie */
+const P = (t, w, m, er = 0) => { const r = X.paste(t, { s: 'dzial1', d: 2 }); eq(r.list.map(q => [q.t, q.q, q.a || q.k, q.ok || 0]), w, m); eq(r.errors.length, er, m + ', błędy'); r.list.forEach(q => trip(q, m)); };
+P('1. Która?\na) Mars\n*b) Jowisz\nc) Wenus\n\n2) Woda wrze.\nprawda\n\nTydzień ma ___ dni.\n* 7 | siedem', [['single', 'Która?', ['Jowisz', 'Mars', 'Wenus'], 1], ['tf', 'Woda wrze.', 1, 0], ['gap', 'Tydzień ma ___ dni.', ['7', 'siedem'], 0]], 'lista');
+P('Pytanie\tDobra\tZła\nIle?\t4\t5\t6\nParzyste?\t*2\t3\t*4\n"Z ""cudzym"""\ta\tb', [['single', 'Ile?', ['4', '5', '6'], 1], ['multi', 'Parzyste?', ['2', '4', '3'], 2], ['single', 'Z "cudzym"', ['a', 'b'], 1]], 'arkusz');
+P('Ile?;4;5\nNiebo jest zielone;fałsz', [['single', 'Ile?', ['4', '5'], 1], ['tf', 'Niebo jest zielone', 0, 0]], 'średniki'); P('Bez gwiazdki\na\nb\n\nSamo pytanie', [], 'nieoznaczone', 2); P('', [], 'pusto');
+console.log(`${n} sprawdzeń kreatora, błędów: ${bad}`); process.exit(bad ? 1 : 0);

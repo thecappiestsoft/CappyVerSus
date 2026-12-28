@@ -18,28 +18,32 @@
     if (q.t === 'line' && !(q.c && q.k >= 1 && q.k <= q.c.split('\n').length)) return 'podaj kod i numer wiersza po +|give the code and a line number after +'; return '';
   };
   T.check = check;
+  /* „\§”, „\¦”, „\|” (w luce) i „\=>” (w parach) to zwykłe znaki, a nie podział; na czas czytania mają zastępcze kody */
+  const hide = l => l.replace(/\\§/g, '\uE001').replace(/\\¦/g, '\uE002'), back = x => typeof x === 'string' ? x.replace(/[\uE001-\uE004]/g, c => ({ '\uE001': '§', '\uE002': '¦', '\uE003': '|', '\uE004': '=>' })[c]) : Array.isArray(x) ? x.map(back) : x;
+  /* „= dzial1 | Nazwa ¦ Name”: skrót działu i nazwa nadana w kreatorze */
+  T.sec = (l, names = {}) => { const [id, n] = hide(l.slice(2)).split('|'), k = id.trim(); return [k, n && n.trim() ? back(pair(n.trim())) : names[k]]; };
   T.parse = (text, { sec = '', known } = {}) => {
-    const lines = String(text).split(/\r?\n/), list = [], errors = []; let q = null, link = '', at = 0;
+    const lines = String(text).split(/\r?\n/), list = [], errors = [], names = {}; let q = null, link = '', at = 0;
     const err = (line, msg) => errors.push({ line, msg });
-    const end = () => { if (!q) return; const x = q; q = null; const bad = !x.s ? 'brak działu (= dział)|no section (= section)' : known && !known[x.s] ? `nie ma działu „${x.s}”|no such section: ${x.s}` : check(x); if (bad) return err(at, bad); x.id = T.id(x); x.line = at; list.push(x); };
+    const end = () => { if (!q) return; const x = q; q = null; const bad = !x.s ? 'brak działu (= dział)|no section (= section)' : known && !known[x.s] ? `nie ma działu „${x.s}”|no such section: ${x.s}` : check(x); if (bad) return err(at, bad); for (const k of ['q', 'a', 'w', 'why', 'k', 'p', 'o']) if (x[k] !== undefined) x[k] = back(x[k]); x.id = T.id(x); x.line = at; list.push(x); };
     for (let i = 0; i < lines.length; i++) {
-      const l = lines[i], n = i + 1, m = l.match(/^\?([A-Z]?)\s+(?:\[([123])\]\s*)?(.+)$/);
+      const l = hide(lines[i]), n = i + 1, m = l.match(/^\?([A-Z]?)\s*(?:\[([123])\]\s*|\s)(.+)$/);
       if (!l.trim() || l.startsWith('# ')) continue;
-      if (l.startsWith('= ')) { end(); sec = l.slice(2).trim(); } else if (l.startsWith('@ ')) { end(); link = l.slice(2).trim(); }
+      if (l.startsWith('= ')) { end(); const [k, v] = T.sec(lines[i], names); sec = k; if (v) names[k] = v; } else if (l.startsWith('@ ')) { end(); link = l.slice(2).trim(); }
       else if (m) { end(); at = n; if (!(m[1] in KIND)) { err(n, `nieznany rodzaj ?${m[1]}|unknown kind ?${m[1]}`); continue; } q = { s: sec, t: KIND[m[1]], q: pair(m[3]) }; if (m[2]) q.d = +m[2]; if (link) q.link = link; if (q.t === 'tf') q.k = m[1] === 'P' ? 1 : 0; }
       else if (!q) err(n, 'najpierw pytanie: wiersz ze znakiem ?|a question line starting with ? must come first');
       else if (/^~\w*$/.test(l)) { if (l.length > 1) q.g = l.slice(1); const b = []; for (i++; i < lines.length && lines[i] !== '~'; i++) b.push(lines[i]); q.c = b.join('\n'); }
       else if (/^[+-] /.test(l)) {
         const [a, w] = l.slice(2).split('§').map(x => x.trim());
-        if (q.t === 'gap') q.k = a.split('|').map(x => x.trim()).filter(Boolean); else if (q.t === 'line') { q.k = +a; if (w) q.why = pair(w); }
+        if (q.t === 'gap') q.k = a.replace(/\\\|/g, '\uE003').split('|').map(x => x.trim()).filter(Boolean); else if (q.t === 'line') { q.k = +a; if (w) q.why = pair(w); }
         else if (q.t === 'single' || q.t === 'multi') { q.a = q.a || []; q.w = q.w || []; if (l[0] === '+') { if (q.a.length !== (q.ok || 0)) { err(n, 'odpowiedzi + muszą stać przed -|+ answers must come before -'); continue; } q.ok = (q.ok || 0) + 1; if (q.ok > 1) q.t = 'multi'; } else if (!q.ok) { err(n, 'najpierw odpowiedź +|a + answer must come first'); continue; } q.a.push(pair(a)); q.w.push(w ? pair(w) : ''); }
         else err(n, 'ten rodzaj pytania nie ma odpowiedzi + i -|this kind has no + and - answers');
-      } else if (l.startsWith('+= ')) { q.k = l.slice(3).split('|').map(x => x.trim()); q.cs = 1; }
-      else if (l.startsWith(': ') && l.includes('=>')) { const [a, b] = l.slice(2).split('=>'); (q.p = q.p || []).push([pair(a), pair(b)]); }
+      } else if (l.startsWith('+= ')) { q.k = l.slice(3).replace(/\\\|/g, '\uE003').split('|').map(x => x.trim()); q.cs = 1; }
+      else if (l.startsWith(': ') && l.includes('=>')) { const [a, b] = l.slice(2).replace(/\\=>/g, '\uE004').split('=>'); (q.p = q.p || []).push([pair(a), pair(b)]); }
       else if (/^\d+\. /.test(l)) (q.o = q.o || []).push(pair(l.replace(/^\d+\. /, '')));
       else if (l.startsWith('> ')) q.why = pair(l.slice(2)); else if (l.startsWith('^ ')) q.f = l.slice(2).trim(); else if (l.startsWith('%')) (q.checks = q.checks || []).push(l.slice(1).trim());
       else err(n, 'nie rozumiem tego wiersza|this line is not understood');
     }
-    end(); return { list, errors };
+    end(); return { list, errors, names };
   };
 })();

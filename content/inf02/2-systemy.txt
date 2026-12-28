@@ -1,0 +1,275 @@
+# INF.02: systemy operacyjne Windows i Linux (treść własna CappySoft)
+= systemy
+? [1] Uczniowie dziedziczą prawa do folderu po grupie, a jednej osobie trzeba zabronić zapisu. Co wygrywa w uprawnieniach NTFS ustawionych na tym samym folderze?
++ Jawna odmowa § Wpis Odmów ma pierwszeństwo przed wpisem Zezwalaj na tym samym poziomie.
+- Jawne zezwolenie § Przegrywa z jawną odmową.
+- Uprawnienie nadane później § Kolejność nadawania nie ma znaczenia.
+- Uprawnienie większej grupy § Wielkość grupy się nie liczy.
+? [2] Folder udostępniono z prawem **Odczyt**, a w NTFS grupa ma **Pełną kontrolę**. Co może osoba z tej grupy łącząca się przez sieć?
++ Tylko odczytywać § Przez sieć działa bardziej restrykcyjne z obu uprawnień.
+- Wszystko § Tak byłoby przy pracy lokalnej na tym komputerze.
+- Tylko zapisywać § Żadne z uprawnień tego nie daje osobno.
+- Nic § Odczyt jest dozwolony w obu miejscach.
+? [1] Które narzędzie Windows pokazuje błędy systemu i aplikacji z datą i kodem?
++ Podgląd zdarzeń § Uruchamia go `eventvwr.msc`.
+- Menedżer urządzeń § Pokazuje sprzęt i sterowniki.
+- Harmonogram zadań § Uruchamia programy o wyznaczonej porze.
+- Oczyszczanie dysku § Usuwa zbędne pliki.
+? [1] Program przestał odpowiadać. Czym najszybciej zakończysz jego proces w Windows?
++ Menedżerem zadań § Skrót Ctrl + Shift + Esc.
+- Edytorem rejestru § Zmienia ustawienia, nie kończy procesów.
+- Menedżerem urządzeń § Dotyczy sprzętu.
+- Przywracaniem systemu § Cofa zmiany w systemie.
+? [2] Do czego służy polecenie `sfc /scannow`?
++ Sprawdza i naprawia chronione pliki systemu Windows § Uruchom je w wierszu polecenia jako administrator.
+- Szuka uszkodzonych sektorów dysku § To zadanie `chkdsk /r`.
+- Skanuje system w poszukiwaniu wirusów § To robi program antywirusowy.
+- Formatuje partycję § Do tego służy `format`.
+? [2] Windows nie widzi urządzenia poprawnie, a w Menedżerze urządzeń jest żółty trójkąt z wykrzyknikiem. Od czego zacząć?
++ Od sprawdzenia i zainstalowania właściwego sterownika § Kod błędu we właściwościach urządzenia podpowiada przyczynę.
+- Od formatowania dysku § To ostateczność i zwykle nic nie da.
+- Od zmiany hasła § Nie ma związku ze sprzętem.
+- Od wyłączenia zapory § Zapora dotyczy sieci.
+? [2] Który system plików pozwala w Windows nadawać uprawnienia pojedynczym plikom?
++ NTFS § Obsługuje też szyfrowanie EFS, limity i dziennik.
+- FAT32 § Nie zna uprawnień, a plik może mieć najwyżej 4 GB.
+- exFAT § Dobry na pendrive, ale bez uprawnień NTFS.
+- ISO 9660 § To system plików płyt CD.
+? [2] Dlaczego film o rozmiarze 6 GB nie zapisuje się na pendrivie z FAT32, choć jest na nim 20 GB miejsca?
++ Pojedynczy plik w FAT32 może mieć najwyżej 4 GB bez jednego bajta § Pomoże sformatowanie na exFAT lub NTFS, ale to usuwa dane.
+- FAT32 nie obsługuje filmów § System plików nie rozróżnia zawartości.
+- Partycja FAT32 nie może przekroczyć 20 GB § Może być większa.
+- Pendrive jest zabezpieczony przed zapisem § Wtedy nie zapisałby się żaden plik.
+? [2] Która usługa systemu Windows Server przechowuje konta użytkowników i komputerów domeny?
++ Active Directory (AD DS) § Działa na kontrolerze domeny.
+- IIS § To serwer WWW.
+- WSUS § Rozprowadza aktualizacje.
+- Hyper-V § Uruchamia maszyny wirtualne.
+? [2] Każdemu z pracowni ma się podłączyć ta sama tapeta i dysk sieciowy, bez chodzenia od komputera do komputera. Co wykorzystać w domenie?
++ Zasady grupy (GPO) § Jedną zasadę łączy się z jednostką organizacyjną, w której są konta.
+- Podgląd zdarzeń § Tylko pokazuje dzienniki.
+- Punkt przywracania § Dotyczy jednego komputera.
+- Plik hosts § Wiąże nazwy z adresami.
+? [2] Zmieniono zasadę grupy. Jakie polecenie na komputerze zastosuje ją bez czekania?
++ `gpupdate /force` § Pobiera i stosuje od nowa wszystkie zasady.
+- `gpresult /r` § Pokazuje, które zasady działają, ale ich nie odświeża.
+- `ipconfig /renew` § Odnawia adres z DHCP.
+- `net stop` § Zatrzymuje usługę.
+? [3] Profil użytkownika ma być zapisywany na serwerze i dostępny na każdym komputerze domeny. Jaki to profil?
++ Mobilny § Przy wylogowaniu zmiany wracają na serwer.
+- Lokalny § Zostaje na jednym komputerze.
+- Tymczasowy § Znika po wylogowaniu.
+- Domyślny § To wzór dla nowych kont.
+? [1] Który katalog Linuksa zawiera pliki konfiguracyjne systemu i usług?
++ `/etc` § Na przykład `/etc/passwd` i `/etc/fstab`.
+- `/home` § Tu są pliki użytkowników.
+- `/tmp` § Tu trafiają pliki tymczasowe.
+- `/dev` § Tu są pliki urządzeń.
+? [1] Jak w Linuksie wyświetlić ścieżkę bieżącego katalogu?
++ `pwd` § Skrót od print working directory.
+- `cd` § Zmienia katalog.
+- `ls` § Wyświetla zawartość katalogu.
+- `whoami` § Wyświetla nazwę użytkownika.
+? [2] Które polecenie zmieni **właściciela** pliku `plan.txt` na `kapi`?
++ `chown kapi plan.txt` § Od change owner.
+- `chmod kapi plan.txt` § Zmienia uprawnienia, a nie właściciela.
+- `chgrp kapi plan.txt` § Zmienia grupę pliku.
+- `usermod kapi plan.txt` § Zmienia ustawienia konta.
+? [2] Co zrobi polecenie `tar -czf kopia.tar.gz dane/`?
++ Utworzy skompresowane archiwum z katalogu § c tworzy, z kompresuje gzipem, f podaje nazwę pliku.
+- Rozpakuje archiwum do katalogu § Do rozpakowania służy x zamiast c.
+- Wyświetli zawartość archiwum § To robi t zamiast c.
+- Usunie katalog po spakowaniu § Oryginał zostaje.
+? [2] Skrypt `start.sh` nie uruchamia się: „Permission denied”. Co zrobić jako jego właściciel?
++ `chmod u+x start.sh` § Dodaje właścicielowi prawo wykonywania.
+- `chmod u-x start.sh` § Odbiera to prawo.
+- `cat start.sh` § Tylko wyświetla treść.
+- `touch start.sh` § Zmienia datę modyfikacji.
+? [2] Uczennica chce dopisać wynik polecenia na koniec pliku `log.txt`, bez kasowania reszty. Jakiego operatora użyje?
++ `>>` § Dopisuje na końcu pliku.
+- `>` § Nadpisuje cały plik.
+- `<` § Podaje plik na wejście programu.
+- `&&` § Uruchamia drugie polecenie po udanym pierwszym.
+? [3] W którym pliku Linuksa są skróty haseł użytkowników?
++ `/etc/shadow` § Czyta go tylko administrator.
+- `/etc/passwd` § Ma dane kont, ale zamiast skrótu hasła jest w nim x.
+- `/etc/group` § Zawiera grupy.
+- `/etc/hosts` § Wiąże nazwy z adresami IP.
+?P [1] Konto do codziennej pracy nie powinno mieć uprawnień administratora.
+> Szkodliwy program działa wtedy z mniejszymi prawami i narobi mniej szkód.
+?F [1] W Linuksie `Raport.txt` i `raport.txt` to ten sam plik.
+> Typowe systemy plików Linuksa rozróżniają wielkość liter.
+?P [2] Przeniesienie pliku do innego folderu na tym samym woluminie NTFS zachowuje jego jawne uprawnienia.
+> Przy kopiowaniu jest inaczej: kopia dziedziczy uprawnienia po folderze docelowym.
+?F [2] Partycja MBR pozwala wykorzystać cały dysk 4 TB o sektorach 512 B.
+> MBR adresuje najwyżej 2 TiB. Do większych dysków służy GPT.
+?P [2] Usługa Windows ustawiona na uruchamianie automatyczne działa, zanim ktokolwiek się zaloguje.
+> Usługi startują razem z systemem, a programy z autostartu dopiero po zalogowaniu.
+?F [2] Polecenie `rm` w terminalu Linuksa przenosi plik do kosza.
+> Plik jest usuwany od razu. Bezpieczniej pytać o zgodę: `rm -i`.
+?P [3] Komputer dołączony do domeny musi umieć znaleźć jej serwer DNS.
+> Kontroler domeny wyszukuje się przez rekordy DNS, więc zły DNS to częsta przyczyna błędu dołączania.
+? [2] Które polecenia Linuksa pokazują informacje o **miejscu** na dyskach i w katalogach? (kilka)
++ `df -h` § Wolne miejsce na zamontowanych systemach plików.
++ `du -sh /home` § Rozmiar wskazanego katalogu.
+- `ps aux` § Lista procesów.
+- `free -h` § Pamięć RAM, a nie dysk.
+? [2] Które narzędzia Windows pozwalają założyć **lokalne** konto użytkownika? (kilka)
++ `net user` § Na przykład `net user kapi * /add`.
++ `lusrmgr.msc` § Użytkownicy i grupy lokalne, niedostępne w wydaniu Home.
++ aplikacja Ustawienia § Sekcja kont, inni użytkownicy.
+- `diskmgmt.msc` § Zarządza dyskami.
+- `perfmon` § Monitoruje wydajność.
+? [2] Co warto zrobić **przed** instalacją systemu od nowa na używanym komputerze? (kilka)
++ Skopiować dane na inny nośnik § Instalacja może usunąć partycję.
++ Zapisać klucze licencji programów § Po formatowaniu trudno je odzyskać.
++ Pobrać sterownik karty sieciowej § Bez niego nowy system może nie mieć internetu.
+- Zdefragmentować dysk SSD § Nic nie da, a zużywa komórki pamięci.
+? [3] Które stwierdzenia o maszynach wirtualnych są prawdziwe? (kilka)
++ Na jednym komputerze może działać kilka systemów naraz § Hipernadzorca dzieli między nie sprzęt.
++ Migawka pozwala wrócić do wcześniejszego stanu § Wygodne przed ryzykowną zmianą.
+- Maszyna wirtualna nie potrzebuje pamięci RAM § Zabiera ją komputerowi fizycznemu.
+- Migawka zastępuje kopię zapasową § Leży zwykle na tym samym dysku, więc zginie razem z nim.
+?L [1] W Windows zawartość katalogu w wierszu polecenia wyświetla `___`.
++ dir
+> W Linuksie tę rolę ma ls.
+?L [1] W Linuksie nowy katalog o nazwie `foto` tworzy polecenie `___ foto`.
++ mkdir
+> Katalogi pośrednie utworzy jednocześnie mkdir -p.
+?L [2] Edytor rejestru Windows uruchamia się poleceniem `___`.
++ regedit | regedit.exe
+> Przed zmianą wyeksportuj klucz do pliku.
+?L [2] Aby dodać konto w wierszu polecenia Windows, wpisz `net user kapi * /___`.
++ add
+> Gwiazdka sprawia, że system zapyta o hasło i go nie wyświetli.
+?L [2] W Linuksie plik o nazwie `notatki.txt` przeniesiesz do katalogu `/tmp` poleceniem `___ notatki.txt /tmp`.
++ mv
+> To samo polecenie zmienia nazwę pliku.
+?L [2] W Debianie i Ubuntu pakiet `htop` zainstaluje polecenie `sudo apt ___ htop`.
++ install
+> Wcześniej odśwież listę pakietów: sudo apt update.
+?L [2] Hasło konta w Linuksie zmienia polecenie `___`.
++ passwd
+> Administrator może podać nazwę konta, na przykład passwd kapi.
+?L [2] Dysk E: z naprawą błędów systemu plików sprawdzi polecenie `chkdsk E: ___`.
++ /f | /F
+> Przełącznik /r dodatkowo szuka uszkodzonych sektorów i trwa dużo dłużej.
+?L [2] Wiersze ze słowem `error` w pliku `log.txt` w Linuksie wypisze `___ error log.txt`.
++ grep
+> Przełącznik -i pominie wielkość liter.
+?L [3] System plików opisany w `/etc/fstab` podłącza się do drzewa katalogów poleceniem `___`.
++ mount
+> Odłącza go umount.
+?L [3] Usługę `ssh` w Linuksie z systemd uruchomisz od razu poleceniem `sudo systemctl ___ ssh`.
++ start
+> Aby startowała także z systemem, użyj enable.
+?D [1] Połącz polecenie Windows z odpowiednikiem w Linuksie.
+: `dir` => `ls`
+: `copy` => `cp`
+: `del` => `rm`
+: `type` => `cat`
+> Nazwy się różnią, ale zadania są te same.
+?D [2] Połącz narzędzie Windows z zadaniem.
+: `diskmgmt.msc` => dyski i partycje
+: `services.msc` => usługi systemowe
+: `devmgmt.msc` => urządzenia i sterowniki
+: `taskschd.msc` => zadania o wyznaczonej porze
+> Każde z nich uruchomisz z okna Win + R.
+?D [2] Połącz katalog Linuksa z zawartością.
+: `/home` => pliki użytkowników
+: `/etc` => konfiguracja systemu
+: `/var/log` => dzienniki
+: `/dev` => pliki urządzeń
+> Ten układ jest podobny we wszystkich popularnych dystrybucjach.
+?D [2] Połącz literę uprawnienia z jej wartością liczbową w `chmod`.
+: r => 4
+: w => 2
+: x => 1
+> Suma daje cyfrę: rw- to 6, a r-x to 5.
+?D [2] Połącz system plików z typowym zastosowaniem.
+: NTFS => dysk systemowy Windows
+: ext4 => dysk systemowy Linuksa
+: exFAT => pendrive między systemami
+: APFS => dysk komputera Mac
+> exFAT nie ma limitu 4 GB na plik, dlatego zastąpił FAT32 na dużych pendrive'ach.
+?D [2] Połącz przełącznik `tar` z działaniem.
+: `-c` => tworzy archiwum
+: `-x` => rozpakowuje archiwum
+: `-t` => wypisuje zawartość
+: `-f` => podaje nazwę pliku
+> Zwykle łączy się je w jedno, na przykład tar -xzf.
+?D [3] Połącz rolę serwera Windows z jej zadaniem.
+: AD DS => konta i komputery domeny
+: DHCP => adresy IP dla komputerów
+: IIS => strony WWW
+: WSUS => aktualizacje systemów
+> Role dodaje się w Menedżerze serwera.
+?K [2] Ułóż przygotowanie nowego dysku do pracy w Windows.
+1. podłączenie dysku
+2. inicjowanie jako GPT
+3. utworzenie woluminu
+4. sformatowanie w NTFS
+> Litera dysku pojawia się w kreatorze tworzenia woluminu.
+?K [2] Ułóż uruchamianie komputera z UEFI.
+1. test sprzętu POST
+2. wybór urządzenia rozruchowego
+3. program rozruchowy
+4. jądro systemu
+5. ekran logowania
+> Na którym kroku się zatrzyma, tam szukaj przyczyny.
+?K [2] Ułóż kroki udostępnienia folderu klasie w sieci.
+1. utworzenie grupy i dodanie do niej kont
+2. utworzenie folderu
+3. nadanie grupie uprawnień NTFS
+4. udostępnienie folderu grupie
+5. test z innego komputera
+> Uprawnienia nadaje się grupie, a nie każdej osobie osobno.
+?K [3] Ułóż kolejność stosowania zasad grupy, od pierwszej.
+1. lokalne
+2. lokacji
+3. domeny
+4. jednostki organizacyjnej
+> Zasada zastosowana później nadpisuje wcześniejsze, dlatego zwykle wygrywa ta z jednostki organizacyjnej.
+?K [2] Ułóż uprawnienia `chmod` od najmniejszych do największych dla właściciela.
+1. 044
+2. 444
+3. 644
+4. 744
+> Właściciela opisuje pierwsza cyfra: 0, 4, 6, 7.
+?W [2] W którym wierszu skryptu powłoki jest błąd, przez który katalog nie powstanie?
+~bash
+#!/bin/bash
+cd /home/kapi
+mkdri kopie
+cp raport.txt kopie/
+~
++ 3
+> Polecenie nazywa się mkdir.
+?W [2] Skrypt ma dopisywać datę do dziennika, a za każdym razem kasuje poprzednie wpisy. Który wiersz to powoduje?
+~bash
+#!/bin/bash
+echo "Kopia nocna"
+date > dziennik.txt
+echo "Gotowe"
+~
++ 3
+> Pojedynczy znak > nadpisuje plik. Do dopisywania służy >>.
+?W [2] Plik wsadowy Windows ma założyć konto. Który wiersz jest błędny?
+~bat
+@echo off
+net user kapi * /add
+net localgroup Uczniowie /add
+net localgroup Uczniowie kapi /delete
+pause
+~
++ 4
+> Do dodania konta do grupy potrzebne jest /add. Ten wiersz próbuje je z niej usunąć.
+?W [3] Który wiersz listy pokazuje plik, który **każdy** może zmienić?
+~
+-rw-r--r-- kapi klasa plan.txt
+-rw-rw-r-- kapi klasa oceny.csv
+-rw-rw-rw- kapi klasa czat.txt
+-rwxr-xr-x kapi klasa start.sh
+~
++ 3
+> Ostatnia trójka znaków dotyczy pozostałych osób, a w niej w oznacza zapis.

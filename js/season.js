@@ -20,7 +20,7 @@
   S.json = s => JSON.stringify({ app: KV.G.name, kind: 'season', ...s }, null, 1);
   S.clean = d => {
     if (!d || typeof d !== 'object' || !d.rows || typeof d.rows !== 'object') return null; const s = S.create(d.name); s.at = n0(d.at); for (const r of Object.values(d.rows).slice(0, 500)) { const nick = r && txt(r.nick, 24), k = nick && key(nick); if (!k || k === '__proto__') continue; s.rows[k] = { nick, pts: n0(r.pts), games: n0(r.games), wins: n0(r.wins), ok: n0(r.ok), all: Math.max(n0(r.all), n0(r.ok)), elo: n0(r.elo, 100, 4000), eg: n0(r.eg) }; if (!Number.isFinite(r.elo)) s.rows[k].elo = 1000; }
-    s.log = (Array.isArray(d.log) ? d.log : []).slice(-200).filter(x => x && typeof x === 'object').map(x => ({ at: n0(x.at), mode: txt(x.mode, 40), who: (Array.isArray(x.who) ? x.who : []).slice(0, 8).map(w => txt(w, 24)), n: n0(x.n) })); s.done = (Array.isArray(d.done) ? d.done : []).filter(x => typeof x === 'string').slice(-500); return s;
+    s.log = (Array.isArray(d.log) ? d.log : []).slice(-200).filter(x => x && typeof x === 'object').map(x => ({ at: n0(x.at, 0, 1e14), mode: txt(x.mode, 40), who: (Array.isArray(x.who) ? x.who : []).slice(0, 8).map(w => txt(w, 24)), n: n0(x.n) })); s.done = (Array.isArray(d.done) ? d.done : []).filter(x => typeof x === 'string').slice(-500); return s;
   };
-  S.parse = t => { let d; try { d = JSON.parse(t); } catch (e) { return null; } return d && d.app === KV.G.name && d.kind === 'season' ? S.clean(d) : null; };
+  S.parse = t => { let d; try { d = JSON.parse(t); } catch (e) { return null; } return d && KV.G.names.test(d.app) && d.kind === 'season' ? S.clean(d) : null; };
 })();
