@@ -29,7 +29,7 @@ jobs:
       - name: Składnia JS
         run: for f in js/*.js js/pakiety/*.js tools/*.js; do node --check "$f" || exit 1; done
       - name: Pytania, silnik i wszystkie tryby
-        run: node tools/build.js && node tools/test.js && node tools/test-inf02.js && node tools/check-code.js
+        run: node tools/build.js && node tools/test.js && node tools/test-inf02.js && node tools/test-kreator.js && node tools/check-code.js
       - name: Wersja w jednym pliku
         run: node tools/bundle.js
       - uses: actions/upload-artifact@v4

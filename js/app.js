@@ -104,7 +104,7 @@
   A.reactTo = (p, e) => { if (stage) stage.react(p, e); };
   A.phonePage = () => document.documentElement.dataset.gracz || 'gracz/index.html';
   A.start = async () => {
-    T.load(); A.moved = T.moved; A.apply(); Q.setOwn(T.own().list); A.fromUrl(); A.setSub(); /* zawód już wybrany: od razu do gry; na stronę zbiorczą wraca logo */ if (T.d.pool && !A.moved.length && /^#?\/?$/.test(location.hash)) try { history.replaceState(null, '', '#/gra'); } catch (e) { location.hash = '#/gra'; }
+    T.load(); A.moved = T.moved; A.apply(); Q.setOwn(T.own()); A.fromUrl(); A.setSub(); /* zawód już wybrany: od razu do gry; na stronę zbiorczą wraca logo */ if (T.d.pool && !A.moved.length && /^#?\/?$/.test(location.hash)) try { history.replaceState(null, '', '#/gra'); } catch (e) { location.hash = '#/gra'; }
     addEventListener('hashchange', A.render); if (KV.room) await KV.room.boot(); A.render();
   };
 })();

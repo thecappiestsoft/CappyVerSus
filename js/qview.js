@@ -2,7 +2,7 @@
 (() => {
   const KV = globalThis.KV, U = KV.ui, { L, B, h, md } = U, A = KV.ask = {}, LET = 'ABCDEFGHIJKL';
   const fig = q => q.f && KV.FIG && Object.prototype.hasOwnProperty.call(KV.FIG, q.f) ? h('figure', { class: 'fig', role: 'img', 'aria-label': L(KV.FIG[q.f].alt) }, U.svg(KV.FIG[q.f].svg)) : null;
-  A.head = (q, extra) => h('p', { class: 'qmeta' }, h('span', { class: 'cat' }, U.sec(q.s)), U.stars(q.d), extra);
+  A.head = (q, extra) => h('p', { class: 'qmeta' }, h('span', { class: 'cat' }, typeof q.sn === 'string' ? L(q.sn.slice(0, 140)) : U.sec(q.s)), U.stars(q.d), extra);
   const text = q => { const s = B(q.q); if (q.t !== 'gap' || !s.includes('___')) return md(s); const [a, ...r] = s.split('___'); return [md(a), h('span', { class: 'blank', role: 'img', 'aria-label': L('luka|blank') }, ' '), md(r.join('___'))]; };
   const HOW = { multi: 'Zaznacz wszystkie poprawne.|Select all that are correct.', pairs: 'Dotknij odpowiedzi pasującej do podświetlonego pola.|Tap the answer that matches the highlighted item.', order: 'Dotykaj pozycji we właściwej kolejności.|Tap the items in the right order.', line: 'Wskaż wiersz kodu.|Pick the line of code.', gap: 'Wpisz brakujący fragment.|Type the missing part.' };
   const stem = q => [h('h2', { class: 'qt', tabindex: -1 }, text(q)), q.claim ? h('p', { class: 'claim' }, h('small', {}, L('Czy to poprawna odpowiedź?|Is this the correct answer?')), h('b', {}, md(B(q.claim)))) : null, fig(q), q.c && q.t !== 'line' ? U.code(q.c, q.g) : null];
