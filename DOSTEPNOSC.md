@@ -30,7 +30,8 @@ Błędy WCAG w axe przed i po poprawkach: 511 → 0. Liczone łącznie na wszyst
 - Buzzer reaguje na samo naciśnięcie, bo liczy się czas. To celowy wyjątek (2.5.2).
 - Areny (tor, wzgórze, przeciąganie liny) są ozdobą. Punkty i miejsca są też napisane.
 - Okno pokoju z kodem QR pochodzi ze wspólnego silnika CappyRoom i ma osobny przegląd.
-- To pusta gra bez pytań. Przegląd zrobiono na pytaniach z `content/przyklad.txt`.
+- Pytania INF.02 są tylko po polsku, także w angielskiej wersji gry.
+- Strona główna, suwaki proporcji, rysunki INF.02 i kreator pytań powstały po przeglądzie axe z 2026-12-27. Sprawdzono je tylko własnym skryptem: nazwy pól, wielkość celów, kontrast i szerokość 320 px. Przegląd axe trzeba powtórzyć.
 
 ## Zgłaszanie problemów
 

@@ -1,40 +1,72 @@
-<!-- cappysoft.pl: NIE PUBLIKOWAĆ na stronie cappysoft.pl (decyzja właściciela). Pomiń przy dodawaniu aplikacji. -->
 # CappyVerSus
 
-**Pusta gra quizowa z kapibarami, bez pytań.** Dodajesz własne w zakładce „Pytania” albo robisz z niej nową grę. Ma wszystkie tryby, pokoje z telefonami (CappyRoom), kapibary, kapiboty, turniej, sezon klasy, postępy i edytor pytań.
+**Gra quizowa przed egzaminem zawodowym, z kapibarami.** Wybierasz zawód i grasz: w pojedynku, w drużynach, w turnieju albo całą klasą z telefonów (CappyRoom). Bez kont, także offline.
 
-**Otwórz:** https://app.cappysoft.pl/CappyVerSus/ albo `index.html` z dysku.
+| Zawód | Kwalifikacje | Adres |
+| --- | --- | --- |
+| Technik programista | INF.03 + INF.04 | https://app.cappysoft.pl/CappyVerSus/?zawod=programista |
+| Technik informatyk | INF.02 + INF.03 | https://app.cappysoft.pl/CappyVerSus/?zawod=informatyk |
+| Własny zestaw | pytania wpisane w grze | https://app.cappysoft.pl/CappyVerSus/?zawod=own |
 
-Przykład gotowej gry: [CappyVerSus Technik Programista](https://github.com/thecappiestsoft/CappyVerSus-Technik-Programista).
+Można też podać samą pulę, na przykład `?pula=inf02,inf03`. Na dysku wystarczy jeden plik: `dist/CappyVerSus.html`.
 
-## Nowa gra krok po kroku
+Pytania INF.02 są na razie tylko po polsku. Gra nie jest związana z CKE ani OKE, a pytania są własne.
 
-1. **Skopiuj folder** i nazwij go jak grę, np. `CappyVerSus-Chemia`.
-2. **`js/gra.js`**: nazwa, `id`, adres, działy i zakresy. Każde pole ma opis. `id` musi być inne w każdej grze, bo oddziela pokoje i dane w przeglądarce.
-3. **`content/1-pytania.txt`**: pytania. Wzory wszystkich rodzajów są w `content/przyklad.txt`. Można też pisać w zakładce „Pytania” w aplikacji i zapisać plik.
-4. **`icon.svg`** i `js/figures.js` (rysunki do pytań), jeśli są potrzebne. Kolory są zmiennymi na początku `css/app.css`.
-5. Zbuduj i sprawdź:
+## Co gdzie leży
+
+| Miejsce | Zawartość |
+| --- | --- |
+| `js/pakiety.js` | rejestr pakietów pytań i zawodów |
+| `content/inf02/*.txt` | pytania INF.02 |
+| `content/1-…6-*.txt`, `content/bank/` | pytania INF.03, INF.04 i wspólne |
+| `js/gen.js`, `js/gen-inf02.js` | pytania losowane, na przykład podsieci |
+| `js/figures.js`, `js/figures-inf02.js` | rysunki SVG |
+| `js/pakiety/*.js` | pliki zbudowane, nie zmieniać ręcznie |
+| `js/strona.js` | strona główna i wybór puli |
+
+## Nowy pakiet i nowy zawód
+
+1. Dopisz pakiet do `KV.PACKS` w `js/pakiety.js`: skrót, wersja, nazwa, działy i ich udział w egzaminie.
+2. Pytania wpisz do `content/<skrót>/1-nazwa.txt`. Nazwa pliku zaczyna się cyfrą.
+3. Dodaj `js/pakiety/<skrót>.js` do `index.html` i `gracz/index.html`.
+4. Zawód to jedna pozycja w `KV.PROFS` w tym samym pliku.
+5. Po zmianie pytań podnieś `version` pakietu.
 
 ```powershell
 node tools/build.js
-node tools/test.js
+```
+```powershell
 node tools/bundle.js
 ```
 
-6. **Opublikuj** cały folder pod adresem z pola `url`. Telefony wchodzą na `…/gracz/`.
-7. **Dopisz `id` do listy `APPS`** w `CappyRoom/dolacz/index.html`, żeby wspólna strona dołączania znała nową grę. Do tego czasu ustaw w `js/gra.js` pole `join: ''`: na rzutniku będzie wtedy adres gry.
+## Testy
 
-Żeby zobaczyć grę z przykładami, uruchom `node tools/build.js --przyklad`. Zwykłe `node tools/build.js` wraca do własnych pytań.
+| Polecenie | Co sprawdza |
+| --- | --- |
+| `node tools/test.js` | silnik, 47 trybów, zapis, przejęcie danych z dawnych gier |
+| `node tools/test.js pula=inf02,own` | te same tryby na wybranej puli |
+| `node tools/test-inf02.js` | generatory po 10 000 losowań i kompletność pakietów |
+| `node tools/test-kreator.js` | zapis i odczyt pytań z kreatora, wklejanie |
+| `node tools/check-code.js` | uruchamia kod z pytań |
+| `node tools/browser-test.js strona` | przeglądarka; inne części: ekrany, rodzaje, kreator, klasa, pojedynek, wersje, pliki |
+| `node tools/test-adresy.js <dawna gra> <przekierowanie>` | stare adresy i kody pokojów |
 
-## Ile pytań potrzeba
+Pytania, na które warto rzucić okiem przed lekcją: `content/inf02/NIEPEWNE.md`.
 
-Gra działa od kilku pytań, ale powtarza je. Rozsądny początek to 40 pytań i co najmniej 4 w każdym dziale. Kilka trybów wybiera pytanie według trudności, więc przydają się wszystkie trzy poziomy.
+## Kreator pytań
+
+Zakładka „Pytania”. Każdy rodzaj pytania ma formularz z podglądem, który można od razu rozwiązać. Działy dostają własne nazwy, a wiele pytań naraz da się wkleić z dokumentu lub arkusza. Kreator zapisuje ten sam tekst, który opisuje tabela „Zapis pytań”, więc pliki z dawnych gier działają. Kod: `js/kreator.js` (formularze) i `js/qwrite.js` (zapis i wklejanie).
+
+## Dawne gry
+
+Zapis z CappyVerSus i CappyVerSus Technik Programista przechodzi sam przy pierwszym otwarciu. Stare dane zostają w przeglądarce bez zmian, dopóki nie wybierzesz „Usuń wszystko”. Kody pokojów założonych w dawnej grze nadal działają.
 
 ## Zapis pytań
 
 | Początek wiersza | Znaczenie |
 | --- | --- |
-| `= dzial1` | dział dla kolejnych pytań |
+| `= sieci` | dział dla kolejnych pytań |
+| `= dzial1 \| Potop ¦ Deluge` | własny dział z nazwą (`dzial1`–`dzial8`) |
 | `? [2] Treść` | pytanie, w nawiasie trudność 1–3 |
 | `+` / `-` | dobra / zła odpowiedź; kilka `+` daje wielokrotny wybór |
 | `?P` / `?F` | zdanie prawdziwe / fałszywe |
@@ -45,18 +77,9 @@ Gra działa od kilku pytań, ale powtarza je. Rozsądny początek to 40 pytań i
 | `> tekst` | wyjaśnienie całego pytania |
 | `odpowiedź § tekst` | wyjaśnienie jednej odpowiedzi |
 | `polski ¦ english` | dwie wersje językowe |
+| `\§`, `\¦` | zwykły znak, a nie podział |
 | `@ https://adres\|tytuł\|title` | źródło dla kolejnych pytań |
-| `& nazwa` | rysunek z `js/figures.js` |
-
-## Poprawki silnika
-
-Silnik i jego testy są w projekcie CappyVerSus-Technik-Programista. Żeby przenieść nowsze poprawki do innej gry, uruchom w jego folderze:
-
-```powershell
-node tools/szablon.js ../CappyVerSus-Chemia --silnik
-```
-
-Nie zmienia to ustawień, pytań, rysunków, ikony ani README. Własnych zmian w pozostałych plikach `js/` i `css/` nie zachowuje.
+| `^ nazwa` | rysunek z `js/figures.js` albo `js/figures-inf02.js` |
 
 ## Ograniczenia
 
