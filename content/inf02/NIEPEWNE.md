@@ -1,0 +1,16 @@
+# INF.02: pytania do obejrzenia przez nauczyciela
+
+Obliczenia sprawdza `node tools/test-inf02.js`. Polecenia i część faktów porównano z pomocą systemu Windows, działaniem powłoki i dokumentacją. Poniższe pytania nie są błędne według naszej wiedzy, ale zależą od umowy, wersji albo interpretacji.
+
+| Pytanie | Dlaczego warto spojrzeć |
+|---|---|
+| Licencja OEM i przenoszenie systemu | Zależy od umowy, a w Unii Europejskiej także od orzecznictwa o odsprzedaży licencji. |
+| Kanały Wi-Fi 1, 6, 11 | W Europie bez nakładania działa też zestaw 1, 5, 9, 13 dla kanałów 20 MHz. Pytanie podaje tylko jeden poprawny zestaw. |
+| Zasilacz 550 W do zestawu 380 W | Zapas to dobra praktyka, a nie norma. |
+| WPA3 jako najlepszy wybór | W starszych arkuszach poprawną odpowiedzią bywa WPA2, bo WPA3 nie było na liście. |
+| WSUS jako rola serwera | Rola działa, ale Microsoft już jej nie rozwija. |
+| Kolory przewodów zasilacza ATX | Dotyczą standardowej wiązki, nowe zasilacze często mają czarne przewody. |
+| Rozplot par poniżej 13 mm | Wartość typowa dla kategorii 5e i wyższych, producent może podać mniejszą. |
+| Kolejność pomocy porażonemu | Zgodna z ogólnym schematem, ale warto porównać z bieżącymi wytycznymi. |
+| Jednostka danych warstwy transportowej: segment | Dla UDP mówi się o datagramie. |
+| Szybkość dysku SSD SATA, około 550 MB/s | Wartość praktyczna, nie z normy. |

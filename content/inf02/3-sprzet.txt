@@ -1,0 +1,155 @@
+# INF.02: podzespoły komputera (treść własna CappySoft)
+= sprzet
+? [1] Element oznaczony literą **A** to:
+^ i2-plyta
++ Gniazdo procesora § Rozpoznasz je po kwadratowej ramce z dźwignią, zwykle blisko gniazd pamięci.
+- Gniazdo pamięci RAM § Gniazda pamięci są długie i wąskie, z zatrzaskami.
+- Złącze PCI Express x16 § To długie złącze w dolnej części płyty.
+- Bateria CMOS § To srebrna moneta.
+? [1] Do czego służy złącze oznaczone literą **B**?
+^ i2-plyta
++ Do montażu karty graficznej § To długie złącze PCI Express x16 z zatrzaskiem na końcu.
+- Do pamięci RAM § Gniazda RAM są obok procesora i mają zatrzaski po bokach.
+- Do zasilania płyty § Zasilanie ma 24-stykową wtyczkę przy krawędzi.
+- Do dysku SATA § Złącze SATA jest małe, w kształcie litery L.
+? [2] Procesor bez nóżek, z płaskimi polami stykowymi, a nóżki są w gnieździe. Jaki to typ?
++ LGA § Uważaj na sprężynki w gnieździe: łatwo je zgiąć przy montażu.
+- PGA § Tam nóżki są na procesorze.
+- BGA § Tam układ jest przylutowany do płyty kulkami cyny.
+- DIP § To podłużny układ z nóżkami po dwóch stronach.
+? [2] Rysunek pokazuje spód procesora. Jaka to obudowa?
+^ i2-pga
++ PGA § Nóżki są na procesorze. Przed montażem dopasuj trójkąt w rogu do znaku na gnieździe.
+- LGA § Procesor LGA ma płaskie pola zamiast nóżek.
+- SODIMM § To format pamięci do laptopów.
+- M.2 § To format dysków i kart rozszerzeń.
+? [2] Dlaczego modułu DDR4 nie da się włożyć do gniazda DDR5?
+^ i2-dimm
++ Wycięcie jest w innym miejscu § Oba moduły DIMM mają po 288 styków, ale różnią się też napięciem i sygnałami.
+- DDR5 ma dwa razy dłuższy moduł § Długość jest praktycznie taka sama.
+- DDR4 ma styki tylko z jednej strony § Ma je po obu stronach.
+- Gniazdo DDR5 jest okrągłe § Jest podłużne, jak wcześniejsze.
+? [2] Kapi ma płytę z czterema gniazdami RAM i dwa moduły. Po co włożyć je w gniazda wskazane w instrukcji, zwykle A2 i B2?
++ Żeby działał tryb dwukanałowy § Każdy moduł pracuje wtedy na osobnym kanale.
+- Żeby podwoić pojemność § Pojemność to zawsze suma modułów.
+- Żeby obniżyć zużycie prądu o połowę § Nie ma takiego efektu.
+- Żeby działał procesor graficzny § Będzie działał i bez tego, tylko wolniej.
+? [2] Zestaw pobiera do 380 W. Jaki zasilacz będzie rozsądny?
++ 550 W § Zostaje zapas na skoki poboru, a zasilacz pracuje w wydajnym zakresie.
+- 300 W § Za słaby: komputer będzie się wyłączał.
+- 380 W § Bez zapasu na chwilowe skoki.
+- 1500 W § Zadziała, ale to zbędny koszt.
+? [2] Jaką wtyczkę przedstawia rysunek?
+^ i2-atx
++ ATX 24-pin, główne zasilanie płyty § Największa wtyczka zasilacza: dwa rzędy po 12 styków i zatrzask.
+- PCIe 8-pin § Ma tylko dwa rzędy po 4 styki.
+- Molex § Ma cztery duże styki w jednym rzędzie.
+- Zasilanie SATA § Jest płaskie, z 15 stykami.
+? [2] Który dysk najszybciej wczyta system?
++ SSD M.2 NVMe § Korzysta z linii PCI Express.
+- SSD SATA § Ogranicza go interfejs do około 550 MB/s.
+- HDD 7200 obr./min § Talerze i głowica mają długi czas dostępu.
+- Pendrive USB 2.0 § W praktyce poniżej 40 MB/s.
+? [2] Schemat pokazuje zapis bloków A i B na dwóch dyskach. Który to poziom RAID?
+^ i2-raid1
++ RAID 1 § Oba dyski mają te same bloki. Awaria jednego nie kasuje danych.
+- RAID 0 § Tam bloki są rozdzielone między dyski, bez kopii.
+- RAID 5 § Wymaga co najmniej trzech dysków i parzystości.
+- JBOD § Tam dyski są tylko połączone jeden za drugim.
+? [2] Trzy dyski po 2 TB pracują w RAID 5. Ile miejsca na dane zostaje?
++ 4 TB § Pojemność jednego dysku zajmuje parzystość.
+- 6 TB § Tyle byłoby w RAID 0.
+- 2 TB § Tyle byłoby przy trzech kopiach.
+- 3 TB § Parzystość zabiera cały jeden dysk, a nie połowę.
+?P [1] Przed włożeniem pamięci RAM trzeba odłączyć komputer od zasilania.
+> Napięcie czuwania 5 V jest na płycie nawet w wyłączonym komputerze.
+?F [1] Pasta termoprzewodząca powinna tworzyć jak najgrubszą warstwę.
+> Ma tylko wypełnić nierówności. Gruba warstwa gorzej odprowadza ciepło.
+?F [2] RAID 0 chroni dane przed awarią jednego dysku.
+> Bloki są rozdzielone między dyski, więc awaria jednego niszczy całość.
+?P [2] Opaska antystatyczna wyrównuje potencjał ciała i obudowy komputera.
+> Wyładowanie, którego nawet nie poczujesz, może uszkodzić układ.
+?F [2] 32-bitowy system bez rozszerzeń wykorzysta 16 GB pamięci RAM.
+> 32 bity adresują najwyżej 4 GiB.
+?P [2] Wyładowana bateria na płycie głównej może powodować utratę daty i ustawień UEFI.
+> To zwykle ogniwo CR2032, podobne do srebrnej monety.
+? [2] Które z tych złączy przesyłają **obraz**? (kilka)
++ HDMI § Przesyła obraz i dźwięk.
++ DisplayPort § Popularny w monitorach i kartach graficznych.
++ DVI § Starsze złącze obrazu.
+- SATA § Łączy dyski.
+- RJ-45 § Łączy z siecią.
+? [2] Co sprawdzisz, zanim dobierzesz procesor do posiadanej płyty? (kilka)
++ Typ gniazda § Procesor musi do niego pasować mechanicznie.
++ Listę obsługiwanych modeli i wersję UEFI § Nowszy procesor bywa obsługiwany dopiero po aktualizacji.
++ Pobór mocy procesora § Sekcja zasilania i chłodzenie muszą sobie poradzić.
+- Kolor obudowy § Nie ma wpływu na zgodność.
+? [2] Komputer po włączeniu nie wyświetla obrazu i wydaje serię dźwięków. Co może być przyczyną? (kilka)
++ Źle włożona pamięć RAM § Najczęstszy powód, zacznij od niego.
++ Uszkodzona lub niedociśnięta karta graficzna § POST nie znajduje urządzenia obrazu.
+- Brak dostępu do internetu § Test sprzętu odbywa się bez sieci.
+- Pełny dysk § Dźwięki pojawiają się przed odczytem systemu.
+?L [2] Moduły pamięci do laptopów mają format ___.
++ SO-DIMM | SODIMM | SO DIMM
+> Są mniej więcej o połowę krótsze od modułów DIMM.
+?L [1] Bateria podtrzymująca zegar na płycie głównej ma zwykle oznaczenie CR___.
++ 2032
+> 20 mm średnicy i 3,2 mm grubości.
+?L [2] RAID, który tylko dzieli dane między dyski i nie ma nadmiarowości, to RAID ___.
++ 0 | zero
+> Jest szybki, ale awaria jednego dysku oznacza utratę wszystkich danych.
+?D [2] Połącz numer z rysunku z nazwą złącza.
+^ i2-porty
+: 1 => HDMI
+: 2 => DisplayPort
+: 3 => VGA
+: 4 => USB typu A
+> Po kształcie: HDMI zwęża się po obu stronach, DisplayPort ma jeden ścięty róg, VGA ma trzy rzędy otworów, a USB typu A jest prostokątne.
+?D [2] Połącz podzespół z interfejsem, którym zwykle łączy się z płytą.
+: karta graficzna => PCI Express x16
+: dysk HDD => SATA
+: pamięć RAM => gniazdo DIMM
+: szybki dysk SSD => M.2
+> W M.2 zmieści się też SSD na SATA, więc przed zakupem sprawdź instrukcję płyty.
+?D [1] Połącz pamięć z jej cechą.
+: RAM => traci dane po wyłączeniu
+: SSD => przechowuje pliki bez ruchomych części
+: HDD => zapisuje na wirujących talerzach
+: cache => jest wbudowana w procesor
+> Im bliżej procesora, tym szybciej, ale i mniej miejsca.
+?D [2] Połącz kolor przewodu w standardowej wiązce zasilacza ATX z napięciem.
+: żółty => +12 V
+: czerwony => +5 V
+: pomarańczowy => +3,3 V
+: czarny => masa
+> Fioletowy to +5 V czuwania. W zasilaczach z czarnymi wiązkami kolorów nie ma, zostaje numer styku.
+?K [1] Ułóż montaż procesora z gniazdem LGA i chłodzeniem.
+1. otwarcie dźwigni i ramki gniazda
+2. włożenie procesora zgodnie ze znacznikiem
+3. zamknięcie ramki i dźwigni
+4. nałożenie pasty
+5. przykręcenie chłodzenia
+6. podłączenie wentylatora
+> Śruby dokręcaj na krzyż, po trochu.
+?K [2] Ułóż interfejsy od najwolniejszego.
+1. USB 2.0
+2. SATA III
+3. USB 3.2 Gen 2
+4. PCI Express 4.0 x4
+> Kolejno 480 Mb/s, 6 Gb/s, 10 Gb/s i około 64 Gb/s.
+?K [2] Ułóż pamięci od najszybszej do najwolniejszej.
+1. rejestry procesora
+2. pamięć cache
+3. pamięć RAM
+4. dysk SSD
+5. dysk HDD
+> Ta sama kolejność opisuje zwykle pojemność: od najmniejszej.
+?W [2] W zestawieniu części jedna nie pasuje do reszty. Który to wiersz?
+~
+Płyta: gniazdo AM5, pamięć DDR5
+Procesor: gniazdo AM5
+Pamięć: 2 x 16 GB DDR4
+Dysk: SSD M.2 NVMe
+~
++ 3
+> Płyta z pierwszego wiersza przyjmuje tylko DDR5.

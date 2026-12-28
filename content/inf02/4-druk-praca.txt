@@ -1,0 +1,156 @@
+# INF.02: drukarki i peryferia, BHP, prawo i organizacja pracy (treść własna CappySoft)
+= druk
+? [1] Która drukarka nanosi obraz tonerem, a potem utrwala go gorącym wałkiem?
++ Laserowa § Świeżo wydrukowana kartka jest ciepła.
+- Atramentowa § Rozpyla krople atramentu.
+- Igłowa § Uderza igłami przez taśmę barwiącą.
+- Termiczna § Podgrzewa specjalny papier i nie używa tonera.
+? [2] Na każdym wydruku laserowym w równych odstępach powtarza się ten sam mały ślad. Co jest najbardziej prawdopodobną przyczyną?
++ Uszkodzony lub zabrudzony bęben § Odstęp między śladami odpowiada obwodowi wałka lub bębna.
+- Wyschnięta dysza § To usterka drukarki atramentowej.
+- Zły sterownik portu § Dałby błędne znaki albo brak wydruku.
+- Za słabe Wi-Fi § Wpływa na przesłanie zadania, a nie na ślady.
+? [2] Tekst z drukarki laserowej rozmazuje się pod palcem. Który zespół sprawdzić najpierw?
++ Utrwalający § Toner nie został wtopiony w papier.
+- Laser § Tworzy obraz na bębnie, nie utrwala tonera.
+- Podajnik papieru § Odpowiada za pobieranie kartek.
+- Kartę sieciową § Nie wpływa na trwałość wydruku.
+? [2] Kapibarowo wysyła listy przewozowe na papierze samokopiującym. Która drukarka zrobi kopię na kolejnych warstwach?
++ Igłowa § Uderzenia igieł odciskają się na wszystkich warstwach.
+- Laserowa § Nie wywiera nacisku na papier.
+- Atramentowa § Atrament zostaje na pierwszej warstwie.
+- Sublimacyjna § Przenosi barwnik ciepłem na jedną powierzchnię.
+? [1] W jakich jednostkach podaje się rozdzielczość wydruku?
++ dpi § Liczba punktów na cal.
+- lm § To strumień świetlny, na przykład projektora.
+- Hz § To częstotliwość odświeżania.
+- cd/m² § To jasność (luminancja) monitora.
+? [2] Skan zdjęcia 10 × 15 cm ma być wydrukowany w tej samej wielkości i jakości 300 dpi. Jaka rozdzielczość skanowania wystarczy?
++ 300 dpi § Rozmiar się nie zmienia, więc tyle samo punktów na cal.
+- 75 dpi § Wydruk będzie rozmyty.
+- 1200 dpi § Plik będzie 16 razy większy bez widocznej korzyści.
+- 30 dpi § Obraz będzie nieczytelny.
+? [2] Projektor w jasnej sali daje blady obraz. Który parametr nowego projektora jest tu najważniejszy?
++ Jasność w lumenach § W zasłoniętej sali wystarczy mniej, w jasnej potrzeba kilku tysięcy lumenów.
+- Liczba portów USB § Nie zmienia jasności obrazu.
+- Waga § Ważna przy przenoszeniu.
+- Głośność wentylatora § Wpływa na wygodę, nie na obraz.
+?P [1] Drukarka termiczna nie potrzebuje tuszu ani tonera.
+> Barwnik jest w papierze, który ciemnieje pod wpływem ciepła. Dlatego paragony z czasem blakną.
+?F [2] Rozsypany toner najlepiej zebrać zwykłym domowym odkurzaczem.
+> Pył przechodzi przez zwykły filtr i wraca do powietrza. Potrzebny jest odkurzacz do tonera albo wilgotna, chłodna ściereczka.
+?P [2] Drukarka z własną kartą sieciową może drukować bez włączonego komputera pośredniczącego.
+> Komputery wysyłają zadania wprost na jej adres IP.
+? [2] Które czynności pomagają, gdy drukarka atramentowa zostawia białe paski? (kilka)
++ Uruchomienie czyszczenia głowic § Usuwa zaschnięty atrament, ale zużywa go trochę.
++ Wydruk testu dysz § Pokazuje, którego koloru brakuje.
+- Wymiana bębna § Bęben mają drukarki laserowe.
+- Podniesienie temperatury utrwalania § W drukarce atramentowej nie ma tego zespołu.
+?L [2] Popularny port drukowania bezpośrednio przez sieć (RAW) to TCP ___.
++ 9100
+> Tak system wysyła zadania na adres IP drukarki.
+?L [2] W przestrzeni barw używanej przez drukarki litera K w skrócie CMYK oznacza kolor ___.
++ czarny | black
+> K pochodzi od angielskiego key. Pozostałe to cyjan, magenta i żółty.
+?D [1] Połącz drukarkę z materiałem eksploatacyjnym.
+: laserowa => toner
+: atramentowa => tusz
+: igłowa => taśma barwiąca
+: 3D (FDM) => filament
+> Zły materiał może trwale uszkodzić urządzenie, więc sprawdzaj oznaczenie modelu.
+?D [2] Połącz numer z rysunku drukarki laserowej z nazwą części.
+^ i2-laser
+: 1 => laser
+: 2 => bęben światłoczuły
+: 3 => pojemnik z tonerem
+: 4 => wałki utrwalające
+> Wałki są na końcu drogi papieru i są gorące. Poczekaj, aż ostygną, zanim wyjmiesz zaciętą kartkę.
+?D [2] Połącz parametr monitora z jednostką.
+: jasność => cd/m²
+: czas reakcji => ms
+: odświeżanie => Hz
+: przekątna => cale
+> Czas reakcji w milisekundach nie mówi nic o odświeżaniu w hercach.
+?K [3] Ułóż etapy wydruku laserowego.
+1. naładowanie bębna
+2. naświetlenie laserem
+3. naniesienie tonera
+4. przeniesienie na papier
+5. utrwalenie
+> Po wszystkim bęben jest czyszczony z resztek tonera.
+?K [2] W drukarce laserowej zacięła się kartka. Ułóż bezpieczne kroki.
+1. wyłączenie drukarki i odłączenie zasilania
+2. odczekanie, aż wałki ostygną
+3. otwarcie klapy
+4. powolne wyjęcie papieru w kierunku jego ruchu
+5. zamknięcie klapy i wydruk próbny
+> Szarpnięta kartka rwie się, a resztki blokują czujnik.
+= praca
+? [1] Kabel zasilacza ma przetartą izolację. Co zrobić najpierw?
++ Odłączyć zasilanie i zgłosić uszkodzenie § Najpierw wyłącz obwód, jeśli nie da się bezpiecznie wyjąć wtyczki.
+- Owinąć go taśmą biurową § Taśma biurowa nie jest izolacją.
+- Pracować dalej ostrożnie § Grozi porażeniem i pożarem.
+- Przesunąć kabel pod dywan § Uszkodzenie nadal jest, a do tego nie widać go.
+? [2] Które polecenie wydane pracownikowi serwisu jest **niezgodne** z zasadami bezpiecznej pracy?
++ Otwórz zasilacz zaraz po odłączeniu i dotknij kondensatorów § Kondensatory trzymają groźny ładunek jeszcze po odłączeniu.
+- Załóż opaskę antystatyczną przy montażu RAM § To dobra praktyka.
+- Odłącz komputer przed zdjęciem obudowy § To podstawowa zasada.
+- Poczekaj, aż ostygnie radiator § Chroni przed oparzeniem.
+? [2] Co zrobić ze zużytymi komputerami z pracowni?
++ Oddać do punktu zbierania elektrośmieci § Zawierają metale i substancje, które nie mogą trafić do zwykłego kosza.
+- Wyrzucić do zmieszanych § Jest to zabronione.
+- Zostawić przy śmietniku § To też nielegalne pozbywanie się odpadu.
+- Wrzucić do pojemnika na metal § Elektrośmieci zbiera się osobno.
+? [2] Netto za montaż sieci to 800 zł, a stawka VAT wynosi 23%. Ile zapłaci klient brutto?
++ 984 zł § 800 · 1,23 = 984.
+- 823 zł § Dodano 23 zł, a nie 23%.
+- 616 zł § Podatek odjęto, zamiast dodać.
+- 1040 zł § Doliczono 30%.
+? [3] Kosztorys: 40 m kabla po 3 zł, 4 gniazda po 20 zł i 5 godzin pracy po 60 zł. Ile wynosi suma netto?
++ 500 zł § 120 + 80 + 300.
+- 200 zł § To same materiały.
+- 420 zł § Pominięto gniazda.
+- 380 zł § Pominięto kabel.
+?P [1] Monitor powinien stać bokiem do okna, a nie na jego tle.
+> Mniej odblasków i mniejszy kontrast między ekranem a otoczeniem.
+?F [2] Znak CE oznacza, że urząd zbadał każdy egzemplarz urządzenia.
+> To deklaracja producenta, że wyrób spełnia wymagania Unii Europejskiej.
+?P [2] Lista osób z numerami telefonów to dane osobowe.
+> Pozwala rozpoznać konkretne osoby, więc podlega RODO.
+? [2] Co wskazuje, że to stanowisko jest źle ustawione? (kilka)
+^ i2-stanowisko
++ Ekran wyraźnie powyżej linii wzroku § Górna krawędź powinna być najwyżej na wysokości oczu.
++ Stopy nie dotykają podłogi § Trzeba obniżyć krzesło albo dać podnóżek.
+- Krzesło ma oparcie § To akurat dobrze.
+- Klawiatura leży na biurku § Ważne, by przed nią było miejsce na nadgarstki.
+? [1] Jakie zachowania pomagają zespołowi serwisu? (kilka)
++ Jasny podział zadań § Każdy wie, za co odpowiada.
++ Zapisywanie ustaleń § Łatwiej wrócić do decyzji.
+- Ukrywanie problemów do końca prac § Późno wykryty problem kosztuje najwięcej.
+- Zmiana planu bez informowania innych § Prowadzi do pracy na darmo.
+?L [1] Ogólny numer alarmowy w Unii Europejskiej to ___.
++ 112
+> Podaj, co się stało i gdzie, i nie rozłączaj się pierwszy.
+?L [2] Do gaszenia urządzenia pod napięciem użyj gaśnicy śniegowej, wypełnionej gazem o wzorze ___.
++ CO2 | CO₂
+> Nie zostawia osadu. Nie dotykaj dyszy, bo jest bardzo zimna.
+?D [2] Połącz wartość z tym, co oznacza w kosztorysie.
+: netto => kwota bez podatku
+: VAT => podatek
+: brutto => kwota z podatkiem
+: marża => zysk w cenie sprzedaży
+> Brutto = netto + VAT.
+?K [2] Ułóż pomoc osobie, którą poraził prąd.
+1. odłączenie prądu
+2. sprawdzenie przytomności i oddechu
+3. wezwanie pomocy
+4. resuscytacja, jeśli nie oddycha
+> Nie dotykaj osoby, dopóki płynie prąd.
+?K [2] Ułóż etapy zlecenia budowy małej sieci.
+1. rozmowa o potrzebach
+2. projekt i kosztorys
+3. akceptacja klienta
+4. montaż
+5. testy
+6. przekazanie dokumentacji
+> Zmiana w projekcie jest tania, a po montażu kosztowna.

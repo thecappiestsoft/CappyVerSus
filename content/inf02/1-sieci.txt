@@ -1,0 +1,441 @@
+# INF.02: sieci komputerowe (treść własna CappySoft)
+= sieci
+? [1] Pracownia w Kapibarowie ma 24 komputery. Które urządzenie połączy je kablami w jedną sieć lokalną?
++ Przełącznik § Ma wiele portów i kieruje ramki do właściwego urządzenia.
+- Konwerter mediów § Zamienia tylko sygnał, na przykład ze światłowodu na skrętkę.
+- Modem § Łączy z operatorem, a nie komputery ze sobą.
+- Zasilacz UPS § Podtrzymuje zasilanie.
+? [1] Które urządzenie przekazuje pakiety między **różnymi** sieciami na podstawie adresów IP?
++ Router § Wybiera trasę według tablicy routingu.
+- Koncentrator § Powiela sygnał na wszystkie porty i nie zna adresów.
+- Przełącznik warstwy 2 § Kieruje ramki według adresów MAC w obrębie jednej sieci.
+- Panel krosowy § To tylko uporządkowane gniazda kabli.
+? [2] Na jakiej podstawie zwykły przełącznik warstwy 2 decyduje, do którego portu wysłać ramkę?
++ Adresu MAC odbiorcy § Porównuje go z tablicą adresów MAC, którą sam buduje.
+- Adresu IP odbiorcy § To robi router albo przełącznik warstwy 3.
+- Numeru portu TCP § Tym zajmuje się warstwa transportowa.
+- Nazwy komputera § Nazwy tłumaczy DNS, zanim ramka powstanie.
+? [2] Kapi podłącza trzy komputery do **koncentratora**. Ile domen kolizyjnych powstanie?
++ 1 § Koncentrator powiela sygnał wszędzie, więc wszyscy dzielą jedno medium.
+- 3 § Tyle byłoby przy przełączniku.
+- 0 § Przy wspólnym medium kolizje są możliwe.
+- 4 § Port koncentratora nie tworzy osobnej domeny.
+? [2] Ile domen kolizyjnych pokazuje schemat?
+^ i2-domeny
++ 4 § Każdy używany port przełącznika to osobna domena: trzy komputery i koncentrator z całą swoją grupą.
+- 1 § Przełącznik rozdziela domeny kolizyjne.
+- 5 § Dwa komputery przy koncentratorze dzielą jedną domenę.
+- 6 § Komputery przy koncentratorze i ich łącza tworzą razem jedną domenę.
+? [2] Ile domen rozgłoszeniowych ma ta sieć, jeśli nie skonfigurowano VLAN-ów?
+^ i2-domeny
++ 1 § Przełącznik i koncentrator przepuszczają rozgłoszenia. Zatrzymuje je dopiero router albo podział na VLAN-y.
+- 2 § Koncentrator nie dzieli domeny rozgłoszeniowej.
+- 4 § To liczba domen kolizyjnych.
+- 5 § Komputery nie tworzą własnych domen rozgłoszeniowych.
+? [1] Jak nazywa się topologia fizyczna z rysunku?
+^ gwiazda
++ Gwiazda § Każdy komputer ma własny kabel do urządzenia centralnego. W szkole poznasz ją po wiązce kabli zbiegających się w szafie.
+- Magistrala § Tam wszyscy dzielą jeden wspólny kabel.
+- Pierścień § Tam każde urządzenie łączy się z dwoma sąsiadami.
+- Siatka § Tam urządzenia mają po kilka bezpośrednich połączeń.
+? [1] Jak nazywa się topologia fizyczna pokazana na schemacie?
+^ i2-magistrala
++ Magistrala § Wszystkie komputery wiszą na jednym kablu z terminatorami na końcach. Dziś spotkasz ją głównie w starych sieciach koncentrycznych.
+- Pierścień § Kabel z rysunku nie tworzy zamkniętego obwodu.
+- Gwiazda § Brakuje urządzenia centralnego.
+- Pełna siatka § Komputery nie mają połączeń każdy z każdym.
+? [2] Pełna siatka łączy każdy router z każdym. Ile łączy trzeba położyć dla 5 routerów?
++ 10 § n · (n − 1) / 2 = 5 · 4 / 2.
+- 5 § Tyle wystarczy na pierścień.
+- 20 § Każde łącze policzono dwa razy.
+- 4 § Tyle wystarczy na gwiazdę z jednym routerem w środku.
+? [1] Jaki adres IPv4 ma zawsze własny komputer w pętli zwrotnej (loopback)?
++ `127.0.0.1` § Pakiet nie opuszcza komputera, więc tak sprawdza się samą obsługę TCP/IP.
+- `192.168.0.1` § To adres prywatny, często nadawany bramie.
+- `255.255.255.255` § To rozgłoszenie w sieci lokalnej.
+- `0.0.0.1` § Tego adresu nie używa się do pętli.
+? [1] Komputer dostał adres `169.254.18.7`. Co to najczęściej znaczy?
++ Nie odpowiedział serwer DHCP § System sam przydzielił sobie adres APIPA.
+- Komputer ma adres publiczny § Zakres 169.254.0.0/16 działa tylko w lokalnym łączu.
+- Adres nadano ręcznie jako bramę § Bramy nie ustawia się w tym zakresie.
+- Serwer DNS nie zna nazwy § DNS nie przydziela adresów.
+? [2] Które adresy należą do zakresów **prywatnych** IPv4? (kilka)
++ `10.20.30.40` § Zakres 10.0.0.0/8.
++ `172.20.1.5` § Zakres 172.16.0.0/12, czyli od 172.16 do 172.31.
++ `192.168.77.3` § Zakres 192.168.0.0/16.
+- `172.40.1.5` § Drugi oktet jest większy niż 31.
+- `192.169.1.1` § Prywatny jest tylko początek 192.168.
+? [2] Serwer ma adres `10.0.0.5/24`, a drukarka `10.0.1.9/24`. Co jest potrzebne, żeby się komunikowały?
++ Router § To dwie różne sieci: 10.0.0.0/24 i 10.0.1.0/24.
+- Dłuższy kabel § Problemem jest adresacja, a nie długość.
+- Drugi przełącznik § Przełącznik warstwy 2 nie łączy różnych sieci IP.
+- Serwer DNS § Nazwy nie mają tu znaczenia.
+? [1] Do czego służy brama domyślna w ustawieniach karty sieciowej?
++ Przyjmuje pakiety kierowane poza własną sieć § To adres routera w tej samej podsieci.
+- Tłumaczy nazwy na adresy § Tym zajmuje się DNS.
+- Przydziela adresy komputerom § To rola DHCP.
+- Szyfruje ruch w sieci § Do tego służy na przykład VPN.
+? [1] Ile bitów ma adres IPv6?
++ 128 § Osiem grup po 16 bitów.
+- 32 § Tyle ma IPv4.
+- 48 § Tyle ma adres MAC.
+- 64 § Tyle ma zwykle część określająca sieć.
+? [2] Jak najkrócej zapisać adres `2001:0db8:0000:0000:0000:0000:0000:0012`?
++ `2001:db8::12` § Zera na początku grup można pominąć, a jeden ciąg grup zerowych zastąpić ::.
+- `2001:db8:0:12` § Bez :: adres musi mieć osiem grup.
+- `2001:db8::0012::` § Znak :: może wystąpić tylko raz.
+- `2001:db8::12:0` § To inny adres: ostatnia grupa to 0.
+? [2] Który adres IPv6 jest adresem lokalnym łącza (link-local)?
++ `fe80::1c2d` § Zakres fe80::/10. Host tworzy go sam na każdym interfejsie.
+- `::1` § To pętla zwrotna.
+- `2001:db8::7` § To zakres przeznaczony do przykładów w dokumentacji.
+- `ff02::1` § To adres grupowy (multicast).
+? [2] Który rodzaj transmisji **nie istnieje** w IPv6?
++ Broadcast § Zastępuje go multicast, na przykład ff02::1 dla wszystkich węzłów w łączu.
+- Unicast § Jeden nadawca, jeden odbiorca: istnieje.
+- Multicast § Istnieje i jest często używany.
+- Anycast § Istnieje: odbiera najbliższe urządzenie z grupy.
+? [1] Który protokół automatycznie nadaje komputerom adres IP, maskę i bramę?
++ DHCP § Komputer dostaje dzierżawę na określony czas.
+- DNS § Tłumaczy nazwy na adresy.
+- FTP § Przesyła pliki.
+- SMTP § Wysyła pocztę.
+? [2] Dyrekcja chce, żeby drukarka zawsze dostawała ten sam adres z serwera DHCP. Co trzeba ustawić?
++ Rezerwację dla adresu MAC drukarki § Serwer rozpoznaje kartę po MAC i daje jej stały adres.
+- Krótszą dzierżawę § Adres będzie odnawiany częściej, ale nadal może się zmienić.
+- Wykluczenie całej puli § Wtedy nikt nie dostanie adresu.
+- Rekord MX § To wpis DNS dla poczty.
+? [2] Jaki protokół zamienia znany adres IPv4 na adres MAC w sieci lokalnej?
++ ARP § Pyta rozgłoszeniem: kto ma ten adres IP?
+- RARP § Działa w drugą stronę.
+- ICMP § Przenosi komunikaty diagnostyczne.
+- NAT § Podmienia adresy IP na routerze.
+? [2] W jakim rekordzie DNS zapisuje się serwer pocztowy domeny?
++ MX § Podaje nazwę serwera poczty i jego priorytet.
+- A § Wiąże nazwę z adresem IPv4.
+- CNAME § To alias innej nazwy.
+- PTR § Służy do zamiany adresu na nazwę.
+? [2] Cała szkoła wychodzi do internetu jednym adresem publicznym. Który mechanizm to umożliwia?
++ NAT z translacją portów § Router odróżnia połączenia po numerach portów.
+- STP § Usuwa pętle między przełącznikami.
+- VLAN § Dzieli sieć lokalną na części.
+- DHCP § Rozdaje adresy w sieci lokalnej.
+? [2] Na stronie działa certyfikat, a przeglądarka łączy się z domyślnym portem HTTPS. Który to port?
++ 443 § HTTP bez szyfrowania używa portu 80.
+- 80 § To port HTTP.
+- 22 § To port SSH.
+- 8443 § Bywa używany, ale nie jest domyślny.
+? [2] Trzeba zdalnie zarządzać przełącznikiem przez konsolę tekstową tak, by nikt nie podsłuchał hasła. Co wybrać?
++ SSH § Szyfruje całą sesję.
+- Telnet § Przesyła wszystko, także hasło, jawnym tekstem.
+- TFTP § Przesyła pliki, bez logowania i szyfrowania.
+- HTTP § Nie szyfruje danych.
+? [3] Wysłanie pliku przez TCP trwa, a rozmowa głosowa idzie przez UDP. Dlaczego do głosu wybiera się UDP?
++ Mniejsze opóźnienie jest ważniejsze niż odzyskanie każdego pakietu § Spóźniony fragment głosu i tak byłby bezużyteczny.
+- UDP gwarantuje kolejność pakietów § Tego nie robi, to cecha TCP.
+- UDP szyfruje rozmowę § Szyfrowanie zapewniają inne protokoły.
+- TCP nie działa w sieci bezprzewodowej § Działa normalnie.
+? [2] Po co na przełączniku dzieli się porty na VLAN-y?
++ Żeby rozdzielić ruch grup na osobne domeny rozgłoszeniowe § Na przykład pracownia i sekretariat na jednym przełączniku.
+- Żeby podwoić prędkość portów § VLAN nie zmienia prędkości łącza.
+- Żeby zastąpić okablowanie § Kable nadal są potrzebne.
+- Żeby przydzielać adresy IP § To zadanie DHCP.
+? [3] Jak nazywa się port przełącznika, który przenosi ramki **wielu** VLAN-ów do drugiego przełącznika?
++ Port trunk § Ramki mają znaczniki 802.1Q z numerem VLAN-u.
+- Port dostępowy § Należy do jednego VLAN-u i trafia do komputera.
+- Port konsolowy § Służy do konfiguracji urządzenia.
+- Port lustrzany § Kopiuje ruch do analizy.
+? [3] Dwa przełączniki połączono dwoma kablami i sieć stanęła od nadmiaru rozgłoszeń. Który protokół temu zapobiega?
++ STP § Wykrywa pętlę i blokuje nadmiarowe łącze do czasu awarii.
+- OSPF § To protokół routingu.
+- SNMP § Służy do monitorowania urządzeń.
+- NTP § Synchronizuje czas.
+? [3] W tablicy routera są trasy do `10.1.0.0/16` i `10.1.5.0/24`. Którą wybierze pakiet do `10.1.5.77`?
++ `10.1.5.0/24` § Wygrywa najdłuższe dopasowanie, czyli najbardziej szczegółowa trasa.
+- `10.1.0.0/16` § Też pasuje, ale jest mniej szczegółowa.
+- Obie po kolei § Router wybiera jedną najlepszą trasę.
+- Trasę domyślną § Używa się jej dopiero, gdy nic innego nie pasuje.
+? [2] Jaka jest największa długość segmentu skrętki dla Ethernetu 1000BASE-T?
++ 100 m § Razem z kablami krosowymi po obu stronach.
+- 50 m § To za mało, norma pozwala na więcej.
+- 185 m § To limit cienkiego kabla koncentrycznego 10BASE2.
+- 500 m § To limit grubego koncentryka 10BASE5.
+? [2] Która kategoria skrętki obsłuży 10 Gb/s na pełnych 100 m?
++ 6A § Ma pasmo 500 MHz i utrzymuje 10 Gb/s na całym dystansie.
+- 5e § Przewidziana dla 1 Gb/s.
+- 5 § Przewidziana dla 100 Mb/s i starszych sieci.
+- 3 § To kabel do telefonu i Ethernetu 10 Mb/s.
+? [2] Co oznacza symbol **U/FTP** na skrętce?
++ Każda para ma własny ekran z folii, a całość nie ma ekranu § Litera przed ukośnikiem opisuje ekran całego kabla.
+- Cały kabel ma ekran z siatki § Wtedy na początku stałoby S.
+- Kabel nie ma żadnego ekranu § To U/UTP.
+- Kabel jest światłowodem § Światłowody opisuje się inaczej, na przykład OM4 lub OS2.
+? [1] Jaki wtyk zaciska się na skrętce komputerowej?
++ 8P8C (RJ-45) § Ma osiem styków i plastikowy zatrzask.
+- RJ-11 § Jest węższy, używany w telefonach.
+- BNC § Złącze kabla koncentrycznego.
+- LC § Złącze światłowodowe.
+? [2] Wtyk na rysunku widzisz od strony styków: zatrzask jest z tyłu, a kabel wychodzi w dół. Według jakiej sekwencji ułożono żyły?
+^ i2-t568b
++ T568B § Zaczyna się od pary pomarańczowej, a zielona zajmuje styki 3 i 6.
+- T568A § Zaczyna się od pary zielonej.
+- Kabel konsolowy § Tam kolejność żył po drugiej stronie jest odwrócona.
+- USOC § To układ telefoniczny z parami zagnieżdżonymi.
+? [2] Jednomodowy światłowód ma od wielomodowego:
++ Cieńszy rdzeń i większy zasięg § Rdzeń ma około 9 µm, więc światło biegnie jednym modem na kilometry.
+- Grubszy rdzeń i mniejszy zasięg § To opis światłowodu wielomodowego.
+- Rdzeń z miedzi § Rdzeń jest ze szkła.
+- Zawsze niebieską diodę zamiast lasera § W jednomodowych stosuje się lasery.
+? [2] Jakie urządzenie znajdzie **miejsce** przerwania światłowodu na kilkukilometrowym odcinku?
++ Reflektometr optyczny (OTDR) § Wysyła impuls i mierzy, po jakim czasie wraca odbicie.
+- Multimetr § Mierzy wielkości elektryczne.
+- Prosty tester skrętki § Sprawdza ciągłość żył miedzianych.
+- Analizator widma Wi-Fi § Pokazuje zajętość kanałów radiowych.
+? [1] Do czego służy narzędzie uderzeniowe (KRONE)?
++ Do wciskania żył w złącza gniazd i paneli § Jednym ruchem wciska żyłę i ucina nadmiar.
+- Do zaciskania wtyków 8P8C § Do tego jest zaciskarka.
+- Do spawania światłowodu § Do tego służy spawarka.
+- Do mierzenia napięcia § To zadanie multimetru.
+? [2] Które kanały Wi-Fi 2,4 GHz o szerokości 20 MHz w Europie **nie nachodzą** na siebie?
++ 1, 6, 11 § Dzieli je po pięć numerów, czyli 25 MHz.
+- 1, 2, 3 § Sąsiednie kanały mocno się pokrywają.
+- 3, 5, 7 § Dzielą je tylko dwa numery.
+- 6, 8, 10 § Też leżą zbyt blisko siebie.
+? [1] Które zabezpieczenie Wi-Fi wybrać z listy w nowym punkcie dostępowym?
++ WPA3 § Najnowsze. Gdy starsze urządzenia go nie znają, wybierz WPA2 z AES.
+- WEP § Da się go złamać w kilka minut.
+- WPA z TKIP § Jest przestarzałe.
+- Sieć otwarta § Nie szyfruje ruchu hasłem.
+? [2] Jak nazywa się norma Wi-Fi 6?
++ IEEE 802.11ax § Działa w pasmach 2,4 i 5 GHz, a odmiana 6E także w 6 GHz.
+- IEEE 802.11ac § To Wi-Fi 5.
+- IEEE 802.11n § To Wi-Fi 4.
+- IEEE 802.3ab § To Ethernet 1000BASE-T.
+? [1] Co rozsyła punkt dostępowy, żeby telefon pokazał nazwę sieci na liście?
++ SSID § To nazwa sieci bezprzewodowej.
+- Klucz WPA § Klucza nigdy się nie rozgłasza.
+- Adres bramy § Telefon poznaje go dopiero po połączeniu.
+- Tablicę routingu § Punkt dostępowy jej nie rozsyła.
+?P [1] Adres MAC ma 48 bitów i zapisuje się go szesnastkowo.
+> To sześć bajtów, na przykład 02:4B:41:50:49:01.
+?F [1] Dwa komputery w tej samej sieci lokalnej mogą bez problemu używać tego samego adresu IP.
+> Powstaje konflikt adresów i oba tracą łączność lub działają z przerwami.
+?F [2] Przełącznik warstwy 2 zatrzymuje rozgłoszenia między swoimi portami.
+> Wysyła je na wszystkie porty tego samego VLAN-u. Rozgłoszenia zatrzymuje router.
+?P [2] Światłowód jest odporny na zakłócenia elektromagnetyczne.
+> Sygnałem jest światło, więc silnik czy świetlówka obok kabla mu nie przeszkadza.
+?F [1] Protokół Telnet szyfruje hasło podczas logowania.
+> Wszystko idzie jawnym tekstem. Bezpiecznym następcą jest SSH.
+?P [2] W pracy w pełnym dupleksie urządzenie może w tej samej chwili nadawać i odbierać.
+> Dlatego na łączu przełącznik–komputer kolizje już nie występują.
+?F [2] Ukrycie nazwy sieci (SSID) wystarcza jako zabezpieczenie Wi-Fi.
+> Nazwę da się odczytać z ruchu innych urządzeń. Chroni dopiero szyfrowanie i silne hasło.
+?P [2] Pasmo 5 GHz ma zwykle mniejszy zasięg za ścianami niż 2,4 GHz.
+> Fale o wyższej częstotliwości są mocniej tłumione przez przeszkody.
+?P [3] Dwie sieci IP na jednym przełączniku bez VLAN-ów nadal należą do jednej domeny rozgłoszeniowej.
+> Podział adresów nie dzieli domeny rozgłoszeniowej. Robi to router albo VLAN.
+?F [2] Adres `192.168.10.255/24` można nadać komputerowi.
+> To adres rozgłoszeniowy tej podsieci.
+?P [3] Adres `192.168.10.255/23` można nadać komputerowi.
+> Przy /23 podsieć obejmuje 192.168.10.0–192.168.11.255, więc ten adres leży w środku.
+?P [1] Serwer DNS zamienia nazwę strony na adres IP.
+> Bez niego trzeba by wpisywać adresy liczbowe.
+? [2] Co zapewnia protokół TCP, a czego **nie** zapewnia UDP? (kilka)
++ Potwierdzanie odbioru § Odbiorca potwierdza dane numerami.
++ Ponowne wysyłanie zgubionych segmentów § TCP wykrywa braki i wysyła je jeszcze raz.
++ Nawiązanie połączenia przed wysłaniem danych § Służy do tego uzgadnianie w trzech krokach.
+- Numery portów § Mają je oba protokoły.
+- Szyfrowanie treści § Żaden z nich nie szyfruje.
+? [2] Które protokoły służą do **odbierania** poczty przez program pocztowy? (kilka)
++ IMAP § Poczta zostaje na serwerze i jest widoczna na wielu urządzeniach.
++ POP3 § Zwykle pobiera wiadomości na komputer.
+- SMTP § Służy do wysyłania.
+- SNMP § Monitoruje urządzenia sieciowe.
+? [2] Które polecenia pomagają znaleźć miejsce problemu z łącznością? (kilka)
++ `ping` § Sprawdza, czy host odpowiada i z jakim opóźnieniem.
++ `tracert` § Pokazuje kolejne routery na trasie.
++ `nslookup` § Sprawdza, czy działa zamiana nazw na adresy.
+- `chkdsk` § Sprawdza dysk.
+- `gpupdate` § Odświeża zasady grupy.
+? [2] Które protokoły routingu są **dynamiczne**, czyli same wymieniają trasy? (kilka)
++ OSPF § Protokół stanu łącza, używany wewnątrz jednej organizacji.
++ RIP § Prosty, liczy tylko liczbę przeskoków.
++ BGP § Łączy sieci operatorów w internecie.
+- DHCP § Przydziela adresy.
+- ARP § Zamienia IP na MAC.
+? [3] Które cechy ma światłowód w porównaniu ze skrętką? (kilka)
++ Większy zasięg bez wzmacniania § Tłumienie światła w szkle jest niewielkie.
++ Odporność na zakłócenia § Światło nie reaguje na pole elektromagnetyczne.
+- Możliwość zasilania urządzeń przez PoE § PoE wymaga żył miedzianych.
+- Dowolnie ciasne zginanie § Zbyt mały promień gięcia gubi światło lub łamie włókno.
+?L [1] Usługa SSH domyślnie nasłuchuje na porcie ___.
++ 22
+> Telnet używa portu 23.
+?L [1] Usługa DNS domyślnie nasłuchuje na porcie ___.
++ 53
+> Zwykłe zapytania idą przez UDP, a duże odpowiedzi przez TCP.
+?L [2] Zdalny pulpit Windows (RDP) domyślnie używa portu ___.
++ 3389
+> Nie wystawiaj go wprost do internetu. Użyj VPN.
+?L [1] Maska `255.255.255.0` w zapisie skróconym to /___.
++ 24
+> Trzy pełne oktety to 3 · 8 = 24 jedynki.
+?L [2] Pętlę zwrotną IPv6 zapisuje się najkrócej jako ___.
++ ::1
+> To odpowiednik adresu 127.0.0.1.
+?L [2] Adres MAC rozgłoszeniowy składa się z samych cyfr szesnastkowych ___.
++ F
+> FF:FF:FF:FF:FF:FF odbierają wszystkie karty w sieci lokalnej.
+?L [2] W Windows pełną konfigurację kart, z adresem MAC i serwerem DHCP, pokazuje polecenie `ipconfig ___`.
++ /all | -all
+> Bez przełącznika widać tylko adres, maskę i bramę.
+?L [2] Kapi chce wyczyścić pamięć podręczną DNS w Windows. Wpisuje `ipconfig ___`.
++ /flushdns | -flushdns
+> Pomaga, gdy strona zmieniła adres, a komputer pamięta stary.
+?L [2] Tablicę zamian adresów IP na MAC w Windows pokazuje polecenie `___ -a`.
++ arp
+> Znajdziesz w niej urządzenia, z którymi komputer niedawno rozmawiał.
+?L [2] Standard ramek ze znacznikiem VLAN to IEEE ___.
++ 802.1Q | 802.1q
+> Znacznik ma cztery bajty i zawiera numer VLAN-u.
+?L [3] Trasa domyślna w IPv4 ma postać `0.0.0.0/___`.
++ 0
+> Pasuje do każdego adresu, więc używa się jej na końcu.
+?L [2] Zasilanie urządzeń przez skrętkę oznacza się skrótem ___.
++ PoE | Power over Ethernet
+> Tak zasila się kamery i punkty dostępowe, bez gniazdka obok.
+?D [1] Połącz usługę z jej domyślnym portem.
+: HTTP => 80
+: HTTPS => 443
+: SSH => 22
+: SMTP => 25
+> Numery portów poniżej 1024 to porty dobrze znane.
+?D [2] Połącz protokół z zadaniem.
+: DHCP => przydziela adresy
+: DNS => zamienia nazwy na adresy
+: NTP => synchronizuje zegary
+: SNMP => monitoruje urządzenia
+> Wszystkie cztery działają zwykle w tle, dlatego ich awaria bywa myląca.
+?D [2] Połącz warstwę modelu ISO/OSI z jednostką danych.
+: transportowa => segment
+: sieciowa => pakiet
+: łącza danych => ramka
+: fizyczna => bit
+> Każda warstwa pakuje dane z warstwy wyższej do własnej koperty.
+?D [2] Połącz urządzenie z warstwą modelu ISO/OSI, w której głównie pracuje.
+: koncentrator => fizyczna
+: przełącznik => łącza danych
+: router => sieciowa
+> Koncentrator zna tylko sygnał, przełącznik adresy MAC, a router adresy IP.
+?D [2] Połącz rekord DNS z jego treścią.
+: A => adres IPv4
+: AAAA => adres IPv6
+: CNAME => alias innej nazwy
+: MX => serwer poczty
+> AAAA, bo adres IPv6 jest cztery razy dłuższy od IPv4.
+?D [2] Połącz nazwę Wi-Fi z normą.
+: Wi-Fi 4 => 802.11n
+: Wi-Fi 5 => 802.11ac
+: Wi-Fi 6 => 802.11ax
+> Numery wprowadzono, żeby nie zapamiętywać liter.
+?D [1] Połącz narzędzie z zadaniem przy okablowaniu.
+: zaciskarka => zakłada wtyk 8P8C
+: narzędzie uderzeniowe => wciska żyły w panel
+: tester => sprawdza kolejność żył
+: ściągacz izolacji => zdejmuje powłokę kabla
+> Test wykonuje się po każdym zarobieniu kabla, zanim trafi do szafy.
+?D [2] Połącz maskę z liczbą adresów w podsieci.
+: /24 => 256
+: /25 => 128
+: /26 => 64
+: /28 => 16
+> Każdy kolejny bit maski dzieli podsieć na pół.
+?D [3] Połącz polecenie z tym, co pokazuje.
+: `netstat` => aktywne połączenia i porty
+: `route print` => tablica routingu
+: `nslookup` => odpowiedź serwera DNS
+: `tracert` => routery po drodze
+> W Linuksie odpowiednikami są między innymi ss, ip route, dig i traceroute.
+?K [2] Ułóż wymianę komunikatów, gdy komputer po raz pierwszy prosi o adres z DHCP.
+1. DISCOVER
+2. OFFER
+3. REQUEST
+4. ACK
+> Skrót DORA pomaga zapamiętać kolejność.
+?K [2] Ułóż warstwy modelu ISO/OSI od najniższej.
+1. fizyczna
+2. łącza danych
+3. sieciowa
+4. transportowa
+5. sesji
+6. prezentacji
+7. aplikacji
+> Od kabla po program.
+?K [3] Ułóż nawiązanie połączenia TCP.
+1. klient wysyła SYN
+2. serwer odpowiada SYN-ACK
+3. klient wysyła ACK
+> Po trzech krokach obie strony wiedzą, że się słyszą.
+?K [2] Ułóż zakładanie wtyku 8P8C na skrętkę.
+1. zdjęcie powłoki kabla
+2. rozplecenie i ułożenie żył w kolejności
+3. równe przycięcie żył
+4. wsunięcie żył do wtyku
+5. zaciśnięcie wtyku
+6. sprawdzenie testerem
+> Rozplataj pary jak najkrócej, najlepiej poniżej 13 mm.
+?K [3] Ułóż sekwencję T568B od styku 1 do 4.
+1. biało-pomarańczowy
+2. pomarańczowy
+3. biało-zielony
+4. niebieski
+> Para zielona jest rozdzielona: zajmuje styki 3 i 6, a między nimi leży niebieska.
+?K [2] Internet nie działa na jednym komputerze. Ułóż sprawdzanie od najbliższego do najdalszego.
+1. kabel i dioda karty sieciowej
+2. adres własnego komputera (ipconfig)
+3. ping bramy
+4. ping adresu w internecie
+5. ping nazwy strony
+> Pierwszy krok, który się nie uda, wskazuje miejsce problemu. Gdy zawodzi tylko ostatni, winny jest DNS.
+?K [2] Ułóż media od najwolniejszego do najszybszego standardu.
+1. 10BASE-T
+2. 100BASE-TX
+3. 1000BASE-T
+4. 10GBASE-T
+> Liczba na początku to prędkość w Mb/s, a z literą G w Gb/s.
+?W [2] W którym wierszu konfiguracji komputera jest błąd?
+~
+Adres IP: 192.168.4.20
+Maska: 255.255.255.0
+Brama: 192.168.5.1
+DNS: 192.168.4.1
+~
++ 3
+> Brama musi leżeć w tej samej podsieci, czyli 192.168.4.0/24.
+?W [2] Kapi sprawdza łączność. Od którego wiersza widać, że problemem jest DNS?
+~
+ping 127.0.0.1         odpowiedź
+ping 192.168.1.1       odpowiedź
+ping 9.9.9.9           odpowiedź
+ping www.example.com   nie można znaleźć hosta
+~
++ 4
+> Adres liczbowy odpowiada, a nazwy nie da się zamienić na adres.
+?W [3] Na liście ustawień interfejsów routera jeden wpis koliduje z innym. Który wiersz trzeba zmienić, jeśli pierwszy zostaje?
+~
+g0/0  10.0.0.1/24
+g0/1  10.0.1.1/24
+g0/2  10.0.0.129/25
+g0/3  10.0.2.1/24
+~
++ 3
+> Sieć 10.0.0.128/25 mieści się w 10.0.0.0/24 z pierwszego wiersza, a interfejsy routera muszą mieć rozłączne sieci.
+?W [2] Który wiersz tabeli żył kabla prostego T568B jest błędny?
+~
+styk 1: biało-pomarańczowy
+styk 2: pomarańczowy
+styk 3: zielony
+styk 4: niebieski
+~
++ 3
+> Na styku 3 jest żyła biało-zielona, a zielona dopiero na styku 6.

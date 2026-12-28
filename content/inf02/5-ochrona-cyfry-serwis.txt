@@ -1,0 +1,124 @@
+# INF.02: bezpieczeństwo i licencje, systemy liczbowe i logika, serwis (treść własna CappySoft)
+= ochrona
+? [1] Przyszedł e-mail „z banku” z prośbą o hasło i linkiem. Jak nazywa się taki atak?
++ Phishing § Wejdź na stronę banku, wpisując adres samodzielnie.
+- DDoS § Zalewa serwer ruchem.
+- Spoofing ARP § Podszywa się pod adres MAC w sieci lokalnej.
+- Brute force § Zgaduje hasło, próbując wielu kombinacji.
+? [2] Program zaszyfrował pliki w sekretariacie i żąda okupu. Co to za szkodliwe oprogramowanie?
++ Ransomware § Najlepiej chroni kopia zapasowa trzymana poza siecią.
+- Keylogger § Zapisuje naciskane klawisze.
+- Adware § Wyświetla reklamy.
+- Spyware § Szpieguje, ale nie blokuje plików.
+? [2] Która zasada działania zapory jest najbezpieczniejsza dla ruchu przychodzącego?
++ Blokuj wszystko, a zezwalaj tylko na potrzebne usługi § Nowa, zapomniana usługa nie będzie od razu dostępna z zewnątrz.
+- Zezwalaj na wszystko, a blokuj znane zagrożenia § Nieznane zagrożenie przejdzie.
+- Zezwalaj na wszystko w godzinach pracy § Atak też może przyjść w tych godzinach.
+- Blokuj tylko ping § Inne usługi zostają odsłonięte.
+? [2] Program ma licencję **GNU GPL**. Rozpowszechniasz własną zmienioną wersję. Co musisz zrobić?
++ Udostępnić odbiorcom kod źródłowy na tej samej licencji § To zasada copyleft.
+- Zapłacić autorowi za każdą kopię § GPL tego nie wymaga.
+- Usunąć informację o autorach § Trzeba ją zachować.
+- Zakazać dalszego kopiowania § GPL pozwala na dalsze kopiowanie.
+?P [1] Uwierzytelnianie dwuskładnikowe chroni konto także wtedy, gdy ktoś pozna hasło.
+> Potrzebny jest jeszcze drugi składnik, na przykład kod z aplikacji.
+?F [2] Kopia zapasowa na drugiej partycji tego samego dysku chroni przed awarią dysku.
+> Obie partycje zginą razem z dyskiem.
+?F [2] Licencja OEM pozwala dowolnie przenosić system na kolejne komputery.
+> Zwykle jest przypisana do komputera, z którym ją sprzedano.
+? [2] Które hasła lub zwyczaje **osłabiają** ochronę konta? (kilka)
++ To samo hasło w wielu serwisach § Wyciek z jednego otwiera pozostałe.
++ Hasło z imieniem i rokiem urodzenia § Łatwo je zgadnąć.
+- Długa fraza z kilku losowych słów § To dobry sposób na silne hasło.
+- Menedżer haseł § Pomaga mieć wszędzie inne hasło.
+?L [2] Atak, w którym wiele komputerów naraz zalewa serwer ruchem, oznacza się skrótem ___.
++ DDoS
+> Pierwsze D oznacza rozproszony (distributed).
+?L [2] Szyfrowanie całego dysku w Windows Pro zapewnia funkcja ___.
++ BitLocker
+> Klucz odzyskiwania przechowuj poza tym komputerem.
+?D [2] Połącz licencję z jej cechą.
+: freeware => używasz za darmo, bez kodu źródłowego
+: trial => działa przez ograniczony czas
+: open source => masz dostęp do kodu źródłowego
+: OEM => sprzedawana razem ze sprzętem
+> Freeware bywa darmowe tylko do użytku domowego, dlatego czytaj warunki.
+?D [2] Połącz kopię zapasową z tym, co obejmuje.
+: pełna => wszystkie dane
+: różnicowa => zmiany od ostatniej pełnej
+: przyrostowa => zmiany od ostatniej kopii dowolnego rodzaju
+> Przyrostowa jest najmniejsza, ale do odtworzenia potrzeba całego łańcucha.
+?K [2] Komputer w pracowni jest zainfekowany. Ułóż działania.
+1. odłączenie od sieci
+2. skanowanie z czystego nośnika
+3. usunięcie zagrożenia albo odtworzenie systemu
+4. aktualizacja systemu i zmiana haseł
+5. ponowne podłączenie do sieci
+> Najpierw zatrzymaj rozprzestrzenianie, potem naprawiaj.
+= cyfry
+@ Python/systemy
+? [2] Rysunek przedstawia bramkę logiczną. Która to bramka?
+^ i2-nand
++ NAND § Kształt AND z kółkiem na wyjściu, czyli z zaprzeczeniem.
+- AND § Tak samo wygląda, ale bez kółka.
+- OR § Ma wklęsły tył i ostry przód.
+- NOT § Ma jedno wejście i kształt trójkąta.
+? [2] Która bramka daje 1 tylko wtedy, gdy wejścia są **różne**?
++ XOR § Dla 0 i 1 oraz 1 i 0 daje 1.
+- OR § Daje 1 także dla dwóch jedynek.
+- AND § Wymaga dwóch jedynek.
+- NOR § Daje 1 tylko dla dwóch zer.
+?P [1] Jeden bajt pozwala zapisać 256 różnych wartości.
+> 2 do potęgi 8 to 256, czyli wartości od 0 do 255.
+?F [2] 1 KiB to dokładnie 1000 bajtów.
+> 1 KiB = 1024 B. Tysiąc bajtów to 1 kB.
+?L [2] Plik ma 50 MB (megabajtów). Łączem 100 Mb/s w idealnych warunkach pobierze się w ___ s.
++ 4
+> 50 MB to 400 Mb, a 400 : 100 = 4.
+?D [2] Połącz bramkę z wynikiem dla wejść 1 i 1.
+^ i2-bramki
+: AND => daje 1
+: NAND => daje 0
+> NAND to zaprzeczony AND, więc wyniki zawsze są przeciwne.
+?K [2] Ułóż liczby od najmniejszej.
+1. `1010` dwójkowo
+2. `13` dziesiętnie
+3. `17` ósemkowo
+4. `12` szesnastkowo
+> To kolejno 10, 13, 15 i 18.
+= serwis
+? [1] Co powinno się znaleźć w karcie naprawy już przy **przyjęciu** sprzętu?
++ Opis usterki i widocznych uszkodzeń § Chroni obie strony przed sporem.
+- Hasła klienta do poczty § Nie są potrzebne do naprawy.
+- Ostateczny koszt części § Znany jest dopiero po diagnozie.
+- Wyniki testów po naprawie § Wpisuje się je na końcu.
+? [2] Pokrętło miernika ustawiono jak na rysunku. Co można nim teraz bezpiecznie zmierzyć?
+^ i2-miernik
++ Napięcie stałe z zasilacza komputera § Symbol V z linią ciągłą i przerywaną oznacza napięcie stałe.
+- Napięcie w gniazdku 230 V § Potrzebny jest zakres napięcia przemiennego, V z falką.
+- Rezystancję przewodu § Służy do tego zakres Ω.
+- Natężenie prądu § Wymaga zakresu A i włączenia miernika szeregowo.
+?P [2] Przed oddaniem dysku do serwisu warto zrobić kopię danych i je zabezpieczyć.
+> Dysk może zostać wymieniony, a dane mogą zobaczyć obce osoby.
+?L [2] Stan dysku, na przykład liczbę przeniesionych sektorów, podaje mechanizm samodiagnostyki o skrócie ___.
++ SMART | S.M.A.R.T.
+> Rosnąca liczba przeniesionych sektorów to sygnał, żeby od razu zrobić kopię.
+?K [2] Ułóż przebieg naprawy komputera klienta.
+1. przyjęcie i opis usterki
+2. diagnoza
+3. wycena i zgoda klienta
+4. naprawa
+5. testy
+6. wydanie sprzętu z dokumentem
+> Bez zgody klienta na koszt nie zaczyna się naprawy.
+?W [2] Tester skrętki pokazuje połączenia styków kabla prostego. Od którego wiersza zaczyna się błąd?
+~
+1 - 1
+2 - 2
+3 - 6
+4 - 4
+5 - 5
+6 - 3
+~
++ 3
+> Żyły 3 i 6 zamieniono miejscami na jednym końcu. W kablu prostym numery muszą być takie same.
