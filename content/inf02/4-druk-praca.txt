@@ -58,12 +58,12 @@
 : igłowa => taśma barwiąca
 : 3D (FDM) => filament
 > Zły materiał może trwale uszkodzić urządzenie, więc sprawdzaj oznaczenie modelu.
-?D [2] Połącz numer z rysunku drukarki laserowej z nazwą części.
+?D [2] Połącz literę z rysunku drukarki laserowej z nazwą części.
 ^ i2-laser
-: 1 => laser
-: 2 => bęben światłoczuły
-: 3 => pojemnik z tonerem
-: 4 => wałki utrwalające
+: A => laser
+: B => bęben światłoczuły
+: C => pojemnik z tonerem
+: D => wałki utrwalające
 > Wałki są na końcu drogi papieru i są gorące. Poczekaj, aż ostygną, zanim wyjmiesz zaciętą kartkę.
 ?D [2] Połącz parametr monitora z jednostką.
 : jasność => cd/m²

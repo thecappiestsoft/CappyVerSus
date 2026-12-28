@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), { spawnSyn
 let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; console.log('BŁĄD ' + m); } }, plain = x => [].concat(x)[0].replace(/^`|`$/g, ''), py = [], norm = s => String(s).trim().split(/\s+/).join(' ');
 const js = c => new Promise(r => { const o = []; vm.runInNewContext(c, { console: { log: (...a) => o.push(a.join(' ')) }, setTimeout, Promise }); setTimeout(() => r(o.join(' ')), 30); });
 (async () => {
-  for (const f of fs.readdirSync(C).filter(f => /^\d.*\.txt$/.test(f))) for (const q of globalThis.KV.qtext.parse(fs.readFileSync(path.join(C, f), 'utf8')).list) for (const k of q.checks || []) {
+  const FILES = [C, ...fs.readdirSync(C, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => path.join(C, d.name))].flatMap(d => fs.readdirSync(d).filter(f => /^\d.*\.txt$/.test(f)).map(f => path.relative(C, path.join(d, f)))); for (const f of FILES) for (const q of globalThis.KV.qtext.parse(fs.readFileSync(path.join(C, f), 'utf8')).list) for (const k of q.checks || []) {
     const w = `${f}:${q.line}`, code = (q.c || '').replace('___', q.t === 'gap' && !/\/\/ ___|# ___/.test(q.c) ? q.k[0] : ''), want = (k.split('=> ')[1] || '').trim();
     if (q.t === 'gap' && /___/.test([].concat(q.q)[0]) === false && /(\/\/|#) ___/.test(q.c)) ok(q.k[0] === want, w + ' klucz inny niż wynik kodu');
     if (k === 'eval') { if (q.p) q.p.forEach(([a, b]) => ok(JSON.stringify(vm.runInNewContext(plain(a))) === plain(b), `${w} ${plain(a)}`)); else q.a.forEach((a, i) => ok(vm.runInNewContext(plain(a)) === (i < q.ok), `${w} ${plain(a)}`)); }

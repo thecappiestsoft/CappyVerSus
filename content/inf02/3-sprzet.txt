@@ -98,12 +98,12 @@
 ?L [2] RAID, który tylko dzieli dane między dyski i nie ma nadmiarowości, to RAID ___.
 + 0 | zero
 > Jest szybki, ale awaria jednego dysku oznacza utratę wszystkich danych.
-?D [2] Połącz numer z rysunku z nazwą złącza.
+?D [2] Połącz literę z rysunku z nazwą złącza.
 ^ i2-porty
-: 1 => HDMI
-: 2 => DisplayPort
-: 3 => VGA
-: 4 => USB typu A
+: A => HDMI
+: B => DisplayPort
+: C => VGA
+: D => USB typu A
 > Po kształcie: HDMI zwęża się po obu stronach, DisplayPort ma jeden ścięty róg, VGA ma trzy rzędy otworów, a USB typu A jest prostokątne.
 ?D [2] Połącz podzespół z interfejsem, którym zwykle łączy się z płytą.
 : karta graficzna => PCI Express x16
