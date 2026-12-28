@@ -1,5 +1,5 @@
 /* Zapis pytań tekstem: używa go tools/build.js (content/*.txt) i import w aplikacji. Opis formatu: README.md.
-   parse(tekst) → { list, errors:[{line, msg}] }. Pytanie: {id,s,d,t,q,c?,g?,f?,a?,ok?,w?,why?,k?,p?,o?,link?} */
+   parse(tekst) → { list, errors:[{line, msg}] }. Pytanie: {id,s,d,t,q,c?,ce?,g?,f?,a?,ok?,w?,why?,k?,p?,o?,link?} */
 (() => {
   const KV = globalThis.KV = globalThis.KV || {}, T = KV.qtext = {};
   const KIND = { '': 'single', P: 'tf', F: 'tf', L: 'gap', D: 'pairs', K: 'order', W: 'line' };
@@ -15,7 +15,7 @@
     if (q.t === 'gap' && !(q.k && q.k.length)) return 'brak odpowiedzi +|no + answer'; if (q.t === 'gap' && !/___/.test([].concat(q.q)[0] + (q.c || ''))) return 'luka to trzy znaki ___|the gap is three characters ___';
     if (q.t === 'pairs' && ((q.p || []).length < 2 || q.p.length > 6)) return 'potrzeba od 2 do 6 par|2 to 6 pairs needed'; if (q.t === 'pairs' && new Set(q.p.map(x => [].concat(x[1])[0])).size !== q.p.length) return 'prawe strony par muszą być różne|right sides must differ';
     if (q.t === 'order' && ((q.o || []).length < 3 || q.o.length > 7)) return 'potrzeba od 3 do 7 kroków|3 to 7 steps needed';
-    if (q.t === 'line' && !(q.c && q.k >= 1 && q.k <= q.c.split('\n').length)) return 'podaj kod i numer wiersza po +|give the code and a line number after +'; return '';
+    if (q.t === 'line' && !(q.c && q.k >= 1 && q.k <= q.c.split('\n').length)) return 'podaj kod i numer wiersza po +|give the code and a line number after +'; if (q.ce && q.ce.split('\n').length !== q.c.split('\n').length) return 'wersja ~en musi mieć tyle samo wierszy|the ~en version needs the same number of lines'; return '';
   };
   T.check = check;
   /* „\§”, „\¦”, „\|” (w luce) i „\=>” (w parach) to zwykłe znaki, a nie podział; na czas czytania mają zastępcze kody */
@@ -32,7 +32,7 @@
       if (l.startsWith('= ')) { end(); const [k, v] = T.sec(lines[i], names); sec = k; if (v) names[k] = v; } else if (l.startsWith('@ ')) { end(); link = l.slice(2).trim(); }
       else if (m) { end(); at = n; if (!(m[1] in KIND)) { err(n, `nieznany rodzaj ?${m[1]}|unknown kind ?${m[1]}`); continue; } q = { s: sec, t: KIND[m[1]], q: pair(m[3]) }; if (m[2]) q.d = +m[2]; if (link) q.link = link; if (q.t === 'tf') q.k = m[1] === 'P' ? 1 : 0; }
       else if (!q) err(n, 'najpierw pytanie: wiersz ze znakiem ?|a question line starting with ? must come first');
-      else if (/^~\w*$/.test(l)) { if (l.length > 1) q.g = l.slice(1); const b = []; for (i++; i < lines.length && lines[i] !== '~'; i++) b.push(lines[i]); q.c = b.join('\n'); }
+      else if (/^~\w*$/.test(l)) { const b = []; for (i++; i < lines.length && lines[i] !== '~'; i++) b.push(lines[i]); if (l === '~en' && q.c) q.ce = b.join('\n'); else { if (l.length > 1) q.g = l.slice(1); q.c = b.join('\n'); } }
       else if (/^[+-] /.test(l)) {
         const [a, w] = l.slice(2).split('§').map(x => x.trim());
         if (q.t === 'gap') q.k = a.replace(/\\\|/g, '\uE003').split('|').map(x => x.trim()).filter(Boolean); else if (q.t === 'line') { q.k = +a; if (w) q.why = pair(w); }

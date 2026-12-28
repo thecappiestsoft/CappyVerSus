@@ -1,156 +1,156 @@
 # INF.02: drukarki i peryferia, BHP, prawo i organizacja pracy (treść własna CappySoft)
 = druk
-? [1] Która drukarka nanosi obraz tonerem, a potem utrwala go gorącym wałkiem?
-+ Laserowa § Świeżo wydrukowana kartka jest ciepła.
-- Atramentowa § Rozpyla krople atramentu.
-- Igłowa § Uderza igłami przez taśmę barwiącą.
-- Termiczna § Podgrzewa specjalny papier i nie używa tonera.
-? [2] Na każdym wydruku laserowym w równych odstępach powtarza się ten sam mały ślad. Co jest najbardziej prawdopodobną przyczyną?
-+ Uszkodzony lub zabrudzony bęben § Odstęp między śladami odpowiada obwodowi wałka lub bębna.
-- Wyschnięta dysza § To usterka drukarki atramentowej.
-- Zły sterownik portu § Dałby błędne znaki albo brak wydruku.
-- Za słabe Wi-Fi § Wpływa na przesłanie zadania, a nie na ślady.
-? [2] Tekst z drukarki laserowej rozmazuje się pod palcem. Który zespół sprawdzić najpierw?
-+ Utrwalający § Toner nie został wtopiony w papier.
-- Laser § Tworzy obraz na bębnie, nie utrwala tonera.
-- Podajnik papieru § Odpowiada za pobieranie kartek.
-- Kartę sieciową § Nie wpływa na trwałość wydruku.
-? [2] Kapibarowo wysyła listy przewozowe na papierze samokopiującym. Która drukarka zrobi kopię na kolejnych warstwach?
-+ Igłowa § Uderzenia igieł odciskają się na wszystkich warstwach.
-- Laserowa § Nie wywiera nacisku na papier.
-- Atramentowa § Atrament zostaje na pierwszej warstwie.
-- Sublimacyjna § Przenosi barwnik ciepłem na jedną powierzchnię.
-? [1] W jakich jednostkach podaje się rozdzielczość wydruku?
-+ dpi § Liczba punktów na cal.
-- lm § To strumień świetlny, na przykład projektora.
-- Hz § To częstotliwość odświeżania.
-- cd/m² § To jasność (luminancja) monitora.
-? [2] Skan zdjęcia 10 × 15 cm ma być wydrukowany w tej samej wielkości i jakości 300 dpi. Jaka rozdzielczość skanowania wystarczy?
-+ 300 dpi § Rozmiar się nie zmienia, więc tyle samo punktów na cal.
-- 75 dpi § Wydruk będzie rozmyty.
-- 1200 dpi § Plik będzie 16 razy większy bez widocznej korzyści.
-- 30 dpi § Obraz będzie nieczytelny.
-? [2] Projektor w jasnej sali daje blady obraz. Który parametr nowego projektora jest tu najważniejszy?
-+ Jasność w lumenach § W zasłoniętej sali wystarczy mniej, w jasnej potrzeba kilku tysięcy lumenów.
-- Liczba portów USB § Nie zmienia jasności obrazu.
-- Waga § Ważna przy przenoszeniu.
-- Głośność wentylatora § Wpływa na wygodę, nie na obraz.
-?P [1] Drukarka termiczna nie potrzebuje tuszu ani tonera.
-> Barwnik jest w papierze, który ciemnieje pod wpływem ciepła. Dlatego paragony z czasem blakną.
-?F [2] Rozsypany toner najlepiej zebrać zwykłym domowym odkurzaczem.
-> Pył przechodzi przez zwykły filtr i wraca do powietrza. Potrzebny jest odkurzacz do tonera albo wilgotna, chłodna ściereczka.
-?P [2] Drukarka z własną kartą sieciową może drukować bez włączonego komputera pośredniczącego.
-> Komputery wysyłają zadania wprost na jej adres IP.
-? [2] Które czynności pomagają, gdy drukarka atramentowa zostawia białe paski? (kilka)
-+ Uruchomienie czyszczenia głowic § Usuwa zaschnięty atrament, ale zużywa go trochę.
-+ Wydruk testu dysz § Pokazuje, którego koloru brakuje.
-- Wymiana bębna § Bęben mają drukarki laserowe.
-- Podniesienie temperatury utrwalania § W drukarce atramentowej nie ma tego zespołu.
-?L [2] Popularny port drukowania bezpośrednio przez sieć (RAW) to TCP ___.
+? [1] Która drukarka nanosi obraz tonerem, a potem utrwala go gorącym wałkiem? ¦ Which printer applies the image with toner and then fixes it with a hot roller?
++ Laserowa ¦ Laser § Świeżo wydrukowana kartka jest ciepła. ¦ A freshly printed page is warm.
+- Atramentowa ¦ Inkjet § Rozpyla krople atramentu. ¦ It sprays drops of ink.
+- Igłowa ¦ Dot matrix § Uderza igłami przez taśmę barwiącą. ¦ It strikes pins through an ink ribbon.
+- Termiczna ¦ Thermal § Podgrzewa specjalny papier i nie używa tonera. ¦ It heats special paper and uses no toner.
+? [2] Na każdym wydruku laserowym w równych odstępach powtarza się ten sam mały ślad. Co jest najbardziej prawdopodobną przyczyną? ¦ The same small mark repeats at equal distances on every laser print. What is the most likely cause?
++ Uszkodzony lub zabrudzony bęben ¦ A damaged or dirty drum § Odstęp między śladami odpowiada obwodowi wałka lub bębna. ¦ The distance between the marks equals the circumference of a roller or the drum.
+- Wyschnięta dysza ¦ A dried-up nozzle § To usterka drukarki atramentowej. ¦ This is a fault of an inkjet printer.
+- Zły sterownik portu ¦ A wrong port driver § Dałby błędne znaki albo brak wydruku. ¦ It would give wrong characters or no print at all.
+- Za słabe Wi-Fi ¦ Weak Wi-Fi § Wpływa na przesłanie zadania, a nie na ślady. ¦ It affects sending the job, not the marks.
+? [2] Tekst z drukarki laserowej rozmazuje się pod palcem. Który zespół sprawdzić najpierw? ¦ Text from a laser printer smudges under your finger. Which unit should you check first?
++ Utrwalający ¦ The fuser § Toner nie został wtopiony w papier. ¦ The toner has not been melted into the paper.
+- Laser ¦ The laser § Tworzy obraz na bębnie, nie utrwala tonera. ¦ It creates the image on the drum, it does not fix the toner.
+- Podajnik papieru ¦ The paper feeder § Odpowiada za pobieranie kartek. ¦ It is responsible for picking up sheets.
+- Kartę sieciową ¦ The network card § Nie wpływa na trwałość wydruku. ¦ It does not affect how durable the print is.
+? [2] Kapibarowo wysyła listy przewozowe na papierze samokopiującym. Która drukarka zrobi kopię na kolejnych warstwach? ¦ Kapibarowo sends waybills on carbonless copy paper. Which printer will make a copy on the layers below?
++ Igłowa ¦ Dot matrix § Uderzenia igieł odciskają się na wszystkich warstwach. ¦ The pin strikes press through all the layers.
+- Laserowa ¦ Laser § Nie wywiera nacisku na papier. ¦ It does not put pressure on the paper.
+- Atramentowa ¦ Inkjet § Atrament zostaje na pierwszej warstwie. ¦ The ink stays on the first layer.
+- Sublimacyjna ¦ Dye-sublimation § Przenosi barwnik ciepłem na jedną powierzchnię. ¦ It transfers dye with heat onto one surface.
+? [1] W jakich jednostkach podaje się rozdzielczość wydruku? ¦ Which units are used for print resolution?
++ dpi § Liczba punktów na cal. ¦ The number of dots per inch.
+- lm § To strumień świetlny, na przykład projektora. ¦ This is luminous flux, for example of a projector.
+- Hz § To częstotliwość odświeżania. ¦ This is the refresh rate.
+- cd/m² § To jasność (luminancja) monitora. ¦ This is the brightness (luminance) of a monitor.
+? [2] Skan zdjęcia 10 × 15 cm ma być wydrukowany w tej samej wielkości i jakości 300 dpi. Jaka rozdzielczość skanowania wystarczy? ¦ A scan of a 10 × 15 cm photo is to be printed at the same size and at 300 dpi quality. Which scanning resolution is enough?
++ 300 dpi § Rozmiar się nie zmienia, więc tyle samo punktów na cal. ¦ The size does not change, so you need the same number of dots per inch.
+- 75 dpi § Wydruk będzie rozmyty. ¦ The print will be blurred.
+- 1200 dpi § Plik będzie 16 razy większy bez widocznej korzyści. ¦ The file will be 16 times larger with no visible benefit.
+- 30 dpi § Obraz będzie nieczytelny. ¦ The image will be unreadable.
+? [2] Projektor w jasnej sali daje blady obraz. Który parametr nowego projektora jest tu najważniejszy? ¦ A projector gives a pale picture in a bright room. Which parameter of a new projector matters most here?
++ Jasność w lumenach ¦ Brightness in lumens § W zasłoniętej sali wystarczy mniej, w jasnej potrzeba kilku tysięcy lumenów. ¦ A darkened room needs less, a bright one needs several thousand lumens.
+- Liczba portów USB ¦ The number of USB ports § Nie zmienia jasności obrazu. ¦ It does not change the picture brightness.
+- Waga ¦ Weight § Ważna przy przenoszeniu. ¦ Important when carrying it.
+- Głośność wentylatora ¦ Fan noise § Wpływa na wygodę, nie na obraz. ¦ It affects comfort, not the picture.
+?P [1] Drukarka termiczna nie potrzebuje tuszu ani tonera. ¦ A thermal printer needs neither ink nor toner.
+> Barwnik jest w papierze, który ciemnieje pod wpływem ciepła. Dlatego paragony z czasem blakną. ¦ The dye is in the paper, which darkens when heated. That is why receipts fade over time.
+?F [2] Rozsypany toner najlepiej zebrać zwykłym domowym odkurzaczem. ¦ Spilled toner is best collected with an ordinary household vacuum cleaner.
+> Pył przechodzi przez zwykły filtr i wraca do powietrza. Potrzebny jest odkurzacz do tonera albo wilgotna, chłodna ściereczka. ¦ The dust passes through an ordinary filter and returns to the air. You need a toner vacuum or a damp, cool cloth.
+?P [2] Drukarka z własną kartą sieciową może drukować bez włączonego komputera pośredniczącego. ¦ A printer with its own network card can print without a computer in between being switched on.
+> Komputery wysyłają zadania wprost na jej adres IP. ¦ Computers send jobs straight to its IP address.
+? [2] Które czynności pomagają, gdy drukarka atramentowa zostawia białe paski? (kilka) ¦ Which actions help when an inkjet printer leaves white stripes? (several)
++ Uruchomienie czyszczenia głowic ¦ Running the head cleaning § Usuwa zaschnięty atrament, ale zużywa go trochę. ¦ It removes dried ink but uses some of it up.
++ Wydruk testu dysz ¦ Printing a nozzle test § Pokazuje, którego koloru brakuje. ¦ It shows which colour is missing.
+- Wymiana bębna ¦ Replacing the drum § Bęben mają drukarki laserowe. ¦ Laser printers have a drum.
+- Podniesienie temperatury utrwalania ¦ Raising the fuser temperature § W drukarce atramentowej nie ma tego zespołu. ¦ An inkjet printer has no such unit.
+?L [2] Popularny port drukowania bezpośrednio przez sieć (RAW) to TCP ___. ¦ The common port for printing directly over the network (RAW) is TCP ___.
 + 9100
-> Tak system wysyła zadania na adres IP drukarki.
-?L [2] W przestrzeni barw używanej przez drukarki litera K w skrócie CMYK oznacza kolor ___.
+> Tak system wysyła zadania na adres IP drukarki. ¦ This is how the system sends jobs to the printer’s IP address.
+?L [2] W przestrzeni barw używanej przez drukarki litera K w skrócie CMYK oznacza kolor ___. ¦ In the colour space used by printers, the letter K in CMYK stands for the colour ___.
 + czarny | black
-> K pochodzi od angielskiego key. Pozostałe to cyjan, magenta i żółty.
-?D [1] Połącz drukarkę z materiałem eksploatacyjnym.
-: laserowa => toner
-: atramentowa => tusz
-: igłowa => taśma barwiąca
+> K pochodzi od angielskiego key. Pozostałe to cyjan, magenta i żółty. ¦ K comes from the word key. The others are cyan, magenta and yellow.
+?D [1] Połącz drukarkę z materiałem eksploatacyjnym. ¦ Match the printer with its consumable.
+: laserowa ¦ laser => toner
+: atramentowa ¦ inkjet => tusz ¦ ink
+: igłowa ¦ dot matrix => taśma barwiąca ¦ ink ribbon
 : 3D (FDM) => filament
-> Zły materiał może trwale uszkodzić urządzenie, więc sprawdzaj oznaczenie modelu.
-?D [2] Połącz literę z rysunku drukarki laserowej z nazwą części.
+> Zły materiał może trwale uszkodzić urządzenie, więc sprawdzaj oznaczenie modelu. ¦ The wrong material can permanently damage the device, so check the model number.
+?D [2] Połącz literę z rysunku drukarki laserowej z nazwą części. ¦ Match the letter in the drawing of a laser printer with the name of the part.
 ^ i2-laser
 : A => laser
-: B => bęben światłoczuły
-: C => pojemnik z tonerem
-: D => wałki utrwalające
-> Wałki są na końcu drogi papieru i są gorące. Poczekaj, aż ostygną, zanim wyjmiesz zaciętą kartkę.
-?D [2] Połącz parametr monitora z jednostką.
-: jasność => cd/m²
-: czas reakcji => ms
-: odświeżanie => Hz
-: przekątna => cale
-> Czas reakcji w milisekundach nie mówi nic o odświeżaniu w hercach.
-?K [3] Ułóż etapy wydruku laserowego.
-1. naładowanie bębna
-2. naświetlenie laserem
-3. naniesienie tonera
-4. przeniesienie na papier
-5. utrwalenie
-> Po wszystkim bęben jest czyszczony z resztek tonera.
-?K [2] W drukarce laserowej zacięła się kartka. Ułóż bezpieczne kroki.
-1. wyłączenie drukarki i odłączenie zasilania
-2. odczekanie, aż wałki ostygną
-3. otwarcie klapy
-4. powolne wyjęcie papieru w kierunku jego ruchu
-5. zamknięcie klapy i wydruk próbny
-> Szarpnięta kartka rwie się, a resztki blokują czujnik.
+: B => bęben światłoczuły ¦ photosensitive drum
+: C => pojemnik z tonerem ¦ toner container
+: D => wałki utrwalające ¦ fuser rollers
+> Wałki są na końcu drogi papieru i są gorące. Poczekaj, aż ostygną, zanim wyjmiesz zaciętą kartkę. ¦ The rollers are at the end of the paper path and are hot. Wait until they cool down before removing a jammed sheet.
+?D [2] Połącz parametr monitora z jednostką. ¦ Match the monitor parameter with its unit.
+: jasność ¦ brightness => cd/m²
+: czas reakcji ¦ response time => ms
+: odświeżanie ¦ refresh rate => Hz
+: przekątna ¦ diagonal => cale ¦ inches
+> Czas reakcji w milisekundach nie mówi nic o odświeżaniu w hercach. ¦ Response time in milliseconds says nothing about the refresh rate in hertz.
+?K [3] Ułóż etapy wydruku laserowego. ¦ Order the stages of laser printing.
+1. naładowanie bębna ¦ charging the drum
+2. naświetlenie laserem ¦ exposing it with the laser
+3. naniesienie tonera ¦ applying the toner
+4. przeniesienie na papier ¦ transferring it to the paper
+5. utrwalenie ¦ fusing
+> Po wszystkim bęben jest czyszczony z resztek tonera. ¦ After everything, the leftover toner is cleaned off the drum.
+?K [2] W drukarce laserowej zacięła się kartka. Ułóż bezpieczne kroki. ¦ A sheet has jammed in a laser printer. Order the safe steps.
+1. wyłączenie drukarki i odłączenie zasilania ¦ switching off the printer and disconnecting the power
+2. odczekanie, aż wałki ostygną ¦ waiting for the rollers to cool down
+3. otwarcie klapy ¦ opening the cover
+4. powolne wyjęcie papieru w kierunku jego ruchu ¦ slowly pulling the paper out in the direction it travels
+5. zamknięcie klapy i wydruk próbny ¦ closing the cover and making a test print
+> Szarpnięta kartka rwie się, a resztki blokują czujnik. ¦ A sheet pulled sharply tears, and the pieces block the sensor.
 = praca
-? [1] Kabel zasilacza ma przetartą izolację. Co zrobić najpierw?
-+ Odłączyć zasilanie i zgłosić uszkodzenie § Najpierw wyłącz obwód, jeśli nie da się bezpiecznie wyjąć wtyczki.
-- Owinąć go taśmą biurową § Taśma biurowa nie jest izolacją.
-- Pracować dalej ostrożnie § Grozi porażeniem i pożarem.
-- Przesunąć kabel pod dywan § Uszkodzenie nadal jest, a do tego nie widać go.
-? [2] Które polecenie wydane pracownikowi serwisu jest **niezgodne** z zasadami bezpiecznej pracy?
-+ Otwórz zasilacz zaraz po odłączeniu i dotknij kondensatorów § Kondensatory trzymają groźny ładunek jeszcze po odłączeniu.
-- Załóż opaskę antystatyczną przy montażu RAM § To dobra praktyka.
-- Odłącz komputer przed zdjęciem obudowy § To podstawowa zasada.
-- Poczekaj, aż ostygnie radiator § Chroni przed oparzeniem.
-? [2] Co zrobić ze zużytymi komputerami z pracowni?
-+ Oddać do punktu zbierania elektrośmieci § Zawierają metale i substancje, które nie mogą trafić do zwykłego kosza.
-- Wyrzucić do zmieszanych § Jest to zabronione.
-- Zostawić przy śmietniku § To też nielegalne pozbywanie się odpadu.
-- Wrzucić do pojemnika na metal § Elektrośmieci zbiera się osobno.
-? [2] Netto za montaż sieci to 800 zł, a stawka VAT wynosi 23%. Ile zapłaci klient brutto?
-+ 984 zł § 800 · 1,23 = 984.
-- 823 zł § Dodano 23 zł, a nie 23%.
-- 616 zł § Podatek odjęto, zamiast dodać.
-- 1040 zł § Doliczono 30%.
-? [3] Kosztorys: 40 m kabla po 3 zł, 4 gniazda po 20 zł i 5 godzin pracy po 60 zł. Ile wynosi suma netto?
-+ 500 zł § 120 + 80 + 300.
-- 200 zł § To same materiały.
-- 420 zł § Pominięto gniazda.
-- 380 zł § Pominięto kabel.
-?P [1] Monitor powinien stać bokiem do okna, a nie na jego tle.
-> Mniej odblasków i mniejszy kontrast między ekranem a otoczeniem.
-?F [2] Znak CE oznacza, że urząd zbadał każdy egzemplarz urządzenia.
-> To deklaracja producenta, że wyrób spełnia wymagania Unii Europejskiej.
-?P [2] Lista osób z numerami telefonów to dane osobowe.
-> Pozwala rozpoznać konkretne osoby, więc podlega RODO.
-? [2] Co wskazuje, że to stanowisko jest źle ustawione? (kilka)
+? [1] Kabel zasilacza ma przetartą izolację. Co zrobić najpierw? ¦ The insulation on a power supply cable is worn through. What should you do first?
++ Odłączyć zasilanie i zgłosić uszkodzenie ¦ Disconnect the power and report the damage § Najpierw wyłącz obwód, jeśli nie da się bezpiecznie wyjąć wtyczki. ¦ Switch off the circuit first if you cannot unplug it safely.
+- Owinąć go taśmą biurową ¦ Wrap it in office tape § Taśma biurowa nie jest izolacją. ¦ Office tape is not insulation.
+- Pracować dalej ostrożnie ¦ Carry on working carefully § Grozi porażeniem i pożarem. ¦ This risks electric shock and fire.
+- Przesunąć kabel pod dywan ¦ Move the cable under the carpet § Uszkodzenie nadal jest, a do tego nie widać go. ¦ The damage is still there, and now nobody can see it.
+? [2] Które polecenie wydane pracownikowi serwisu jest **niezgodne** z zasadami bezpiecznej pracy? ¦ Which instruction given to a service worker **breaks** the rules of safe work?
++ Otwórz zasilacz zaraz po odłączeniu i dotknij kondensatorów ¦ Open the power supply right after unplugging it and touch the capacitors § Kondensatory trzymają groźny ładunek jeszcze po odłączeniu. ¦ Capacitors hold a dangerous charge even after unplugging.
+- Załóż opaskę antystatyczną przy montażu RAM ¦ Put on an anti-static strap when installing RAM § To dobra praktyka. ¦ This is good practice.
+- Odłącz komputer przed zdjęciem obudowy ¦ Unplug the computer before removing the case § To podstawowa zasada. ¦ This is a basic rule.
+- Poczekaj, aż ostygnie radiator ¦ Wait until the heat sink cools down § Chroni przed oparzeniem. ¦ It protects you from burns.
+? [2] Co zrobić ze zużytymi komputerami z pracowni? ¦ What should you do with worn-out computers from the lab?
++ Oddać do punktu zbierania elektrośmieci ¦ Take them to an e-waste collection point § Zawierają metale i substancje, które nie mogą trafić do zwykłego kosza. ¦ They contain metals and substances that must not go into an ordinary bin.
+- Wyrzucić do zmieszanych ¦ Throw them into mixed waste § Jest to zabronione. ¦ This is forbidden.
+- Zostawić przy śmietniku ¦ Leave them next to the bins § To też nielegalne pozbywanie się odpadu. ¦ This is also illegal dumping.
+- Wrzucić do pojemnika na metal ¦ Put them in the metal container § Elektrośmieci zbiera się osobno. ¦ E-waste is collected separately.
+? [2] Netto za montaż sieci to 800 zł, a stawka VAT wynosi 23%. Ile zapłaci klient brutto? ¦ The net price of installing a network is 800 zł and the VAT rate is 23%. How much will the client pay gross?
++ 984 zł § 800 · 1,23 = 984. ¦ 800 · 1.23 = 984.
+- 823 zł § Dodano 23 zł, a nie 23%. ¦ 23 zł was added instead of 23%.
+- 616 zł § Podatek odjęto, zamiast dodać. ¦ The tax was subtracted instead of added.
+- 1040 zł § Doliczono 30%. ¦ 30% was added.
+? [3] Kosztorys: 40 m kabla po 3 zł, 4 gniazda po 20 zł i 5 godzin pracy po 60 zł. Ile wynosi suma netto? ¦ A cost estimate: 40 m of cable at 3 zł, 4 sockets at 20 zł and 5 hours of work at 60 zł. What is the net total?
++ 500 zł § 120 + 80 + 300. ¦ 120 + 80 + 300.
+- 200 zł § To same materiały. ¦ This is the materials alone.
+- 420 zł § Pominięto gniazda. ¦ The sockets were left out.
+- 380 zł § Pominięto kabel. ¦ The cable was left out.
+?P [1] Monitor powinien stać bokiem do okna, a nie na jego tle. ¦ A monitor should stand side-on to a window, not in front of it.
+> Mniej odblasków i mniejszy kontrast między ekranem a otoczeniem. ¦ There are fewer reflections and less contrast between the screen and the surroundings.
+?F [2] Znak CE oznacza, że urząd zbadał każdy egzemplarz urządzenia. ¦ The CE mark means that an authority has tested every single device.
+> To deklaracja producenta, że wyrób spełnia wymagania Unii Europejskiej. ¦ It is the manufacturer’s declaration that the product meets European Union requirements.
+?P [2] Lista osób z numerami telefonów to dane osobowe. ¦ A list of people with their phone numbers is personal data.
+> Pozwala rozpoznać konkretne osoby, więc podlega RODO. ¦ It identifies specific people, so the GDPR applies to it.
+? [2] Co wskazuje, że to stanowisko jest źle ustawione? (kilka) ¦ What shows that this workstation is set up badly? (several)
 ^ i2-stanowisko
-+ Ekran wyraźnie powyżej linii wzroku § Górna krawędź powinna być najwyżej na wysokości oczu.
-+ Stopy nie dotykają podłogi § Trzeba obniżyć krzesło albo dać podnóżek.
-- Krzesło ma oparcie § To akurat dobrze.
-- Klawiatura leży na biurku § Ważne, by przed nią było miejsce na nadgarstki.
-? [1] Jakie zachowania pomagają zespołowi serwisu? (kilka)
-+ Jasny podział zadań § Każdy wie, za co odpowiada.
-+ Zapisywanie ustaleń § Łatwiej wrócić do decyzji.
-- Ukrywanie problemów do końca prac § Późno wykryty problem kosztuje najwięcej.
-- Zmiana planu bez informowania innych § Prowadzi do pracy na darmo.
-?L [1] Ogólny numer alarmowy w Unii Europejskiej to ___.
++ Ekran wyraźnie powyżej linii wzroku ¦ The screen is clearly above eye level § Górna krawędź powinna być najwyżej na wysokości oczu. ¦ The top edge should be at eye level at most.
++ Stopy nie dotykają podłogi ¦ The feet do not touch the floor § Trzeba obniżyć krzesło albo dać podnóżek. ¦ Lower the chair or add a footrest.
+- Krzesło ma oparcie ¦ The chair has a backrest § To akurat dobrze. ¦ This part is fine.
+- Klawiatura leży na biurku ¦ The keyboard lies on the desk § Ważne, by przed nią było miejsce na nadgarstki. ¦ What matters is having space for the wrists in front of it.
+? [1] Jakie zachowania pomagają zespołowi serwisu? (kilka) ¦ Which behaviours help a service team? (several)
++ Jasny podział zadań ¦ A clear division of tasks § Każdy wie, za co odpowiada. ¦ Everyone knows what they are responsible for.
++ Zapisywanie ustaleń ¦ Writing down what was agreed § Łatwiej wrócić do decyzji. ¦ It is easier to return to a decision.
+- Ukrywanie problemów do końca prac ¦ Hiding problems until the work is finished § Późno wykryty problem kosztuje najwięcej. ¦ A problem found late costs the most.
+- Zmiana planu bez informowania innych ¦ Changing the plan without telling others § Prowadzi do pracy na darmo. ¦ It leads to wasted work.
+?L [1] Ogólny numer alarmowy w Unii Europejskiej to ___. ¦ The general emergency number in the European Union is ___.
 + 112
-> Podaj, co się stało i gdzie, i nie rozłączaj się pierwszy.
-?L [2] Do gaszenia urządzenia pod napięciem użyj gaśnicy śniegowej, wypełnionej gazem o wzorze ___.
+> Podaj, co się stało i gdzie, i nie rozłączaj się pierwszy. ¦ Say what happened and where, and do not hang up first.
+?L [2] Do gaszenia urządzenia pod napięciem użyj gaśnicy śniegowej, wypełnionej gazem o wzorze ___. ¦ To put out a fire in a live electrical device, use an extinguisher filled with the gas whose formula is ___.
 + CO2 | CO₂
-> Nie zostawia osadu. Nie dotykaj dyszy, bo jest bardzo zimna.
-?D [2] Połącz wartość z tym, co oznacza w kosztorysie.
-: netto => kwota bez podatku
-: VAT => podatek
-: brutto => kwota z podatkiem
-: marża => zysk w cenie sprzedaży
-> Brutto = netto + VAT.
-?K [2] Ułóż pomoc osobie, którą poraził prąd.
-1. odłączenie prądu
-2. sprawdzenie przytomności i oddechu
-3. wezwanie pomocy
-4. resuscytacja, jeśli nie oddycha
-> Nie dotykaj osoby, dopóki płynie prąd.
-?K [2] Ułóż etapy zlecenia budowy małej sieci.
-1. rozmowa o potrzebach
-2. projekt i kosztorys
-3. akceptacja klienta
-4. montaż
-5. testy
-6. przekazanie dokumentacji
-> Zmiana w projekcie jest tania, a po montażu kosztowna.
+> Nie zostawia osadu. Nie dotykaj dyszy, bo jest bardzo zimna. ¦ It leaves no residue. Do not touch the nozzle, because it is very cold.
+?D [2] Połącz wartość z tym, co oznacza w kosztorysie. ¦ Match the value with its meaning in a cost estimate.
+: netto ¦ net => kwota bez podatku ¦ amount without tax
+: VAT => podatek ¦ tax
+: brutto ¦ gross => kwota z podatkiem ¦ amount with tax
+: marża ¦ margin => zysk w cenie sprzedaży ¦ profit in the selling price
+> Brutto = netto + VAT. ¦ Gross = net + VAT.
+?K [2] Ułóż pomoc osobie, którą poraził prąd. ¦ Order the steps of helping a person who has had an electric shock.
+1. odłączenie prądu ¦ cutting off the power
+2. sprawdzenie przytomności i oddechu ¦ checking consciousness and breathing
+3. wezwanie pomocy ¦ calling for help
+4. resuscytacja, jeśli nie oddycha ¦ resuscitation if the person is not breathing
+> Nie dotykaj osoby, dopóki płynie prąd. ¦ Do not touch the person while the current is flowing.
+?K [2] Ułóż etapy zlecenia budowy małej sieci. ¦ Order the stages of a job to build a small network.
+1. rozmowa o potrzebach ¦ talking about the needs
+2. projekt i kosztorys ¦ design and cost estimate
+3. akceptacja klienta ¦ the client’s approval
+4. montaż ¦ installation
+5. testy ¦ tests
+6. przekazanie dokumentacji ¦ handing over the documentation
+> Zmiana w projekcie jest tania, a po montażu kosztowna. ¦ A change to the design is cheap, but after installation it is expensive.

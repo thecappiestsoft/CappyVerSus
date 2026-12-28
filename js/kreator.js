@@ -15,10 +15,10 @@
 
   /* ---- model formularza ---- */
   const blank = (t, s, d) => ({ t, s, d, q: ['', ''], g: '', c: '', f: '', a: [1, 0, 0, 0].map(ok => ({ x: ['', ''], w: ['', ''], ok })), k: [''], cs: 0, tf: 1, p: [0, 1, 2].map(() => [['', ''], ['', '']]), o: [0, 1, 2].map(() => ['', '']), n: 0, why: ['', ''], checks: [] });
-  const toModel = q => { const m = blank(kind(q.t)[0], q.s, q.d || 2); m.q = two(q.q); m.g = q.g || ''; m.c = q.c || ''; m.f = q.f || ''; m.why = two(q.why); m.checks = q.checks || []; if (q.a) m.a = q.a.map((x, i) => ({ x: two(x), w: two((q.w || [])[i]), ok: i < (q.ok || 1) ? 1 : 0 })); if (q.t === 'gap') { m.k = q.k.slice(); m.cs = q.cs || 0; } if (q.t === 'tf') m.tf = q.k; if (q.t === 'line') m.n = q.k; if (q.p) m.p = q.p.map(p => p.map(two)); if (q.o) m.o = q.o.map(two); return m; };
+  const toModel = q => { const m = blank(kind(q.t)[0], q.s, q.d || 2); m.q = two(q.q); m.g = q.g || ''; m.c = q.c || ''; m.c0 = m.c; m.ce = q.ce || ''; m.f = q.f || ''; m.why = two(q.why); m.checks = q.checks || []; if (q.a) m.a = q.a.map((x, i) => ({ x: two(x), w: two((q.w || [])[i]), ok: i < (q.ok || 1) ? 1 : 0 })); if (q.t === 'gap') { m.k = q.k.slice(); m.cs = q.cs || 0; } if (q.t === 'tf') m.tf = q.k; if (q.t === 'line') m.n = q.k; if (q.p) m.p = q.p.map(p => p.map(two)); if (q.o) m.o = q.o.map(two); return m; };
   const has = x => !!String(x[0]).trim(), en = m => [m.q, m.why, ...m.a.flatMap(a => [a.x, a.w]), ...m.p.flat(), ...m.o].some(x => String(x[1] || '').trim());
   const toQ = m => {
-    const q = { s: m.s, d: m.d, q: m.q }; if (m.c.trim()) { q.c = m.c.replace(/\s+$/, ''); if (m.g) q.g = m.g; } if (m.f) q.f = m.f; if (has(m.why)) q.why = m.why; if (m.checks.length) q.checks = m.checks;
+    const q = { s: m.s, d: m.d, q: m.q }; if (m.c.trim()) { q.c = m.c.replace(/\s+$/, ''); if (m.g) q.g = m.g; if (m.ce && m.c === m.c0) q.ce = m.ce; } if (m.f) q.f = m.f; if (has(m.why)) q.why = m.why; if (m.checks.length) q.checks = m.checks;
     if (m.t === 'choice') { const l = m.a.filter(a => has(a.x)), good = l.filter(a => a.ok), all = [...good, ...l.filter(a => !a.ok)]; q.t = good.length > 1 ? 'multi' : 'single'; q.a = all.map(a => a.x); q.w = all.map(a => a.w); q.ok = good.length; }
     else { q.t = m.t; if (m.t === 'tf') q.k = m.tf; if (m.t === 'gap') { q.k = m.k.map(x => x.trim()).filter(Boolean); if (m.cs) q.cs = 1; } if (m.t === 'line') q.k = m.n; if (m.t === 'pairs') q.p = m.p.filter(p => has(p[0]) && has(p[1])); if (m.t === 'order') q.o = m.o.filter(has); } return q;
   };

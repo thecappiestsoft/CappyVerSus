@@ -1,117 +1,117 @@
 # INF.02: bezpieczeństwo i licencje, systemy liczbowe i logika, serwis (treść własna CappySoft)
 = ochrona
-? [1] Przyszedł e-mail „z banku” z prośbą o hasło i linkiem. Jak nazywa się taki atak?
-+ Phishing § Wejdź na stronę banku, wpisując adres samodzielnie.
-- DDoS § Zalewa serwer ruchem.
-- Spoofing ARP § Podszywa się pod adres MAC w sieci lokalnej.
-- Brute force § Zgaduje hasło, próbując wielu kombinacji.
-? [2] Program zaszyfrował pliki w sekretariacie i żąda okupu. Co to za szkodliwe oprogramowanie?
-+ Ransomware § Najlepiej chroni kopia zapasowa trzymana poza siecią.
-- Keylogger § Zapisuje naciskane klawisze.
-- Adware § Wyświetla reklamy.
-- Spyware § Szpieguje, ale nie blokuje plików.
-? [2] Która zasada działania zapory jest najbezpieczniejsza dla ruchu przychodzącego?
-+ Blokuj wszystko, a zezwalaj tylko na potrzebne usługi § Nowa, zapomniana usługa nie będzie od razu dostępna z zewnątrz.
-- Zezwalaj na wszystko, a blokuj znane zagrożenia § Nieznane zagrożenie przejdzie.
-- Zezwalaj na wszystko w godzinach pracy § Atak też może przyjść w tych godzinach.
-- Blokuj tylko ping § Inne usługi zostają odsłonięte.
-? [2] Program ma licencję **GNU GPL**. Rozpowszechniasz własną zmienioną wersję. Co musisz zrobić?
-+ Udostępnić odbiorcom kod źródłowy na tej samej licencji § To zasada copyleft.
-- Zapłacić autorowi za każdą kopię § GPL tego nie wymaga.
-- Usunąć informację o autorach § Trzeba ją zachować.
-- Zakazać dalszego kopiowania § GPL pozwala na dalsze kopiowanie.
-?P [1] Uwierzytelnianie dwuskładnikowe chroni konto także wtedy, gdy ktoś pozna hasło.
-> Potrzebny jest jeszcze drugi składnik, na przykład kod z aplikacji.
-?F [2] Kopia zapasowa na drugiej partycji tego samego dysku chroni przed awarią dysku.
-> Obie partycje zginą razem z dyskiem.
-?F [2] Licencja OEM pozwala dowolnie przenosić system na kolejne komputery.
-> Zwykle jest przypisana do komputera, z którym ją sprzedano.
-? [2] Które hasła lub zwyczaje **osłabiają** ochronę konta? (kilka)
-+ To samo hasło w wielu serwisach § Wyciek z jednego otwiera pozostałe.
-+ Hasło z imieniem i rokiem urodzenia § Łatwo je zgadnąć.
-- Długa fraza z kilku losowych słów § To dobry sposób na silne hasło.
-- Menedżer haseł § Pomaga mieć wszędzie inne hasło.
-?L [2] Atak, w którym wiele komputerów naraz zalewa serwer ruchem, oznacza się skrótem ___.
+? [1] Przyszedł e-mail „z banku” z prośbą o hasło i linkiem. Jak nazywa się taki atak? ¦ An e-mail “from the bank” asks for your password and contains a link. What is this kind of attack called?
++ Phishing § Wejdź na stronę banku, wpisując adres samodzielnie. ¦ Go to the bank’s website by typing the address yourself.
+- DDoS § Zalewa serwer ruchem. ¦ It floods a server with traffic.
+- Spoofing ARP ¦ ARP spoofing § Podszywa się pod adres MAC w sieci lokalnej. ¦ It pretends to be another MAC address on the local network.
+- Brute force § Zgaduje hasło, próbując wielu kombinacji. ¦ It guesses a password by trying many combinations.
+? [2] Program zaszyfrował pliki w sekretariacie i żąda okupu. Co to za szkodliwe oprogramowanie? ¦ A program has encrypted the files in the school office and demands a ransom. What kind of malware is it?
++ Ransomware § Najlepiej chroni kopia zapasowa trzymana poza siecią. ¦ A backup kept offline is the best protection.
+- Keylogger § Zapisuje naciskane klawisze. ¦ It records the keys you press.
+- Adware § Wyświetla reklamy. ¦ It displays adverts.
+- Spyware § Szpieguje, ale nie blokuje plików. ¦ It spies but does not block files.
+? [2] Która zasada działania zapory jest najbezpieczniejsza dla ruchu przychodzącego? ¦ Which firewall rule is the safest for incoming traffic?
++ Blokuj wszystko, a zezwalaj tylko na potrzebne usługi ¦ Block everything and allow only the services you need § Nowa, zapomniana usługa nie będzie od razu dostępna z zewnątrz. ¦ A new, forgotten service will not be reachable from outside straight away.
+- Zezwalaj na wszystko, a blokuj znane zagrożenia ¦ Allow everything and block known threats § Nieznane zagrożenie przejdzie. ¦ An unknown threat will get through.
+- Zezwalaj na wszystko w godzinach pracy ¦ Allow everything during working hours § Atak też może przyjść w tych godzinach. ¦ An attack can come during those hours too.
+- Blokuj tylko ping ¦ Block only ping § Inne usługi zostają odsłonięte. ¦ Other services stay exposed.
+? [2] Program ma licencję **GNU GPL**. Rozpowszechniasz własną zmienioną wersję. Co musisz zrobić? ¦ A program has the **GNU GPL** licence. You distribute your own modified version. What must you do?
++ Udostępnić odbiorcom kod źródłowy na tej samej licencji ¦ Give the recipients the source code under the same licence § To zasada copyleft. ¦ This is the copyleft principle.
+- Zapłacić autorowi za każdą kopię ¦ Pay the author for every copy § GPL tego nie wymaga. ¦ The GPL does not require this.
+- Usunąć informację o autorach ¦ Remove the information about the authors § Trzeba ją zachować. ¦ It must be kept.
+- Zakazać dalszego kopiowania ¦ Forbid further copying § GPL pozwala na dalsze kopiowanie. ¦ The GPL allows further copying.
+?P [1] Uwierzytelnianie dwuskładnikowe chroni konto także wtedy, gdy ktoś pozna hasło. ¦ Two-factor authentication protects an account even when someone learns the password.
+> Potrzebny jest jeszcze drugi składnik, na przykład kod z aplikacji. ¦ The second factor is still needed, for example a code from an app.
+?F [2] Kopia zapasowa na drugiej partycji tego samego dysku chroni przed awarią dysku. ¦ A backup on a second partition of the same disk protects against disk failure.
+> Obie partycje zginą razem z dyskiem. ¦ Both partitions will be lost together with the disk.
+?F [2] Licencja OEM pozwala dowolnie przenosić system na kolejne komputery. ¦ An OEM licence lets you freely move the system to further computers.
+> Zwykle jest przypisana do komputera, z którym ją sprzedano. ¦ It is usually tied to the computer it was sold with.
+? [2] Które hasła lub zwyczaje **osłabiają** ochronę konta? (kilka) ¦ Which passwords or habits **weaken** the protection of an account? (several)
++ To samo hasło w wielu serwisach ¦ The same password on many websites § Wyciek z jednego otwiera pozostałe. ¦ A leak from one opens the others.
++ Hasło z imieniem i rokiem urodzenia ¦ A password with a first name and year of birth § Łatwo je zgadnąć. ¦ It is easy to guess.
+- Długa fraza z kilku losowych słów ¦ A long phrase of several random words § To dobry sposób na silne hasło. ¦ This is a good way to make a strong password.
+- Menedżer haseł ¦ A password manager § Pomaga mieć wszędzie inne hasło. ¦ It helps you have a different password everywhere.
+?L [2] Atak, w którym wiele komputerów naraz zalewa serwer ruchem, oznacza się skrótem ___. ¦ An attack in which many computers flood a server with traffic at once is known by the abbreviation ___.
 + DDoS
-> Pierwsze D oznacza rozproszony (distributed).
-?L [2] Szyfrowanie całego dysku w Windows Pro zapewnia funkcja ___.
+> Pierwsze D oznacza rozproszony (distributed). ¦ The first D stands for distributed.
+?L [2] Szyfrowanie całego dysku w Windows Pro zapewnia funkcja ___. ¦ In Windows Pro, the feature that encrypts the whole disk is ___.
 + BitLocker
-> Klucz odzyskiwania przechowuj poza tym komputerem.
-?D [2] Połącz licencję z jej cechą.
-: freeware => używasz za darmo, bez kodu źródłowego
-: trial => działa przez ograniczony czas
-: open source => masz dostęp do kodu źródłowego
-: OEM => sprzedawana razem ze sprzętem
-> Freeware bywa darmowe tylko do użytku domowego, dlatego czytaj warunki.
-?D [2] Połącz kopię zapasową z tym, co obejmuje.
-: pełna => wszystkie dane
-: różnicowa => zmiany od ostatniej pełnej
-: przyrostowa => zmiany od ostatniej kopii dowolnego rodzaju
-> Przyrostowa jest najmniejsza, ale do odtworzenia potrzeba całego łańcucha.
-?K [2] Komputer w pracowni jest zainfekowany. Ułóż działania.
-1. odłączenie od sieci
-2. skanowanie z czystego nośnika
-3. usunięcie zagrożenia albo odtworzenie systemu
-4. aktualizacja systemu i zmiana haseł
-5. ponowne podłączenie do sieci
-> Najpierw zatrzymaj rozprzestrzenianie, potem naprawiaj.
+> Klucz odzyskiwania przechowuj poza tym komputerem. ¦ Keep the recovery key somewhere other than this computer.
+?D [2] Połącz licencję z jej cechą. ¦ Match the licence with its feature.
+: freeware => używasz za darmo, bez kodu źródłowego ¦ free to use, without the source code
+: trial => działa przez ograniczony czas ¦ works for a limited time
+: open source => masz dostęp do kodu źródłowego ¦ you have access to the source code
+: OEM => sprzedawana razem ze sprzętem ¦ sold together with hardware
+> Freeware bywa darmowe tylko do użytku domowego, dlatego czytaj warunki. ¦ Freeware is sometimes free only for home use, so read the terms.
+?D [2] Połącz kopię zapasową z tym, co obejmuje. ¦ Match the backup with what it includes.
+: pełna ¦ full => wszystkie dane ¦ all the data
+: różnicowa ¦ differential => zmiany od ostatniej pełnej ¦ changes since the last full one
+: przyrostowa ¦ incremental => zmiany od ostatniej kopii dowolnego rodzaju ¦ changes since the last backup of any kind
+> Przyrostowa jest najmniejsza, ale do odtworzenia potrzeba całego łańcucha. ¦ An incremental backup is the smallest, but restoring needs the whole chain.
+?K [2] Komputer w pracowni jest zainfekowany. Ułóż działania. ¦ A computer in the lab is infected. Order the actions.
+1. odłączenie od sieci ¦ disconnecting it from the network
+2. skanowanie z czystego nośnika ¦ scanning from a clean medium
+3. usunięcie zagrożenia albo odtworzenie systemu ¦ removing the threat or restoring the system
+4. aktualizacja systemu i zmiana haseł ¦ updating the system and changing passwords
+5. ponowne podłączenie do sieci ¦ reconnecting it to the network
+> Najpierw zatrzymaj rozprzestrzenianie, potem naprawiaj. ¦ Stop the spread first, then repair.
 = cyfry
 @ Python/systemy
-? [2] Rysunek przedstawia bramkę logiczną. Która to bramka?
+? [2] Rysunek przedstawia bramkę logiczną. Która to bramka? ¦ The drawing shows a logic gate. Which one is it?
 ^ i2-nand
-+ NAND § Kształt AND z kółkiem na wyjściu, czyli z zaprzeczeniem.
-- AND § Tak samo wygląda, ale bez kółka.
-- OR § Ma wklęsły tył i ostry przód.
-- NOT § Ma jedno wejście i kształt trójkąta.
-? [2] Która bramka daje 1 tylko wtedy, gdy wejścia są **różne**?
-+ XOR § Dla 0 i 1 oraz 1 i 0 daje 1.
-- OR § Daje 1 także dla dwóch jedynek.
-- AND § Wymaga dwóch jedynek.
-- NOR § Daje 1 tylko dla dwóch zer.
-?P [1] Jeden bajt pozwala zapisać 256 różnych wartości.
-> 2 do potęgi 8 to 256, czyli wartości od 0 do 255.
-?F [2] 1 KiB to dokładnie 1000 bajtów.
-> 1 KiB = 1024 B. Tysiąc bajtów to 1 kB.
-?L [2] Plik ma 50 MB (megabajtów). Łączem 100 Mb/s w idealnych warunkach pobierze się w ___ s.
++ NAND § Kształt AND z kółkiem na wyjściu, czyli z zaprzeczeniem. ¦ The AND shape with a circle at the output, which means negation.
+- AND § Tak samo wygląda, ale bez kółka. ¦ It looks the same but without the circle.
+- OR § Ma wklęsły tył i ostry przód. ¦ It has a curved-in back and a pointed front.
+- NOT § Ma jedno wejście i kształt trójkąta. ¦ It has one input and a triangular shape.
+? [2] Która bramka daje 1 tylko wtedy, gdy wejścia są **różne**? ¦ Which gate gives 1 only when the inputs are **different**?
++ XOR § Dla 0 i 1 oraz 1 i 0 daje 1. ¦ It gives 1 for 0 and 1, and for 1 and 0.
+- OR § Daje 1 także dla dwóch jedynek. ¦ It also gives 1 for two ones.
+- AND § Wymaga dwóch jedynek. ¦ It needs two ones.
+- NOR § Daje 1 tylko dla dwóch zer. ¦ It gives 1 only for two zeros.
+?P [1] Jeden bajt pozwala zapisać 256 różnych wartości. ¦ One byte can store 256 different values.
+> 2 do potęgi 8 to 256, czyli wartości od 0 do 255. ¦ 2 to the power of 8 is 256, that is values from 0 to 255.
+?F [2] 1 KiB to dokładnie 1000 bajtów. ¦ 1 KiB is exactly 1000 bytes.
+> 1 KiB = 1024 B. Tysiąc bajtów to 1 kB. ¦ 1 KiB = 1024 B. A thousand bytes is 1 kB.
+?L [2] Plik ma 50 MB (megabajtów). Łączem 100 Mb/s w idealnych warunkach pobierze się w ___ s. ¦ A file is 50 MB (megabytes). Over a 100 Mb/s link in ideal conditions it will download in ___ s.
 + 4
-> 50 MB to 400 Mb, a 400 : 100 = 4.
-?D [2] Połącz bramkę z wynikiem dla wejść 1 i 1.
+> 50 MB to 400 Mb, a 400 : 100 = 4. ¦ 50 MB is 400 Mb, and 400 : 100 = 4.
+?D [2] Połącz bramkę z wynikiem dla wejść 1 i 1. ¦ Match the gate with its result for the inputs 1 and 1.
 ^ i2-bramki
-: AND => daje 1
-: NAND => daje 0
-> NAND to zaprzeczony AND, więc wyniki zawsze są przeciwne.
-?K [2] Ułóż liczby od najmniejszej.
-1. `1010` dwójkowo
-2. `13` dziesiętnie
-3. `17` ósemkowo
-4. `12` szesnastkowo
-> To kolejno 10, 13, 15 i 18.
+: AND => daje 1 ¦ gives 1
+: NAND => daje 0 ¦ gives 0
+> NAND to zaprzeczony AND, więc wyniki zawsze są przeciwne. ¦ NAND is a negated AND, so the results are always opposite.
+?K [2] Ułóż liczby od najmniejszej. ¦ Order the numbers from the smallest.
+1. `1010` dwójkowo ¦ `1010` in binary
+2. `13` dziesiętnie ¦ `13` in decimal
+3. `17` ósemkowo ¦ `17` in octal
+4. `12` szesnastkowo ¦ `12` in hexadecimal
+> To kolejno 10, 13, 15 i 18. ¦ In turn these are 10, 13, 15 and 18.
 = serwis
-? [1] Co powinno się znaleźć w karcie naprawy już przy **przyjęciu** sprzętu?
-+ Opis usterki i widocznych uszkodzeń § Chroni obie strony przed sporem.
-- Hasła klienta do poczty § Nie są potrzebne do naprawy.
-- Ostateczny koszt części § Znany jest dopiero po diagnozie.
-- Wyniki testów po naprawie § Wpisuje się je na końcu.
-? [2] Pokrętło miernika ustawiono jak na rysunku. Co można nim teraz bezpiecznie zmierzyć?
+? [1] Co powinno się znaleźć w karcie naprawy już przy **przyjęciu** sprzętu? ¦ What should be in the repair form right when the equipment is **accepted**?
++ Opis usterki i widocznych uszkodzeń ¦ A description of the fault and visible damage § Chroni obie strony przed sporem. ¦ It protects both sides from a dispute.
+- Hasła klienta do poczty ¦ The client’s e-mail passwords § Nie są potrzebne do naprawy. ¦ They are not needed for the repair.
+- Ostateczny koszt części ¦ The final cost of parts § Znany jest dopiero po diagnozie. ¦ It is only known after the diagnosis.
+- Wyniki testów po naprawie ¦ The results of tests after the repair § Wpisuje się je na końcu. ¦ They are entered at the end.
+? [2] Pokrętło miernika ustawiono jak na rysunku. Co można nim teraz bezpiecznie zmierzyć? ¦ The meter dial is set as in the drawing. What can you safely measure with it now?
 ^ i2-miernik
-+ Napięcie stałe z zasilacza komputera § Symbol V z linią ciągłą i przerywaną oznacza napięcie stałe.
-- Napięcie w gniazdku 230 V § Potrzebny jest zakres napięcia przemiennego, V z falką.
-- Rezystancję przewodu § Służy do tego zakres Ω.
-- Natężenie prądu § Wymaga zakresu A i włączenia miernika szeregowo.
-?P [2] Przed oddaniem dysku do serwisu warto zrobić kopię danych i je zabezpieczyć.
-> Dysk może zostać wymieniony, a dane mogą zobaczyć obce osoby.
-?L [2] Stan dysku, na przykład liczbę przeniesionych sektorów, podaje mechanizm samodiagnostyki o skrócie ___.
++ Napięcie stałe z zasilacza komputera ¦ DC voltage from a computer power supply § Symbol V z linią ciągłą i przerywaną oznacza napięcie stałe. ¦ The symbol V with a solid and a dashed line means DC voltage.
+- Napięcie w gniazdku 230 V ¦ The voltage in a 230 V wall socket § Potrzebny jest zakres napięcia przemiennego, V z falką. ¦ You need the AC voltage range, V with a wave.
+- Rezystancję przewodu ¦ The resistance of a wire § Służy do tego zakres Ω. ¦ The Ω range is for that.
+- Natężenie prądu ¦ Current § Wymaga zakresu A i włączenia miernika szeregowo. ¦ It needs the A range and the meter connected in series.
+?P [2] Przed oddaniem dysku do serwisu warto zrobić kopię danych i je zabezpieczyć. ¦ Before handing over a disk for service, it is worth backing up the data and securing it.
+> Dysk może zostać wymieniony, a dane mogą zobaczyć obce osoby. ¦ The disk may be replaced and strangers may see the data.
+?L [2] Stan dysku, na przykład liczbę przeniesionych sektorów, podaje mechanizm samodiagnostyki o skrócie ___. ¦ The condition of a disk, for example the number of reallocated sectors, is reported by the self-monitoring system abbreviated as ___.
 + SMART | S.M.A.R.T.
-> Rosnąca liczba przeniesionych sektorów to sygnał, żeby od razu zrobić kopię.
-?K [2] Ułóż przebieg naprawy komputera klienta.
-1. przyjęcie i opis usterki
-2. diagnoza
-3. wycena i zgoda klienta
-4. naprawa
-5. testy
-6. wydanie sprzętu z dokumentem
-> Bez zgody klienta na koszt nie zaczyna się naprawy.
-?W [2] Tester skrętki pokazuje połączenia styków kabla prostego. Od którego wiersza zaczyna się błąd?
+> Rosnąca liczba przeniesionych sektorów to sygnał, żeby od razu zrobić kopię. ¦ A growing number of reallocated sectors is a sign to make a backup right away.
+?K [2] Ułóż przebieg naprawy komputera klienta. ¦ Order the stages of repairing a client’s computer.
+1. przyjęcie i opis usterki ¦ accepting it and describing the fault
+2. diagnoza ¦ diagnosis
+3. wycena i zgoda klienta ¦ quote and the client’s approval
+4. naprawa ¦ repair
+5. testy ¦ tests
+6. wydanie sprzętu z dokumentem ¦ returning the equipment with a document
+> Bez zgody klienta na koszt nie zaczyna się naprawy. ¦ The repair does not start until the client agrees to the cost.
+?W [2] Tester skrętki pokazuje połączenia styków kabla prostego. Od którego wiersza zaczyna się błąd? ¦ A cable tester shows the pin connections of a straight-through cable. On which line does the error start?
 ~
 1 - 1
 2 - 2
@@ -121,4 +121,4 @@
 6 - 3
 ~
 + 3
-> Żyły 3 i 6 zamieniono miejscami na jednym końcu. W kablu prostym numery muszą być takie same.
+> Żyły 3 i 6 zamieniono miejscami na jednym końcu. W kablu prostym numery muszą być takie same. ¦ Wires 3 and 6 were swapped at one end. In a straight-through cable the numbers must be the same.

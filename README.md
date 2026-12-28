@@ -12,7 +12,7 @@
 
 Można też podać samą pulę, na przykład `?pula=inf02,inf03`. Na dysku wystarczy jeden plik: `dist/CappyVerSus.html`.
 
-Pytania INF.02 są na razie tylko po polsku. Gra nie jest związana z CKE ani OKE, a pytania są własne.
+Gra i wszystkie pytania są po polsku i po angielsku. Gra nie jest związana z CKE ani OKE, a pytania są własne.
 
 ## Co gdzie leży
 
@@ -79,6 +79,7 @@ Zapis z CappyVerSus i CappyVerSus Technik Programista przechodzi sam przy pierws
 | `> tekst` | wyjaśnienie całego pytania |
 | `odpowiedź § tekst` | wyjaśnienie jednej odpowiedzi |
 | `polski ¦ english` | dwie wersje językowe |
+| `~en … ~` | angielska wersja bloku `~ … ~`, tyle samo wierszy |
 | `\§`, `\¦` | zwykły znak, a nie podział |
 | `@ https://adres\|tytuł\|title` | źródło dla kolejnych pytań |
 | `^ nazwa` | rysunek z `js/figures.js` albo `js/figures-inf02.js` |
