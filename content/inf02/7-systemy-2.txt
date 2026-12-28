@@ -189,7 +189,7 @@
 ?D [2] Połącz polecenie Linuksa z działaniem. ¦ Match the Linux command with what it does.
 : `find` => szuka plików ¦ looks for files
 : `grep` => szuka tekstu w plikach ¦ looks for text in files
-: `sort` => porządkuje wiersze ¦ sorts lines
+: `sort` => układa wiersze ¦ sorts lines
 : `wc` => liczy wiersze i słowa ¦ counts lines and words
 > Łączysz je potokiem w większe narzędzia. ¦ You combine them into larger tools with a pipe.
 ?D [2] Połącz plik Linuksa z zawartością. ¦ Match the Linux file with its contents.
