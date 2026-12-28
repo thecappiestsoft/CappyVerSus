@@ -1,5 +1,7 @@
 # CappyVerSus
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyVerSus na CappySoft.pl](https://cappysoft.pl/2026/12/28/cappyversus-inf02-inf03-inf04/)
+
 **Gra quizowa przed egzaminem zawodowym, z kapibarami.** Wybierasz zawód i grasz: w pojedynku, w drużynach, w turnieju albo całą klasą z telefonów (CappyRoom). Bez kont, także offline.
 
 | Zawód | Kwalifikacje | Adres |
