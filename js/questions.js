@@ -71,7 +71,7 @@
   };
   const PUB = ['t', 's', 'sn', 'd', 'q', 'c', 'ce', 'g', 'f', 'opts', 'left', 'claim', 'num'], REV = ['key', 'w', 'why', 'right', 'why2', 'l', 'pk', 'gs'];
   const take = (q, k) => { const o = {}; for (const x of k) if (q[x] !== undefined && q[x] !== null) o[x] = q[x]; return o; };
-  Q.pub = q => take(q, PUB); Q.rev = q => ({ ...take(q, REV), id: q.base });
+  Q.pub = q => take(q, PUB); /* na czas czytania: sama treść, bez odpowiedzi */ Q.stem = q => take(q, ['t', 's', 'sn', 'd', 'q', 'c', 'ce', 'g', 'f']); Q.rev = q => ({ ...take(q, REV), id: q.base });
 
   /* odpowiedź z zewnątrz → poprawna postać albo null */
   Q.valid = (q, a) => {

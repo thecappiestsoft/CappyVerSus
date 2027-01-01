@@ -55,6 +55,12 @@ node tools/bundle.js
 
 Pytania, na które warto rzucić okiem przed lekcją: `content/inf02/NIEPEWNE.md`.
 
+## Czas
+
+Przed meczem ustawia się **czas na pytanie** (dobierany to co najmniej 20 s) i **czas na czytanie** (domyślnie 10 s, od 0 do 30 s): najpierw widać samo pytanie, potem odpowiedzi i dopiero wtedy rusza zegar. Czytanie nie obniża premii za szybkość. Nie ma go w buzzerze, sprincie, mini egzaminie i grze bez limitu.
+
+W czasie gry **Pokaż odpowiedzi** kończy czytanie, a **Zakończ pytanie** nie czeka na resztę. Gdy odpowiedzą wszystkie podłączone osoby, pytanie kończy się samo. Wybranym osobom można dać 1,5 albo 2 razy więcej czasu (w pokoju: „Więcej czasu dla wybranych osób”, na jednym urządzeniu: lista „fory”). W meczu rankingowym fory nie działają.
+
 ## Kreator pytań
 
 Zakładka „Pytania”. Każdy rodzaj pytania ma formularz z podglądem, który można od razu rozwiązać. Działy dostają własne nazwy, a wiele pytań naraz da się wkleić z dokumentu lub arkusza. Kreator zapisuje ten sam tekst, który opisuje tabela „Zapis pytań”, więc pliki z dawnych gier działają. Kod: `js/kreator.js` (formularze) i `js/qwrite.js` (zapis i wklejanie).
