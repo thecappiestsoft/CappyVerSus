@@ -16,7 +16,7 @@
   E.each = each; E.note = (M, k, d) => M.q.notes.push({ k, ...d }); E.brk = M => { if (M.q) M.q.brk = 1; };
 
   /* ---- konfiguracja ---- */
-  E.DEF = { cats: [], diff: [], types: [], n: 10, time: 'auto', speed: 50, explain: 'q', repeat: false, tie: 'sudden', ranked: false, jokers: [], mods: [], lives: 3, bo: 3, setLen: 5, every: 2, sprint: 60, cupq: 4, goal: 70, auto: 0, board: 5, fb: 'close', teams: 2 };
+  E.DEF = { cats: [], diff: [], types: [], n: 10, time: 'auto', speed: 50, explain: 'q', repeat: false, tie: 'sudden', ranked: false, jokers: [], mods: [], lives: 3, bo: 3, setLen: 5, every: 2, sprint: 60, cupq: 4, goal: 70, auto: 0, read: 10, board: 5, fb: 'close', teams: 2 };
   const LIST = { cats: Object.keys((globalThis.KQ || {}).SECTIONS || {}), diff: [1, 2, 3], types: Object.keys(Q ? Q.TYPES : {}), jokers: ['half', 'time', 'hint', 'swap', 'double'], mods: ['double', 'streak', 'comeback', 'mastery'] };
   /* sprawdza i przycina ustawienia; reguły rankingowe i ustawienia narzucone przez tryb wygrywają z wyborem */
   E.config = (mode, raw = {}) => {
@@ -24,7 +24,7 @@
     c.packs = [...new Set((Array.isArray(raw.packs) ? raw.packs : []).filter(p => typeof p === 'string' && Object.prototype.hasOwnProperty.call(KV.PACKS, p) && !KV.PACKS[p].hidden))]; if (!c.packs.length) c.packs = KV.G.packs.slice(); c.w = Object.fromEntries(c.packs.map(p => [p, Math.round(num(raw.w && raw.w[p], 5, 1, 9))])); c.one = c.packs.includes(raw.one) ? raw.one : c.packs[0];
     for (const k in LIST) c[k] = list(k); c.n = ints('n', 1, 100); c.time = raw.time === 'auto' ? 'auto' : raw.time === undefined ? D.time : Math.round(num(raw.time, 20, 0, 300)); c.speed = pick('speed', [0, 25, 50]);
     c.explain = pick('explain', ['q', 'round', 'match']); c.repeat = raw.repeat === undefined ? D.repeat : !!raw.repeat; c.tie = pick('tie', ['draw', 'sudden', 'extra', 'stats']); c.ranked = !!(raw.ranked === undefined ? D.ranked : raw.ranked) && m.ranked !== false; c.fb = pick('fb', ['now', 'close']);
-    c.lives = ints('lives', 1, 9); c.bo = pick('bo', [3, 5]); c.setLen = ints('setLen', 3, 10); c.every = ints('every', 1, 5); c.sprint = ints('sprint', 20, 300); c.cupq = ints('cupq', 2, 10); c.goal = ints('goal', 30, 100); c.auto = Math.round(num(raw.auto, D.auto, 0, 60)); c.board = ints('board', 0, 20); c.teams = ints('teams', 2, 6);
+    c.lives = ints('lives', 1, 9); c.bo = pick('bo', [3, 5]); c.setLen = ints('setLen', 3, 10); c.every = ints('every', 1, 5); c.sprint = ints('sprint', 20, 300); c.cupq = ints('cupq', 2, 10); c.goal = ints('goal', 30, 100); c.auto = Math.round(num(raw.auto, D.auto, 0, 60)); c.board = ints('board', 0, 20); c.teams = ints('teams', 2, 6); c.read = ints('read', 0, 60);
     { const s = Q.sections(c.packs); c.cats = c.cats.filter(x => s.includes(x)); }
     if (Array.isArray(raw.only) && raw.only.length) c.only = raw.only.filter(x => typeof x === 'string').slice(0, 2000); if (raw.gs && typeof raw.gs === 'object') c.gs = Object.fromEntries(Object.entries(raw.gs).filter(([k, v]) => k.startsWith('g:') && Number.isInteger(v)).slice(0, 200));
     Object.assign(c, m.lock || {}); if (c.ranked) { c.mods = c.mods.filter(x => x !== 'comeback'); c.jokers = c.jokers.filter(x => x !== 'double'); c.speed = Math.min(c.speed, 25); /* własne pytania zna tylko część osób, więc nie mieszamy ich z pakietami */ if (c.packs.some(p => p !== 'own')) c.packs = c.packs.filter(p => p !== 'own'); if (!c.packs.includes(c.one)) c.one = c.packs[0]; delete c.only; }
@@ -37,7 +37,7 @@
     M.tr = [...(m.traits || []), ...M.cfg.mods.filter(x => !(m.traits || []).includes(x))]; M.N = M.cfg.n; if (m.teams) for (const t of teams.slice(0, 6)) { M.teams.push({ id: t.id, name: t.name }); M.T[t.id] = { bonus: 0, lives: 0, out: 0 }; }
     for (const p of players) add(M, p); if (M.cfg.ranked || m.hand === false) M.players.forEach(p => p.hand = 0); each(M, 'init'); to(M, 'LOBBY'); return M;
   };
-  const add = (M, p) => { M.players.push({ id: p.id, nick: p.nick, look: p.look || {}, team: M.teams.some(t => t.id === p.team) ? p.team : M.teams.length ? M.teams[M.players.length % M.teams.length].id : null, bot: p.bot || 0, hand: [1, 2].includes(p.hand) ? p.hand : 0, on: p.on !== false }); M.S[p.id] = { pts: 0, ok: 0, bad: 0, none: 0, str: 0, best: 0, ms: 0, cats: {}, jok: [], out: 0, lives: M.cfg.lives, hold: 0 }; };
+  const add = (M, p) => { M.players.push({ id: p.id, nick: p.nick, look: p.look || {}, team: M.teams.some(t => t.id === p.team) ? p.team : M.teams.length ? M.teams[M.players.length % M.teams.length].id : null, bot: p.bot || 0, hand: [1, 2, 3, 4].includes(p.hand) ? p.hand : 0, on: p.on !== false }); M.S[p.id] = { pts: 0, ok: 0, bad: 0, none: 0, str: 0, best: 0, ms: 0, cats: {}, jok: [], out: 0, lives: M.cfg.lives, hold: 0 }; };
   E.fits = (mode, n) => { const m = KV.modes.get(mode); return n >= m.min && n <= m.max; };
   E.start = (M, now) => { to(M, 'COUNTDOWN'); M.at = now; M.until = now + 3000; ev(M, now, 'MATCH_STARTED'); };
 
@@ -51,16 +51,20 @@
   E.top = M => { const r = M.teams.length ? E.teamRank(M) : E.rank(M); return r.filter(x => x.place === 1).map(x => x.id); };
 
   /* ---- pytanie ---- */
-  const draw = E.draw = (M, sp) => { const e = Q.pick(M, sp); if (!e) return null; M.used.push(e.base); const o = Q.prepare(M, e); o.lim = Math.round((M.cfg.time === 'auto' ? o.est : M.cfg.time) * 1000 * (sp.time || 1)); return o; };
-  const limit = E.limit = (M, p) => { const q = M.q, o = q.list[q.of[p]]; if (q.sprint) return M.cfg.sprint * 1000; if (!o || !o.lim) return 0; return Math.round(o.lim * (P(M, p).hand === 2 ? .7 : 1)) + (q.ext[p] || 0); };
+  /* Czas na czytanie: przez cfg.read sekund widać samo pytanie, a q.t0 (początek liczenia odpowiedzi) leży w przyszłości, więc czytanie nie zabiera ani czasu, ani premii za szybkość.
+     Bez tej fazy zostają tryby na refleks (buzzer, sprint), gra bez limitu i przejęcie pytania, które wszyscy już znają. */
+  const readMs = M => { const q = M.q; return M.cfg.time !== 0 && !q.shared && !q.sprint && !q.stage ? M.cfg.read * 1000 : 0; }, clock = (M, now) => M.ph === 'PAUSED' ? M.pat : now, later = (M, p, now) => M.q.rdon && M.q.t0[p] > clock(M, now) ? M.q.t0[p] : 0;
+  const SLOW = { 3: 1.5, 4: 2 }; /* fory: więcej czasu */
+  const draw = E.draw = (M, sp) => { const e = Q.pick(M, sp); if (!e) return null; M.used.push(e.base); const o = Q.prepare(M, e); o.lim = Math.round((M.cfg.time === 'auto' ? Math.max(20, o.est) : M.cfg.time) * 1000 * (sp.time || 1)); return o; };
+  const limit = E.limit = (M, p) => { const q = M.q, o = q.list[q.of[p]]; if (q.sprint) return M.cfg.sprint * 1000; if (!o || !o.lim) return 0; return Math.round(o.lim * (P(M, p).hand === 2 ? .7 : SLOW[P(M, p).hand] || 1)) + (q.ext[p] || 0); };
   function open(M, now) {
     const m = KV.modes.get(M.mode), sp = { d: 0, sec: null, types: E.types(m, M.cfg), mult: 1, base: 100, time: 1, tags: [], strict: !!m.types }; each(M, 'spec', sp);
     const q = M.q = { list: [], of: {}, who: [], t0: {}, ans: {}, gain: {}, ext: {}, cut: {}, hint: {}, dbl: {}, notes: [], dead: [], tags: sp.tags, mult: sp.mult, base: sp.base, at: now, tips: {}, prev: {} };
     if (M.tb) { q.who = M.teams.length ? M.players.filter(p => M.tb.left.includes(p.team) && !p.gone).map(p => p.id) : M.tb.left.slice(); q.tb = 1; sp.d = sp.d || 0; } else q.who = first(M, 'actors') || alive(M);
     for (const r of E.rank(M)) q.prev[r.id] = r.place; const dealt = !M.tb && first(M, 'deal', q, sp); if (!dealt) { const o = draw(M, sp); if (o) { q.list.push(o); for (const p of M.players) q.of[p.id] = 0; } }
     if (!q.list.length) { M.dry = 1; return finish(M, now, true); }
-    M.n++; M.cdone = []; to(M, 'QUESTION_ACTIVE'); M.until = 0; if (!M.tb) first(M, 'opened', now); for (const p of q.who) if (!(M.seat && !P(M, p).bot) || q.shared) q.t0[p] = now;
-    if (M.seat && !q.shared) { const h = q.who.filter(p => !P(M, p).bot); if (h.length === 1 && M.players.filter(p => !p.bot && !p.gone).length === 1) q.t0[h[0]] = now; q.line = h.map((_, i) => h[(i + M.n) % h.length]); }
+    M.n++; M.cdone = []; to(M, 'QUESTION_ACTIVE'); M.until = 0; if (!M.tb) first(M, 'opened', now); const wait = readMs(M); if (wait) q.rd = now + wait, q.rdon = 1; for (const p of q.who) if (!(M.seat && !P(M, p).bot) || q.shared) q.t0[p] = now + wait;
+    if (M.seat && !q.shared) { const h = q.who.filter(p => !P(M, p).bot); if (h.length === 1 && M.players.filter(p => !p.bot && !p.gone).length === 1) q.t0[h[0]] = now + wait; q.line = h.map((_, i) => h[(i + M.n) % h.length]); }
     ev(M, now, 'QUESTION_STARTED', { n: M.n });
   }
   /* kto teraz trzyma urządzenie (gra na jednym ekranie) */
@@ -70,9 +74,9 @@
 
   function answer(M, a, now) {
     const q = M.q, p = a.p; if (M.ph !== 'QUESTION_ACTIVE') return 'closed'; if (a.seq !== undefined && a.seq !== M.n) return 'old'; if (!P(M, p)) return 'who';
-    if (q.tipper && q.tipper.includes(p)) { const o = q.list[q.of[p]], v = Q.valid(o, a.a); if (v === null) return 'bad'; q.tips[p] = v; return ''; }
+    if (q.tipper && q.tipper.includes(p)) { if (q.rd > now) return 'read'; const o = q.list[q.of[p]], v = Q.valid(o, a.a); if (v === null) return 'bad'; q.tips[p] = v; return ''; }
     if (q.turn) { if (q.turn.p !== p) return 'turn'; } else if (q.shared) return 'buzz';
-    const gh = ghost(M, p); if (!gh && !q.who.includes(p)) return 'who'; if (q.ans[p] && !q.sprint) return 'twice'; const t = gh ? q.at : q.turn ? q.turn.t0 : q.t0[p]; if (t === undefined) return 'wait';
+    const gh = ghost(M, p); if (!gh && !q.who.includes(p)) return 'who'; if (q.ans[p] && !q.sprint) return 'twice'; const t = gh ? q.rd || q.at : q.turn ? q.turn.t0 : q.t0[p]; if (t === undefined) return 'wait'; if (q.rdon && t > now) return 'read';
     if (q.sprint) return KV.traits.sprint.answer(M, a, now); const o = q.list[q.of[p]], v = Q.valid(o, a.a); if (v === null) return 'bad'; if (q.dead.length && q.dead.includes(v)) return 'bad'; if (q.cut[p] && q.cut[p].includes(v)) return 'bad';
     const lim = q.turn ? q.turn.lim : limit(M, p), ms = Math.max(0, now - t - clamp(a.adj || 0, 0, 300)); if (lim && ms > lim + 400) return 'late';
     const g = Q.grade(o, v), r = { a: v, ms: lim ? Math.min(ms, lim) : ms, ...g }; ev(M, now, 'ANSWER_ACCEPTED', { p });
@@ -93,7 +97,7 @@
   const stats = E.stats = (M, p, o, r, gh) => { const s = M.S[p], c = s.cats[o.s] = s.cats[o.s] || [0, 0]; c[1]++; if (r.ok) c[0]++; if (gh) { s.gok = (s.gok || 0) + (r.ok ? 1 : 0); return; } if (r.ok) { s.ok++; s.str++; s.best = Math.max(s.best, s.str); } else { r.none ? s.none++ : s.bad++; s.str = 0; } s.ms += Math.round(r.ms); };
   /* punkty = (podstawa + szybkość) × mnożnik + dodatki; wynik nigdy nie spada poniżej zera */
   const score = E.score = (M, p, o, r) => {
-    const q = M.q, c = { ok: r.ok, part: r.part, ms: r.ms, lim: limit(M, p), base: r.ok ? q.base : Math.round(q.base * .5 * r.part), bonus: 0, mult: q.mult, add: [], o, none: r.none }; stats(M, p, o, r);
+    const q = M.q, c = { ok: r.ok, part: r.part, ms: r.ms, lim: SLOW[P(M, p).hand] ? o.lim + (q.ext[p] || 0) : limit(M, p), base: r.ok ? q.base : Math.round(q.base * .5 * r.part), bonus: 0, mult: q.mult, add: [], o, none: r.none }; stats(M, p, o, r);
     if (r.ok && M.cfg.speed && c.lim) c.bonus = E.speed(M.cfg.speed, c.ms, c.lim); if (M.tb) { q.gain[p] = { pts: 0, parts: [] }; return; }
     each(M, 'score', p, c); if (q.dbl[p]) { if (r.ok) c.mult *= 2; else c.add.push(['joker', -50]); } let v = (c.base + c.bonus) * c.mult; const parts = []; if (c.base) parts.push([r.ok ? 'ok' : 'part', c.base]); if (c.bonus) parts.push(['speed', c.bonus]); if (c.mult !== 1 && v) parts.push(['mult', c.mult]);
     if (P(M, p).hand === 1 && v) { v *= .75; parts.push(['hand', 75]); } for (const x of c.add) if (x[1]) { v += x[1]; parts.push(x); } E.give(M, p, Math.round(v), parts);
@@ -126,23 +130,24 @@
 
   /* ---- jokery: każdy raz na mecz ---- */
   function joker(M, a, now) {
-    const q = M.q, p = a.p, k = a.k, s = M.S[p]; if (M.ph !== 'QUESTION_ACTIVE' || !s) return 'closed'; if (!M.cfg.jokers.includes(k) || s.jok.includes(k)) return 'used'; if (q.shared || q.sprint || M.tb || !q.who.includes(p) || q.ans[p] || q.t0[p] === undefined || q.dead.length) return 'no';
+    const q = M.q, p = a.p, k = a.k, s = M.S[p]; if (M.ph !== 'QUESTION_ACTIVE' || !s) return 'closed'; if (!M.cfg.jokers.includes(k) || s.jok.includes(k)) return 'used'; if (q.shared || q.sprint || M.tb || !q.who.includes(p) || q.ans[p] || q.t0[p] === undefined || (q.rdon && q.t0[p] > now) || q.dead.length) return 'no';
     const o = q.list[q.of[p]], lim = limit(M, p); if (lim && now - q.t0[p] > lim) return 'late';
     if (k === 'half') { if (o.t !== 'single' || o.opts.length < 4) return 'no'; q.cut[p] = Q.shuffle(M, o.opts.map((_, i) => i).filter(i => i !== o.key)).slice(0, 2); }
     else if (k === 'time') { if (!lim) return 'no'; q.ext[p] = (q.ext[p] || 0) + 5000; } else if (k === 'hint') { const h = Q.hint(M, o); if (!h) return 'no'; q.hint[p] = h; }
-    else if (k === 'swap') { const n = draw(M, { d: o.d, types: [o.t], time: o.lim && M.cfg.time !== 'auto' ? o.lim / 1000 / M.cfg.time : 1 }); if (!n) return 'no'; q.list.push(n); q.of[p] = q.list.length - 1; q.t0[p] = now; delete q.cut[p]; delete q.hint[p]; }
+    else if (k === 'swap') { const n = draw(M, { d: o.d, types: [o.t], time: o.lim && M.cfg.time !== 'auto' ? o.lim / 1000 / M.cfg.time : 1 }); if (!n) return 'no'; q.list.push(n); q.of[p] = q.list.length - 1; q.t0[p] = now + readMs(M); q.rdon = 1; delete q.cut[p]; delete q.hint[p]; }
     else q.dbl[p] = 1; s.jok.push(k); ev(M, now, 'JOKER', { p, k }); return '';
   }
-  const shift = (M, d) => { if (M.until) M.until += d; if (M.ch) M.ch.at += d; const q = M.q; if (q) { q.at += d; for (const p in q.t0) q.t0[p] += d; if (q.turn) q.turn.t0 += d; if (q.bz) q.bz.until += d; if (q.sprint) for (const p in q.sp) q.sp[p].lock += d; } };
+  const shift = (M, d) => { if (M.until) M.until += d; if (M.ch) M.ch.at += d; const q = M.q; if (q) { q.at += d; if (q.rd) q.rd += d; for (const p in q.t0) q.t0[p] += d; if (q.turn) q.turn.t0 += d; if (q.bz) q.bz.until += d; if (q.sprint) for (const p in q.sp) q.sp[p].lock += d; } };
 
   /* Jedyne wejście zmieniające mecz. Zwraca '' albo kod odmowy; zła akcja niczego nie zmienia. */
   E.act = (M, a, now) => {
     switch (a.type) {
       case 'answer': { const r = answer(M, a, now); if (r) ev(M, now, 'ANSWER_REJECTED', { p: a.p, why: r }); return r; }
       case 'buzz': return M.ph === 'QUESTION_ACTIVE' && M.q.shared && P(M, a.p) ? KV.traits.buzz.press(M, a, now) : 'closed';
-      case 'ready': if (M.ph !== 'QUESTION_ACTIVE' || E.seatNow(M) !== a.p || M.q.t0[a.p] !== undefined) return 'closed'; M.q.t0[a.p] = now; return '';
+      case 'ready': if (M.ph !== 'QUESTION_ACTIVE' || E.seatNow(M) !== a.p || M.q.t0[a.p] !== undefined) return 'closed'; M.q.t0[a.p] = now + readMs(M); M.q.rdon = 1; return '';
       case 'choose': { const c = M.ch; if (M.ph !== 'CHOICE' || !c.who.includes(a.p)) return 'closed'; if (a.p in c.got) return 'twice'; const l = c.mine ? c.mine[a.p] || c.opts : c.opts; if (!l.some(o => o.v === a.v)) return 'bad'; c.got[a.p] = a.v; if (c.who.every(p => p in c.got)) chosen(M, now); return ''; }
       case 'joker': return joker(M, a, now);
+      case 'show': { const q = M.q; let k = 0; if (M.ph !== 'QUESTION_ACTIVE') return 'closed'; for (const p in q.t0) if (q.t0[p] > now) { q.t0[p] = now; k = 1; } if (q.rd > now) { q.rd = now; k = 1; } return k ? '' : 'closed'; }
       case 'next': return proceed(M, now);
       case 'skip': if (M.ph === 'CHOICE') { chosen(M, now); return ''; } if (M.ph !== 'QUESTION_ACTIVE') return 'closed'; if (M.q.sprint) { for (const p of M.q.who) M.q.ans[p] = M.q.ans[p] || { done: 1 }; } if (M.q.turn) { M.q.turn = null; } M.q.over = 1; close(M, now); return '';
       case 'time': { if (M.ph !== 'QUESTION_ACTIVE' || M.q.sprint) return 'closed'; const s = clamp(Math.round(+a.s || 0), 5, 120) * 1000; for (const o of M.q.list) if (o.lim) o.lim += s; return ''; }
@@ -164,7 +169,7 @@
     if (M.ph === 'COUNTDOWN' && now >= M.until) { M.until = 0; step(M, now); return true; }
     if (M.ph === 'CHOICE') { const bots = M.ch.who.every(p => p in M.ch.got || !P(M, p).on || P(M, p).gone); if ((M.until && now >= M.until) || (bots && !M.seat && now - M.ch.at > 3000)) { chosen(M, now); return true; } }
     if (M.ph === 'QUESTION_ACTIVE') {
-      const q = M.q, n = M.n; if (q.shared) return KV.traits.buzz.tick(M, now); if (q.sprint) return KV.traits.sprint.tick(M, now); let hit = false; const grace = M.net ? 700 : 0;
+      const q = M.q, n = M.n; if (q.shared) return KV.traits.buzz.tick(M, now); if (q.sprint) return KV.traits.sprint.tick(M, now); let hit = false; const grace = M.net ? 700 : 0; if (q.rdon && !(q.rd > now) && !Object.values(q.t0).some(t => t > now)) { q.rdon = 0; hit = true; }
       for (const p of q.who) { const l = limit(M, p); if (!q.ans[p] && l && q.t0[p] !== undefined && now > q.t0[p] + l + grace) { q.ans[p] = { a: null, ms: l, ok: false, part: 0, none: 1 }; hit = true; ev(M, now, 'TIMEOUT', { p }); } }
       settle(M, now); return hit || M.ph !== 'QUESTION_ACTIVE' || M.n !== n;
     }
@@ -178,13 +183,13 @@
   E.view = (M, now) => {
     const m = KV.modes.get(M.mode), ph = phase(M), sh = shown(M), rk = Object.fromEntries(E.rank(M).map(r => [r.id, r.place])), q = M.q, dk = dark(M), V = { id: M.id, mode: M.mode, ph, paused: M.ph === 'PAUSED' ? M.pwhy || 1 : 0, n: M.n, N: M.tr.some(t => (KV.traits[t] || {}).endless) ? 0 : M.N, seq: M.n, now, until: M.until || 0, tb: M.tb ? M.tb.k + (sh ? 0 : 1) : 0, ranked: M.cfg.ranked ? 1 : 0, dark: dk ? 1 : 0, seat: M.seat ? 1 : 0, explain: M.cfg.explain, x: first(M, 'view') || {} };
     for (const t of traits(M)) if (t.show) Object.assign(V.x, t.show(M));
-    V.players = M.players.map(p => { const s = M.S[p.id], o = { id: p.id, nick: p.nick, look: p.look, pts: dk ? null : s.pts, place: dk ? 0 : rk[p.id] }; if (p.team) o.team = p.team; if (p.bot) o.bot = 1; if (p.hand) o.hand = p.hand; if (s.out) o.out = 1; if (p.gone) o.gone = 1; if (!p.on) o.off = 1; if (m.traits && m.traits.includes('lives')) o.lives = s.lives; if (q && ph === 'QUESTION_ACTIVE') { if (q.ans[p.id] && !q.sprint) o.done = 1; if (q.who.includes(p.id)) o.in = 1; } if (q && sh && ph !== 'MATCH_RESULTS') { const a = q.ans[p.id]; if (a) o.ok = a.ok ? 1 : a.part > 0 ? .5 : 0; if (a && a.none) o.none = 1; if (q.gain[p.id]) o.g = q.gain[p.id].pts; o.up = (q.prev[p.id] || 0) - rk[p.id]; } return o; });
+    V.players = M.players.map(p => { const s = M.S[p.id], o = { id: p.id, nick: p.nick, look: p.look, pts: dk ? null : s.pts, place: dk ? 0 : rk[p.id] }; if (p.team) o.team = p.team; if (p.bot) o.bot = 1; if (p.hand && !SLOW[p.hand]) o.hand = p.hand; /* dodatkowego czasu nie pokazujemy innym */ if (s.out) o.out = 1; if (p.gone) o.gone = 1; if (!p.on) o.off = 1; if (m.traits && m.traits.includes('lives')) o.lives = s.lives; if (q && ph === 'QUESTION_ACTIVE') { if (q.ans[p.id] && !q.sprint) o.done = 1; if (q.who.includes(p.id)) o.in = 1; } if (q && sh && ph !== 'MATCH_RESULTS') { const a = q.ans[p.id]; if (a) o.ok = a.ok ? 1 : a.part > 0 ? .5 : 0; if (a && a.none) o.none = 1; if (q.gain[p.id]) o.g = q.gain[p.id].pts; o.up = (q.prev[p.id] || 0) - rk[p.id]; } return o; });
     if (M.teams.length) { const tr = Object.fromEntries(E.teamRank(M).map(r => [r.id, r])); V.teams = M.teams.map(t => ({ id: t.id, name: t.name, pts: dk ? null : tr[t.id].pts, place: dk ? 0 : tr[t.id].place, out: M.T[t.id].out ? 1 : 0, ...(m.traits.includes('tlives') ? { lives: M.T[t.id].lives } : {}) })); }
     if (M.ph === 'MATCH_RESULTS' || M.ph === 'ABORTED') { V.win = M.win || []; V.coop = m.coop ? (M.x.won ? 'win' : 'lose') : ''; V.dur = (M.end || now) - M.at; V.stats = Object.fromEntries(M.players.map(p => { const s = M.S[p.id], a = s.ok + s.bad + s.none; return [p.id, { ok: s.ok, all: a, best: s.best, avg: a ? Math.round(s.ms / a / 100) / 10 : 0, cats: s.cats }]; })); return V; }
     if (ph === 'CHOICE') V.ch = { k: M.ch.k, who: M.ch.who, opts: M.ch.opts, got: Object.keys(M.ch.got), info: M.ch.info };
     if (q && (ph === 'QUESTION_ACTIVE' || sh)) {
       const same = !q.sprint && new Set(q.who.map(p => q.of[p])).size < 2; V.q = { mult: q.mult, base: q.base, tags: q.tags, who: q.who, dead: q.dead, notes: sh ? q.notes : [], tip: q.tipper ? 1 : 0 }; if (q.sprint) V.q.sprint = M.cfg.sprint; const i0 = q.of[q.who[0]] || 0;
-      if (ph === 'QUESTION_ACTIVE') { if (same) { V.q.o = Q.pub(q.list[i0]); if (!M.seat || q.shared) V.q.end = end(M); } else if (!q.sprint) V.q.many = q.list.map((o, i) => ({ s: o.s, d: o.d, n: q.who.filter(p => q.of[p] === i).length })); if (q.shared) { V.q.buzz = 1; V.q.block = q.block; if (q.turn) V.q.turn = { p: q.turn.p, end: q.turn.t0 + q.turn.lim }; if (q.turn) V.q.held = q.held; } if (q.stage) V.q.stage = q.stage; }
+      if (ph === 'QUESTION_ACTIVE') { const w = M.seat ? E.seatNow(M) : null, rd = Math.max(0, ...(w ? [w] : q.who).filter(p => !q.ans[p]).map(p => later(M, p, now))), hide = rd || (w && q.t0[w] === undefined && readMs(M)); if (rd) V.q.rd = rd; if (same) { if (hide) V.q.rq = Q.stem(q.list[i0]); else V.q.o = Q.pub(q.list[i0]); if (!M.seat || q.shared) V.q.end = end(M); } else if (!q.sprint) V.q.many = q.list.map((o, i) => ({ s: o.s, d: o.d, n: q.who.filter(p => q.of[p] === i).length })); if (q.shared) { V.q.buzz = 1; V.q.block = q.block; if (q.turn) V.q.turn = { p: q.turn.p, end: q.turn.t0 + q.turn.lim }; if (q.turn) V.q.held = q.held; } if (q.stage) V.q.stage = q.stage; }
       else if (!M.tr.includes('dark')) V.q.rev = [...new Set([...q.who.map(p => q.of[p]), ...(q.who.length ? [] : [0])])].map(i => revOf(M, i)).slice(0, 6);
     }
     if (ph === 'ROUND_RESULTS' && M.cfg.explain === 'round') V.back = M.hist.slice(-(M.cfg.board || 5)).map(h => revOf(M, 0, h)); return V;
@@ -197,8 +202,8 @@
     if (q && ph === 'QUESTION_ACTIVE') {
       const gh = ghost(M, id), i = q.of[id], o = q.list[i], many = q.sprint || new Set(q.who.map(x => q.of[x])).size > 1, a = q.ans[id];
       if (q.sprint) { const z = q.sp[id]; if (z) { D.sp = { i: z.i, ok: z.ok, n: z.n, last: z.last, lock: z.lock, g: z.g }; if (q.t0[id] !== undefined && !q.ans[id]) { D.q = Q.pub(q.list[z.i]); D.can = 'answer'; } } }
-      else { if (many && o && (q.who.includes(id) || gh)) D.q = Q.pub(o); if (a) { D.mine = a.a; if (M.cfg.fb === 'now' && !dk) D.fb = a.ok ? 1 : 0; } else if (q.tipper && q.tipper.includes(id)) { D.can = 'tip'; if (id in q.tips) D.mine = q.tips[id]; } else if (q.shared) D.can = q.turn ? (q.turn.p === id ? 'answer' : '') : q.who.includes(id) && !q.block.includes(id) ? 'buzz' : ''; else if (gh) D.can = 'answer'; else if (q.who.includes(id)) D.can = q.t0[id] === undefined ? 'ready' : 'answer'; }
-      if (gh) D.ghost = 1; if (q.cut[id]) D.cut = q.cut[id]; if (q.hint[id]) D.hint = q.hint[id]; if (q.dbl[id]) D.dbl = 1; if (q.t0[id] !== undefined || gh) { const l = limit(M, id); D.end = q.shared ? 0 : l ? (gh ? q.at : q.t0[id]) + l : 0; D.lim = l; if (q.sprint && q.ans[id]) D.end = 0; }
+      else { const rd = gh || (q.tipper && q.tipper.includes(id)) ? (q.rd > clock(M, now) ? q.rd : 0) : a ? 0 : later(M, id, now); if (rd) D.rd = rd; if (many && o && (q.who.includes(id) || gh)) { if (rd) D.rq = Q.stem(o); else D.q = Q.pub(o); } if (a) { D.mine = a.a; if (M.cfg.fb === 'now' && !dk) D.fb = a.ok ? 1 : 0; } else if (q.tipper && q.tipper.includes(id)) { D.can = rd ? 'read' : 'tip'; if (id in q.tips) D.mine = q.tips[id]; } else if (q.shared) D.can = q.turn ? (q.turn.p === id ? 'answer' : '') : q.who.includes(id) && !q.block.includes(id) ? 'buzz' : ''; else if (gh) D.can = rd ? 'read' : 'answer'; else if (q.who.includes(id)) D.can = q.t0[id] === undefined ? 'ready' : rd ? 'read' : 'answer'; }
+      if (gh) D.ghost = 1; if (q.cut[id]) D.cut = q.cut[id]; if (q.hint[id]) D.hint = q.hint[id]; if (q.dbl[id]) D.dbl = 1; if (q.t0[id] !== undefined || gh) { const l = limit(M, id); D.end = q.shared ? 0 : l ? (gh ? q.rd || q.at : q.t0[id]) + l : 0; D.lim = l; if (q.sprint && q.ans[id]) D.end = 0; }
       if (q.tipper && q.who.includes(id)) { D.tips = {}; for (const x of q.tipper) if (P(M, x).team === p.team && x in q.tips) D.tips[q.tips[x]] = (D.tips[q.tips[x]] || 0) + 1; } if (q.tipper) D.cap = q.who.includes(id) ? 1 : 0;
     }
     if (q && sh && !M.tr.includes('dark') && ph !== 'MATCH_RESULTS') { const a = q.ans[id]; if (a && q.of[id] !== undefined) { D.res = { ok: a.ok ? 1 : 0, part: a.part, none: a.none ? 1 : 0, ghost: a.ghost ? 1 : 0, g: q.gain[id] ? q.gain[id].pts : 0, parts: q.gain[id] ? q.gain[id].parts : [] }; D.mine = a.a; } if (q.of[id] !== undefined && new Set(q.who.map(x => q.of[x])).size > 1) D.rev = revOf(M, q.of[id]); }

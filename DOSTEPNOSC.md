@@ -15,7 +15,7 @@ Błędy WCAG w axe przed i po poprawkach: 511 → 0. Liczone łącznie na wszyst
 - [x] Szerokość 320 px (powiększenie 400%) i zwiększone odstępy tekstu bez przewijania strony w bok (1.4.10, 1.4.12)
 - [x] Pytania wszystkich siedmiu rodzajów, ustawienia i cały mecz działają z klawiatury (2.1.1)
 - [x] Skróty jednoklawiszowe można wyłączyć w Ustawieniach (2.1.4)
-- [x] Czas na pytanie można zmienić albo wyłączyć, prowadzący ma „+15 s” i pauzę (2.2.1, 2.2.2)
+- [x] Czas na pytanie i na czytanie można zmienić albo wyłączyć, wybranym osobom dać więcej czasu, prowadzący ma „+15 s” i pauzę (2.2.1, 2.2.2)
 - [x] Obwódka fokusu jest widoczna na jasnym i na ciemnym tle (2.4.7, 1.4.11)
 - [x] Dobra i zła odpowiedź mają znak i napis, nie tylko kolor (1.4.1)
 - [x] Wynik odpowiedzi i ostatnie 10 sekund są ogłaszane (4.1.3)

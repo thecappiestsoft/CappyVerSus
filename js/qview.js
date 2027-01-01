@@ -8,6 +8,8 @@
   /* fragment z polskim tekstem może mieć angielską wersję: te same wiersze, inny język */
   const src = q => U.lang === 'en' && q.ce || q.c;
   const stem = q => [h('h2', { class: 'qt', tabindex: -1 }, text(q)), q.claim ? h('p', { class: 'claim' }, h('small', {}, L('Czy to poprawna odpowiedź?|Is this the correct answer?')), h('b', {}, md(B(q.claim)))) : null, fig(q), q.c && q.t !== 'line' ? U.code(src(q), q.g) : null];
+  /* czas na czytanie: treść bez odpowiedzi; dol = przycisk prowadzącego */
+  A.read = (q, dol) => h('section', { class: 'quest reading t-' + q.t, 'aria-label': L('Pytanie|Question') }, A.head(q), stem(q), q.t === 'line' && q.c ? U.code(src(q), q.g) : null, h('p', { class: 'how' }, L('Przeczytaj pytanie. Odpowiedzi zaraz się pojawią.|Read the question. The answers will appear in a moment.')), dol);
   const letter = (q, i) => h('span', { class: 'let l' + i % 6, 'aria-hidden': 'true' }, q.t === 'tf' ? (i ? '✕' : '✓') : LET[i]);
 
   /* pytanie do odpowiadania; o: { send(a), lock, onDraft }; zwraca { el, set(stan) } */
