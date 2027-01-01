@@ -1,7 +1,7 @@
 {
   "name": "cappyversus",
   "productName": "CappyVerSus",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Gra quizowa z kapibarami dla technika informatyka i programisty: INF.02, INF.03, INF.04, 47 trybów, telefony i kreator pytań. Offline, bez kont, PL/EN.",
   "main": "main.js",
